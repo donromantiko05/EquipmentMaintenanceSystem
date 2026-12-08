@@ -1,0 +1,14 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio cache and per-user files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Misc
+*.log
+Thumbs.db

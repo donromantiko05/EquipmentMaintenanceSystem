@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37906.3 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EquipCheckoutMaintenance_System", "EquipCheckoutMaintenance_System.csproj", "{1191D5BC-2C9E-49A8-BF05-5740ECEFDAC9}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1191D5BC-2C9E-49A8-BF05-5740ECEFDAC9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1191D5BC-2C9E-49A8-BF05-5740ECEFDAC9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1191D5BC-2C9E-49A8-BF05-5740ECEFDAC9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1191D5BC-2C9E-49A8-BF05-5740ECEFDAC9}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D894E307-65CB-4E93-8FE9-E09105B2A266}
+	EndGlobalSection
+EndGlobal
