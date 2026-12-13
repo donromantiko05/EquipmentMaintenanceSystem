@@ -38,5 +38,20 @@ namespace EquipCheckoutMaintenance_System
             DialogResult = DialogResult.OK;
             Close();
         }
+
+        private void UsernameTextBox_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void FooterLabel_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void FormLayout_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }

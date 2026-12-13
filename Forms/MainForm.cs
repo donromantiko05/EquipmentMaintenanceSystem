@@ -7,6 +7,7 @@ namespace EquipCheckoutMaintenance_System
     public partial class MainForm : Form
     {
         private readonly Dictionary<Type, UserControl> views = new Dictionary<Type, UserControl>();
+        private readonly UserRole currentRole;
 
         public MainForm()
             : this("Guest User", "Staff")
@@ -16,7 +17,9 @@ namespace EquipCheckoutMaintenance_System
         public MainForm(string userName, string role)
         {
             InitializeComponent();
+            currentRole = RoleAccess.Parse(role);
             SetUserDisplay(userName, role);
+            ApplyNavigationAccess();
             NavigateTo("Dashboard");
         }
 
@@ -43,6 +46,18 @@ namespace EquipCheckoutMaintenance_System
             }
         }
 
+        /// <summary>Hides sidebar buttons for screens the current role may not open.</summary>
+        private void ApplyNavigationAccess()
+        {
+            foreach (Control control in NavFlowPanel.Controls)
+            {
+                Button button = control as Button;
+                if (button == null) continue;
+
+                button.Visible = RoleAccess.CanOpenScreen(currentRole, Convert.ToString(button.Tag));
+            }
+        }
+
         private void NavButton_Click(object sender, EventArgs e)
         {
             Button button = sender as Button;
@@ -54,6 +69,12 @@ namespace EquipCheckoutMaintenance_System
 
         private void NavigateTo(string key)
         {
+            // Guard every route (sidebar and dashboard quick actions alike).
+            if (!RoleAccess.CanOpenScreen(currentRole, key))
+            {
+                return;
+            }
+
             switch (key)
             {
                 case "Dashboard":
@@ -87,6 +108,12 @@ namespace EquipCheckoutMaintenance_System
             {
                 view = new T();
                 views.Add(typeof(T), view);
+
+                IRoleAware roleAware = view as IRoleAware;
+                if (roleAware != null)
+                {
+                    roleAware.ApplyRole(currentRole);
+                }
 
                 DashboardView dashboardView = view as DashboardView;
                 if (dashboardView != null)
@@ -141,6 +168,11 @@ namespace EquipCheckoutMaintenance_System
             }
 
             base.OnFormClosed(e);
+        }
+
+        private void HeaderLayout_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

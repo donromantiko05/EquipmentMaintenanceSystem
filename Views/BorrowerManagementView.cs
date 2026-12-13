@@ -3,8 +3,14 @@ using System.Windows.Forms;
 
 namespace EquipCheckoutMaintenance_System
 {
-    public partial class BorrowerManagementView : UserControl
+    public partial class BorrowerManagementView : UserControl, IRoleAware
     {
+        /// <summary>Only admins may suspend or reinstate; staff can view standing only.</summary>
+        void IRoleAware.ApplyRole(UserRole role)
+        {
+            SuspendButtonsFlowPanel.Visible = RoleAccess.CanChangeBorrowerStanding(role);
+        }
+
         public BorrowerManagementView()
         {
             InitializeComponent();

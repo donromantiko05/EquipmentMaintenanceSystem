@@ -3,8 +3,18 @@ using System.Windows.Forms;
 
 namespace EquipCheckoutMaintenance_System
 {
-    public partial class EquipmentCatalogView : UserControl
+    public partial class EquipmentCatalogView : UserControl, IRoleAware
     {
+        /// <summary>Non-admins get a read-only catalog (search and filter only).</summary>
+        void IRoleAware.ApplyRole(UserRole role)
+        {
+            bool canManage = RoleAccess.CanManageEquipment(role);
+            AddEquipmentButton.Visible = canManage;
+            EditSelectedButton.Visible = canManage;
+            StockAdjustmentButton.Visible = canManage;
+            RetireButton.Visible = canManage;
+        }
+
         public EquipmentCatalogView()
         {
             InitializeComponent();

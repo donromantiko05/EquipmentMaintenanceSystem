@@ -3,8 +3,30 @@ using System.Windows.Forms;
 
 namespace EquipCheckoutMaintenance_System
 {
-    public partial class ReservationCheckoutView : UserControl
+    public partial class ReservationCheckoutView : UserControl, IRoleAware
     {
+        /// <summary>Borrowers may only request reservations for themselves.</summary>
+        void IRoleAware.ApplyRole(UserRole role)
+        {
+            bool canProcess = RoleAccess.CanProcessCheckouts(role);
+
+            ApproveButton.Visible = canProcess;
+            DeclineButton.Visible = canProcess;
+            ProcessCheckoutButton.Visible = canProcess;
+
+            // Staff-only fields: who is borrowing, who issued it, condition at handover.
+            BorrowerComboBox.Enabled = canProcess;
+            IssuingStaffLabel.Visible = canProcess;
+            IssuingStaffTextBox.Visible = canProcess;
+            CheckoutConditionLabel.Visible = canProcess;
+            CheckoutConditionComboBox.Visible = canProcess;
+
+            if (!canProcess)
+            {
+                CreateReservationButton.Text = "Request Reservation";
+            }
+        }
+
         public ReservationCheckoutView()
         {
             InitializeComponent();

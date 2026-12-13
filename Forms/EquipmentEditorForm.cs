@@ -35,5 +35,10 @@ namespace EquipCheckoutMaintenance_System
             DialogResult = DialogResult.OK;
             Close();
         }
+
+        private void HeaderTitleLabel_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

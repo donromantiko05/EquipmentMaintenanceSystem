@@ -80,118 +80,136 @@ namespace EquipCheckoutMaintenance_System
             this.PhotoLayout.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.PhotoPictureBox)).BeginInit();
             this.SuspendLayout();
-            //
+            // 
             // HeaderPanel
-            //
-            this.HeaderPanel.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+            // 
+            this.HeaderPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
             this.HeaderPanel.Controls.Add(this.HeaderSubtitleLabel);
             this.HeaderPanel.Controls.Add(this.HeaderTitleLabel);
             this.HeaderPanel.Controls.Add(this.HeaderDividerPanel);
             this.HeaderPanel.Dock = System.Windows.Forms.DockStyle.Top;
             this.HeaderPanel.Location = new System.Drawing.Point(0, 0);
+            this.HeaderPanel.Margin = new System.Windows.Forms.Padding(4);
             this.HeaderPanel.Name = "HeaderPanel";
-            this.HeaderPanel.Padding = new System.Windows.Forms.Padding(24, 0, 24, 0);
-            this.HeaderPanel.Size = new System.Drawing.Size(940, 76);
+            this.HeaderPanel.Padding = new System.Windows.Forms.Padding(30, 0, 30, 0);
+            this.HeaderPanel.Size = new System.Drawing.Size(1175, 95);
             this.HeaderPanel.TabIndex = 2;
-            //
+            // 
             // HeaderSubtitleLabel
-            //
+            // 
             this.HeaderSubtitleLabel.Dock = System.Windows.Forms.DockStyle.Top;
-            this.HeaderSubtitleLabel.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this.HeaderSubtitleLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.HeaderSubtitleLabel.Location = new System.Drawing.Point(30, 55);
+            this.HeaderSubtitleLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.HeaderSubtitleLabel.Name = "HeaderSubtitleLabel";
-            this.HeaderSubtitleLabel.Size = new System.Drawing.Size(892, 24);
+            this.HeaderSubtitleLabel.Size = new System.Drawing.Size(1115, 30);
             this.HeaderSubtitleLabel.TabIndex = 1;
             this.HeaderSubtitleLabel.Text = "Enter the asset\'s details, specifications, and storage information.";
-            //
+            // 
             // HeaderTitleLabel
-            //
+            // 
             this.HeaderTitleLabel.Dock = System.Windows.Forms.DockStyle.Top;
             this.HeaderTitleLabel.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
-            this.HeaderTitleLabel.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.HeaderTitleLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.HeaderTitleLabel.Location = new System.Drawing.Point(30, 0);
+            this.HeaderTitleLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.HeaderTitleLabel.Name = "HeaderTitleLabel";
-            this.HeaderTitleLabel.Size = new System.Drawing.Size(892, 44);
+            this.HeaderTitleLabel.Size = new System.Drawing.Size(1115, 55);
             this.HeaderTitleLabel.TabIndex = 0;
             this.HeaderTitleLabel.Text = "Add Equipment";
             this.HeaderTitleLabel.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
-            //
+            this.HeaderTitleLabel.Click += new System.EventHandler(this.HeaderTitleLabel_Click);
+            // 
             // HeaderDividerPanel
-            //
-            this.HeaderDividerPanel.BackColor = System.Drawing.Color.FromArgb(226, 232, 240);
+            // 
+            this.HeaderDividerPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(226)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
             this.HeaderDividerPanel.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.HeaderDividerPanel.Location = new System.Drawing.Point(30, 94);
+            this.HeaderDividerPanel.Margin = new System.Windows.Forms.Padding(4);
             this.HeaderDividerPanel.Name = "HeaderDividerPanel";
-            this.HeaderDividerPanel.Size = new System.Drawing.Size(892, 1);
+            this.HeaderDividerPanel.Size = new System.Drawing.Size(1115, 1);
             this.HeaderDividerPanel.TabIndex = 2;
-            //
+            // 
             // ButtonBarPanel
-            //
-            this.ButtonBarPanel.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+            // 
+            this.ButtonBarPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
             this.ButtonBarPanel.Controls.Add(this.ButtonFlowPanel);
             this.ButtonBarPanel.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.ButtonBarPanel.Location = new System.Drawing.Point(0, 670);
+            this.ButtonBarPanel.Margin = new System.Windows.Forms.Padding(4);
             this.ButtonBarPanel.Name = "ButtonBarPanel";
-            this.ButtonBarPanel.Padding = new System.Windows.Forms.Padding(24, 12, 24, 12);
-            this.ButtonBarPanel.Size = new System.Drawing.Size(940, 64);
+            this.ButtonBarPanel.Padding = new System.Windows.Forms.Padding(30, 15, 30, 15);
+            this.ButtonBarPanel.Size = new System.Drawing.Size(1175, 80);
             this.ButtonBarPanel.TabIndex = 1;
-            //
+            // 
             // ButtonFlowPanel
-            //
+            // 
             this.ButtonFlowPanel.Controls.Add(this.SaveButton);
             this.ButtonFlowPanel.Controls.Add(this.CancelDialogButton);
             this.ButtonFlowPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.ButtonFlowPanel.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
+            this.ButtonFlowPanel.Location = new System.Drawing.Point(30, 15);
+            this.ButtonFlowPanel.Margin = new System.Windows.Forms.Padding(4);
             this.ButtonFlowPanel.Name = "ButtonFlowPanel";
+            this.ButtonFlowPanel.Size = new System.Drawing.Size(1115, 50);
             this.ButtonFlowPanel.TabIndex = 0;
-            //
+            // 
             // SaveButton
-            //
-            this.SaveButton.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            // 
+            this.SaveButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
             this.SaveButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.SaveButton.FlatAppearance.BorderSize = 0;
             this.SaveButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.SaveButton.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F);
             this.SaveButton.ForeColor = System.Drawing.Color.White;
-            this.SaveButton.Margin = new System.Windows.Forms.Padding(8, 0, 0, 0);
+            this.SaveButton.Location = new System.Drawing.Point(940, 0);
+            this.SaveButton.Margin = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.SaveButton.Name = "SaveButton";
-            this.SaveButton.Size = new System.Drawing.Size(140, 38);
+            this.SaveButton.Size = new System.Drawing.Size(175, 48);
             this.SaveButton.TabIndex = 0;
             this.SaveButton.Text = "Save Equipment";
             this.SaveButton.UseVisualStyleBackColor = false;
             this.SaveButton.Click += new System.EventHandler(this.SaveButton_Click);
-            //
+            // 
             // CancelDialogButton
-            //
+            // 
             this.CancelDialogButton.BackColor = System.Drawing.Color.White;
             this.CancelDialogButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.CancelDialogButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.CancelDialogButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.CancelDialogButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
             this.CancelDialogButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.CancelDialogButton.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.CancelDialogButton.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.CancelDialogButton.Location = new System.Drawing.Point(792, 0);
             this.CancelDialogButton.Margin = new System.Windows.Forms.Padding(0);
             this.CancelDialogButton.Name = "CancelDialogButton";
-            this.CancelDialogButton.Size = new System.Drawing.Size(110, 38);
+            this.CancelDialogButton.Size = new System.Drawing.Size(138, 48);
             this.CancelDialogButton.TabIndex = 1;
             this.CancelDialogButton.Text = "Cancel";
             this.CancelDialogButton.UseVisualStyleBackColor = false;
-            //
+            // 
             // BodyLayout
-            //
+            // 
             this.BodyLayout.ColumnCount = 2;
             this.BodyLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.BodyLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 240F));
+            this.BodyLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 300F));
             this.BodyLayout.Controls.Add(this.FieldsLayout, 0, 0);
             this.BodyLayout.Controls.Add(this.PhotoLayout, 1, 0);
             this.BodyLayout.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.BodyLayout.Location = new System.Drawing.Point(0, 95);
+            this.BodyLayout.Margin = new System.Windows.Forms.Padding(4);
             this.BodyLayout.Name = "BodyLayout";
-            this.BodyLayout.Padding = new System.Windows.Forms.Padding(21, 16, 21, 8);
+            this.BodyLayout.Padding = new System.Windows.Forms.Padding(26, 20, 26, 10);
             this.BodyLayout.RowCount = 1;
             this.BodyLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.BodyLayout.Size = new System.Drawing.Size(1175, 575);
             this.BodyLayout.TabIndex = 0;
-            //
+            // 
             // FieldsLayout
-            //
+            // 
             this.FieldsLayout.ColumnCount = 4;
-            this.FieldsLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 118F));
+            this.FieldsLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 148F));
             this.FieldsLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.FieldsLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 130F));
+            this.FieldsLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 162F));
             this.FieldsLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.FieldsLayout.Controls.Add(this.AssetTagLabel, 0, 0);
             this.FieldsLayout.Controls.Add(this.AssetTagTextBox, 1, 0);
@@ -222,63 +240,78 @@ namespace EquipCheckoutMaintenance_System
             this.FieldsLayout.Controls.Add(this.DescriptionLabel, 0, 7);
             this.FieldsLayout.Controls.Add(this.DescriptionTextBox, 1, 7);
             this.FieldsLayout.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.FieldsLayout.Location = new System.Drawing.Point(26, 20);
             this.FieldsLayout.Margin = new System.Windows.Forms.Padding(0);
             this.FieldsLayout.Name = "FieldsLayout";
             this.FieldsLayout.RowCount = 8;
-            this.FieldsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 42F));
-            this.FieldsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 42F));
-            this.FieldsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 42F));
-            this.FieldsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 42F));
-            this.FieldsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 42F));
-            this.FieldsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 42F));
-            this.FieldsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 42F));
+            this.FieldsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 52F));
+            this.FieldsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 52F));
+            this.FieldsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 52F));
+            this.FieldsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 52F));
+            this.FieldsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 52F));
+            this.FieldsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 52F));
+            this.FieldsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 52F));
             this.FieldsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.FieldsLayout.SetColumnSpan(this.DescriptionTextBox, 3);
+            this.FieldsLayout.Size = new System.Drawing.Size(823, 545);
             this.FieldsLayout.TabIndex = 0;
-            //
+            // 
             // AssetTagLabel
-            //
+            // 
             this.AssetTagLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.AssetTagLabel.AutoSize = true;
-            this.AssetTagLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
+            this.AssetTagLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.AssetTagLabel.Location = new System.Drawing.Point(4, 14);
+            this.AssetTagLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.AssetTagLabel.Name = "AssetTagLabel";
+            this.AssetTagLabel.Size = new System.Drawing.Size(81, 23);
             this.AssetTagLabel.TabIndex = 0;
             this.AssetTagLabel.Text = "Asset Tag";
-            //
+            // 
             // AssetTagTextBox
-            //
+            // 
             this.AssetTagTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.AssetTagTextBox.Margin = new System.Windows.Forms.Padding(3, 3, 16, 3);
+            this.AssetTagTextBox.Location = new System.Drawing.Point(152, 11);
+            this.AssetTagTextBox.Margin = new System.Windows.Forms.Padding(4, 4, 20, 4);
             this.AssetTagTextBox.Name = "AssetTagTextBox";
+            this.AssetTagTextBox.Size = new System.Drawing.Size(232, 29);
             this.AssetTagTextBox.TabIndex = 1;
             this.AssetTagTextBox.Text = "EQ-0011";
-            //
+            // 
             // NameLabel
-            //
+            // 
             this.NameLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.NameLabel.AutoSize = true;
-            this.NameLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
+            this.NameLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.NameLabel.Location = new System.Drawing.Point(408, 14);
+            this.NameLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.NameLabel.Name = "NameLabel";
+            this.NameLabel.Size = new System.Drawing.Size(56, 23);
             this.NameLabel.TabIndex = 2;
             this.NameLabel.Text = "Name";
-            //
+            // 
             // NameTextBox
-            //
+            // 
             this.NameTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.NameTextBox.Location = new System.Drawing.Point(570, 11);
+            this.NameTextBox.Margin = new System.Windows.Forms.Padding(4);
             this.NameTextBox.Name = "NameTextBox";
+            this.NameTextBox.Size = new System.Drawing.Size(249, 29);
             this.NameTextBox.TabIndex = 3;
-            //
+            // 
             // CategoryLabel
-            //
+            // 
             this.CategoryLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.CategoryLabel.AutoSize = true;
-            this.CategoryLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
+            this.CategoryLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.CategoryLabel.Location = new System.Drawing.Point(4, 66);
+            this.CategoryLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.CategoryLabel.Name = "CategoryLabel";
+            this.CategoryLabel.Size = new System.Drawing.Size(79, 23);
             this.CategoryLabel.TabIndex = 4;
             this.CategoryLabel.Text = "Category";
-            //
+            // 
             // CategoryComboBox
-            //
+            // 
             this.CategoryComboBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.CategoryComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.CategoryComboBox.FormattingEnabled = true;
@@ -290,21 +323,26 @@ namespace EquipCheckoutMaintenance_System
             "Lab Instruments",
             "Power Tools",
             "Networking"});
-            this.CategoryComboBox.Margin = new System.Windows.Forms.Padding(3, 3, 16, 3);
+            this.CategoryComboBox.Location = new System.Drawing.Point(152, 66);
+            this.CategoryComboBox.Margin = new System.Windows.Forms.Padding(4, 4, 20, 4);
             this.CategoryComboBox.Name = "CategoryComboBox";
+            this.CategoryComboBox.Size = new System.Drawing.Size(232, 29);
             this.CategoryComboBox.TabIndex = 5;
-            //
+            // 
             // StorageLocationLabel
-            //
+            // 
             this.StorageLocationLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.StorageLocationLabel.AutoSize = true;
-            this.StorageLocationLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
+            this.StorageLocationLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.StorageLocationLabel.Location = new System.Drawing.Point(408, 66);
+            this.StorageLocationLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.StorageLocationLabel.Name = "StorageLocationLabel";
+            this.StorageLocationLabel.Size = new System.Drawing.Size(138, 23);
             this.StorageLocationLabel.TabIndex = 6;
             this.StorageLocationLabel.Text = "Storage Location";
-            //
+            // 
             // StorageLocationComboBox
-            //
+            // 
             this.StorageLocationComboBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.StorageLocationComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.StorageLocationComboBox.FormattingEnabled = true;
@@ -314,150 +352,192 @@ namespace EquipCheckoutMaintenance_System
             "IT Office",
             "Science Lab B",
             "Engineering Workshop"});
+            this.StorageLocationComboBox.Location = new System.Drawing.Point(570, 66);
+            this.StorageLocationComboBox.Margin = new System.Windows.Forms.Padding(4);
             this.StorageLocationComboBox.Name = "StorageLocationComboBox";
+            this.StorageLocationComboBox.Size = new System.Drawing.Size(249, 29);
             this.StorageLocationComboBox.TabIndex = 7;
-            //
+            // 
             // BrandLabel
-            //
+            // 
             this.BrandLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.BrandLabel.AutoSize = true;
-            this.BrandLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
+            this.BrandLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.BrandLabel.Location = new System.Drawing.Point(4, 118);
+            this.BrandLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.BrandLabel.Name = "BrandLabel";
+            this.BrandLabel.Size = new System.Drawing.Size(55, 23);
             this.BrandLabel.TabIndex = 8;
             this.BrandLabel.Text = "Brand";
-            //
+            // 
             // BrandTextBox
-            //
+            // 
             this.BrandTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.BrandTextBox.Margin = new System.Windows.Forms.Padding(3, 3, 16, 3);
+            this.BrandTextBox.Location = new System.Drawing.Point(152, 115);
+            this.BrandTextBox.Margin = new System.Windows.Forms.Padding(4, 4, 20, 4);
             this.BrandTextBox.Name = "BrandTextBox";
+            this.BrandTextBox.Size = new System.Drawing.Size(232, 29);
             this.BrandTextBox.TabIndex = 9;
-            //
+            // 
             // ModelLabel
-            //
+            // 
             this.ModelLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.ModelLabel.AutoSize = true;
-            this.ModelLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
+            this.ModelLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.ModelLabel.Location = new System.Drawing.Point(408, 118);
+            this.ModelLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.ModelLabel.Name = "ModelLabel";
+            this.ModelLabel.Size = new System.Drawing.Size(58, 23);
             this.ModelLabel.TabIndex = 10;
             this.ModelLabel.Text = "Model";
-            //
+            // 
             // ModelTextBox
-            //
+            // 
             this.ModelTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.ModelTextBox.Location = new System.Drawing.Point(570, 115);
+            this.ModelTextBox.Margin = new System.Windows.Forms.Padding(4);
             this.ModelTextBox.Name = "ModelTextBox";
+            this.ModelTextBox.Size = new System.Drawing.Size(249, 29);
             this.ModelTextBox.TabIndex = 11;
-            //
+            // 
             // SerialNumberLabel
-            //
+            // 
             this.SerialNumberLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.SerialNumberLabel.AutoSize = true;
-            this.SerialNumberLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
+            this.SerialNumberLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.SerialNumberLabel.Location = new System.Drawing.Point(4, 170);
+            this.SerialNumberLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.SerialNumberLabel.Name = "SerialNumberLabel";
+            this.SerialNumberLabel.Size = new System.Drawing.Size(119, 23);
             this.SerialNumberLabel.TabIndex = 12;
             this.SerialNumberLabel.Text = "Serial Number";
-            //
+            // 
             // SerialNumberTextBox
-            //
+            // 
             this.SerialNumberTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.SerialNumberTextBox.Margin = new System.Windows.Forms.Padding(3, 3, 16, 3);
+            this.SerialNumberTextBox.Location = new System.Drawing.Point(152, 167);
+            this.SerialNumberTextBox.Margin = new System.Windows.Forms.Padding(4, 4, 20, 4);
             this.SerialNumberTextBox.Name = "SerialNumberTextBox";
+            this.SerialNumberTextBox.Size = new System.Drawing.Size(232, 29);
             this.SerialNumberTextBox.TabIndex = 13;
-            //
+            // 
             // QuantityLabel
-            //
+            // 
             this.QuantityLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.QuantityLabel.AutoSize = true;
-            this.QuantityLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
+            this.QuantityLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.QuantityLabel.Location = new System.Drawing.Point(408, 170);
+            this.QuantityLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.QuantityLabel.Name = "QuantityLabel";
+            this.QuantityLabel.Size = new System.Drawing.Size(76, 23);
             this.QuantityLabel.TabIndex = 14;
             this.QuantityLabel.Text = "Quantity";
-            //
+            // 
             // QuantityNumericUpDown
-            //
+            // 
             this.QuantityNumericUpDown.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.QuantityNumericUpDown.Location = new System.Drawing.Point(570, 167);
+            this.QuantityNumericUpDown.Margin = new System.Windows.Forms.Padding(4);
             this.QuantityNumericUpDown.Maximum = new decimal(new int[] {
             10000,
             0,
             0,
             0});
             this.QuantityNumericUpDown.Name = "QuantityNumericUpDown";
-            this.QuantityNumericUpDown.Size = new System.Drawing.Size(110, 25);
+            this.QuantityNumericUpDown.Size = new System.Drawing.Size(1, 29);
             this.QuantityNumericUpDown.TabIndex = 15;
             this.QuantityNumericUpDown.Value = new decimal(new int[] {
             1,
             0,
             0,
             0});
-            //
+            // 
             // PurchaseDateLabel
-            //
+            // 
             this.PurchaseDateLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.PurchaseDateLabel.AutoSize = true;
-            this.PurchaseDateLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
+            this.PurchaseDateLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.PurchaseDateLabel.Location = new System.Drawing.Point(4, 222);
+            this.PurchaseDateLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.PurchaseDateLabel.Name = "PurchaseDateLabel";
+            this.PurchaseDateLabel.Size = new System.Drawing.Size(120, 23);
             this.PurchaseDateLabel.TabIndex = 16;
             this.PurchaseDateLabel.Text = "Purchase Date";
-            //
+            // 
             // PurchaseDatePicker
-            //
+            // 
             this.PurchaseDatePicker.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.PurchaseDatePicker.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.PurchaseDatePicker.Margin = new System.Windows.Forms.Padding(3, 3, 16, 3);
+            this.PurchaseDatePicker.Location = new System.Drawing.Point(152, 219);
+            this.PurchaseDatePicker.Margin = new System.Windows.Forms.Padding(4, 4, 20, 4);
             this.PurchaseDatePicker.Name = "PurchaseDatePicker";
+            this.PurchaseDatePicker.Size = new System.Drawing.Size(232, 29);
             this.PurchaseDatePicker.TabIndex = 17;
-            //
+            // 
             // CostLabel
-            //
+            // 
             this.CostLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.CostLabel.AutoSize = true;
-            this.CostLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
+            this.CostLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.CostLabel.Location = new System.Drawing.Point(408, 222);
+            this.CostLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.CostLabel.Name = "CostLabel";
+            this.CostLabel.Size = new System.Drawing.Size(44, 23);
             this.CostLabel.TabIndex = 18;
             this.CostLabel.Text = "Cost";
-            //
+            // 
             // CostNumericUpDown
-            //
+            // 
             this.CostNumericUpDown.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.CostNumericUpDown.DecimalPlaces = 2;
+            this.CostNumericUpDown.Location = new System.Drawing.Point(570, 219);
+            this.CostNumericUpDown.Margin = new System.Windows.Forms.Padding(4);
             this.CostNumericUpDown.Maximum = new decimal(new int[] {
             10000000,
             0,
             0,
             0});
             this.CostNumericUpDown.Name = "CostNumericUpDown";
-            this.CostNumericUpDown.Size = new System.Drawing.Size(160, 25);
+            this.CostNumericUpDown.Size = new System.Drawing.Size(1, 29);
             this.CostNumericUpDown.TabIndex = 19;
             this.CostNumericUpDown.ThousandsSeparator = true;
-            //
+            // 
             // WarrantyExpiryLabel
-            //
+            // 
             this.WarrantyExpiryLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.WarrantyExpiryLabel.AutoSize = true;
-            this.WarrantyExpiryLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
+            this.WarrantyExpiryLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.WarrantyExpiryLabel.Location = new System.Drawing.Point(4, 274);
+            this.WarrantyExpiryLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.WarrantyExpiryLabel.Name = "WarrantyExpiryLabel";
+            this.WarrantyExpiryLabel.Size = new System.Drawing.Size(129, 23);
             this.WarrantyExpiryLabel.TabIndex = 20;
             this.WarrantyExpiryLabel.Text = "Warranty Expiry";
-            //
+            // 
             // WarrantyExpiryPicker
-            //
+            // 
             this.WarrantyExpiryPicker.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.WarrantyExpiryPicker.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.WarrantyExpiryPicker.Margin = new System.Windows.Forms.Padding(3, 3, 16, 3);
+            this.WarrantyExpiryPicker.Location = new System.Drawing.Point(152, 271);
+            this.WarrantyExpiryPicker.Margin = new System.Windows.Forms.Padding(4, 4, 20, 4);
             this.WarrantyExpiryPicker.Name = "WarrantyExpiryPicker";
+            this.WarrantyExpiryPicker.Size = new System.Drawing.Size(232, 29);
             this.WarrantyExpiryPicker.TabIndex = 21;
-            //
+            // 
             // ConditionLabel
-            //
+            // 
             this.ConditionLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.ConditionLabel.AutoSize = true;
-            this.ConditionLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
+            this.ConditionLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.ConditionLabel.Location = new System.Drawing.Point(408, 274);
+            this.ConditionLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.ConditionLabel.Name = "ConditionLabel";
+            this.ConditionLabel.Size = new System.Drawing.Size(85, 23);
             this.ConditionLabel.TabIndex = 22;
             this.ConditionLabel.Text = "Condition";
-            //
+            // 
             // ConditionComboBox
-            //
+            // 
             this.ConditionComboBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.ConditionComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.ConditionComboBox.FormattingEnabled = true;
@@ -467,20 +547,26 @@ namespace EquipCheckoutMaintenance_System
             "Fair",
             "Poor",
             "Damaged"});
+            this.ConditionComboBox.Location = new System.Drawing.Point(570, 274);
+            this.ConditionComboBox.Margin = new System.Windows.Forms.Padding(4);
             this.ConditionComboBox.Name = "ConditionComboBox";
+            this.ConditionComboBox.Size = new System.Drawing.Size(249, 29);
             this.ConditionComboBox.TabIndex = 23;
-            //
+            // 
             // StatusLabel
-            //
+            // 
             this.StatusLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.StatusLabel.AutoSize = true;
-            this.StatusLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
+            this.StatusLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.StatusLabel.Location = new System.Drawing.Point(4, 326);
+            this.StatusLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.StatusLabel.Name = "StatusLabel";
+            this.StatusLabel.Size = new System.Drawing.Size(56, 23);
             this.StatusLabel.TabIndex = 24;
             this.StatusLabel.Text = "Status";
-            //
+            // 
             // StatusComboBox
-            //
+            // 
             this.StatusComboBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.StatusComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.StatusComboBox.FormattingEnabled = true;
@@ -491,31 +577,37 @@ namespace EquipCheckoutMaintenance_System
             "Under Maintenance",
             "Lost",
             "Retired"});
-            this.StatusComboBox.Margin = new System.Windows.Forms.Padding(3, 3, 16, 3);
+            this.StatusComboBox.Location = new System.Drawing.Point(152, 326);
+            this.StatusComboBox.Margin = new System.Windows.Forms.Padding(4, 4, 20, 4);
             this.StatusComboBox.Name = "StatusComboBox";
+            this.StatusComboBox.Size = new System.Drawing.Size(232, 29);
             this.StatusComboBox.TabIndex = 25;
-            //
+            // 
             // DescriptionLabel
-            //
-            this.DescriptionLabel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
+            // 
             this.DescriptionLabel.AutoSize = true;
-            this.DescriptionLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
-            this.DescriptionLabel.Margin = new System.Windows.Forms.Padding(3, 12, 3, 0);
+            this.DescriptionLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.DescriptionLabel.Location = new System.Drawing.Point(4, 379);
+            this.DescriptionLabel.Margin = new System.Windows.Forms.Padding(4, 15, 4, 0);
             this.DescriptionLabel.Name = "DescriptionLabel";
+            this.DescriptionLabel.Size = new System.Drawing.Size(96, 23);
             this.DescriptionLabel.TabIndex = 26;
             this.DescriptionLabel.Text = "Description";
-            //
+            // 
             // DescriptionTextBox
-            //
+            // 
+            this.FieldsLayout.SetColumnSpan(this.DescriptionTextBox, 3);
             this.DescriptionTextBox.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.DescriptionTextBox.Margin = new System.Windows.Forms.Padding(3, 9, 3, 3);
+            this.DescriptionTextBox.Location = new System.Drawing.Point(152, 375);
+            this.DescriptionTextBox.Margin = new System.Windows.Forms.Padding(4, 11, 4, 4);
             this.DescriptionTextBox.Multiline = true;
             this.DescriptionTextBox.Name = "DescriptionTextBox";
             this.DescriptionTextBox.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.DescriptionTextBox.Size = new System.Drawing.Size(667, 166);
             this.DescriptionTextBox.TabIndex = 27;
-            //
+            // 
             // PhotoLayout
-            //
+            // 
             this.PhotoLayout.ColumnCount = 1;
             this.PhotoLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.PhotoLayout.Controls.Add(this.PhotoLabel, 0, 0);
@@ -523,72 +615,84 @@ namespace EquipCheckoutMaintenance_System
             this.PhotoLayout.Controls.Add(this.BrowsePhotoButton, 0, 2);
             this.PhotoLayout.Controls.Add(this.PhotoHintLabel, 0, 3);
             this.PhotoLayout.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.PhotoLayout.Margin = new System.Windows.Forms.Padding(16, 0, 0, 0);
+            this.PhotoLayout.Location = new System.Drawing.Point(869, 20);
+            this.PhotoLayout.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.PhotoLayout.Name = "PhotoLayout";
             this.PhotoLayout.RowCount = 5;
-            this.PhotoLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
-            this.PhotoLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 210F));
-            this.PhotoLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 48F));
-            this.PhotoLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.PhotoLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.PhotoLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 262F));
+            this.PhotoLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 60F));
+            this.PhotoLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.PhotoLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.PhotoLayout.Size = new System.Drawing.Size(280, 545);
             this.PhotoLayout.TabIndex = 1;
-            //
+            // 
             // PhotoLabel
-            //
+            // 
             this.PhotoLabel.AutoSize = true;
-            this.PhotoLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
-            this.PhotoLabel.Margin = new System.Windows.Forms.Padding(3, 10, 3, 6);
+            this.PhotoLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.PhotoLabel.Location = new System.Drawing.Point(4, 12);
+            this.PhotoLabel.Margin = new System.Windows.Forms.Padding(4, 12, 4, 8);
             this.PhotoLabel.Name = "PhotoLabel";
+            this.PhotoLabel.Size = new System.Drawing.Size(144, 23);
             this.PhotoLabel.TabIndex = 0;
             this.PhotoLabel.Text = "Equipment Photo";
-            //
+            // 
             // PhotoPictureBox
-            //
-            this.PhotoPictureBox.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            // 
+            this.PhotoPictureBox.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.PhotoPictureBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.PhotoPictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.PhotoPictureBox.Location = new System.Drawing.Point(4, 47);
+            this.PhotoPictureBox.Margin = new System.Windows.Forms.Padding(4);
             this.PhotoPictureBox.Name = "PhotoPictureBox";
+            this.PhotoPictureBox.Size = new System.Drawing.Size(272, 254);
             this.PhotoPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.PhotoPictureBox.TabIndex = 1;
             this.PhotoPictureBox.TabStop = false;
-            //
+            // 
             // BrowsePhotoButton
-            //
+            // 
             this.BrowsePhotoButton.BackColor = System.Drawing.Color.White;
             this.BrowsePhotoButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.BrowsePhotoButton.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.BrowsePhotoButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.BrowsePhotoButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
             this.BrowsePhotoButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BrowsePhotoButton.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
-            this.BrowsePhotoButton.Margin = new System.Windows.Forms.Padding(3, 8, 3, 3);
+            this.BrowsePhotoButton.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.BrowsePhotoButton.Location = new System.Drawing.Point(4, 315);
+            this.BrowsePhotoButton.Margin = new System.Windows.Forms.Padding(4, 10, 4, 4);
             this.BrowsePhotoButton.Name = "BrowsePhotoButton";
+            this.BrowsePhotoButton.Size = new System.Drawing.Size(272, 46);
             this.BrowsePhotoButton.TabIndex = 2;
             this.BrowsePhotoButton.Text = "Browse...";
             this.BrowsePhotoButton.UseVisualStyleBackColor = false;
             this.BrowsePhotoButton.Click += new System.EventHandler(this.BrowsePhotoButton_Click);
-            //
+            // 
             // PhotoHintLabel
-            //
+            // 
             this.PhotoHintLabel.AutoSize = true;
             this.PhotoHintLabel.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            this.PhotoHintLabel.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.PhotoHintLabel.Margin = new System.Windows.Forms.Padding(3, 6, 3, 0);
+            this.PhotoHintLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.PhotoHintLabel.Location = new System.Drawing.Point(4, 373);
+            this.PhotoHintLabel.Margin = new System.Windows.Forms.Padding(4, 8, 4, 0);
             this.PhotoHintLabel.Name = "PhotoHintLabel";
+            this.PhotoHintLabel.Size = new System.Drawing.Size(158, 19);
             this.PhotoHintLabel.TabIndex = 3;
             this.PhotoHintLabel.Text = "JPG or PNG, up to 5 MB";
-            //
+            // 
             // EquipmentEditorForm
-            //
-            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.CancelDialogButton;
-            this.ClientSize = new System.Drawing.Size(940, 600);
+            this.ClientSize = new System.Drawing.Size(1175, 750);
             this.Controls.Add(this.BodyLayout);
             this.Controls.Add(this.ButtonBarPanel);
             this.Controls.Add(this.HeaderPanel);
             this.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "EquipmentEditorForm";
@@ -598,7 +702,6 @@ namespace EquipCheckoutMaintenance_System
             this.HeaderPanel.ResumeLayout(false);
             this.ButtonBarPanel.ResumeLayout(false);
             this.ButtonFlowPanel.ResumeLayout(false);
-            this.ButtonFlowPanel.PerformLayout();
             this.BodyLayout.ResumeLayout(false);
             this.FieldsLayout.ResumeLayout(false);
             this.FieldsLayout.PerformLayout();
