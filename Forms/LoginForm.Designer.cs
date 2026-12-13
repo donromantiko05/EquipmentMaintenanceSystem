@@ -36,9 +36,8 @@ namespace EquipCheckoutMaintenance_System
             this.PasswordLabel = new System.Windows.Forms.Label();
             this.PasswordTextBox = new System.Windows.Forms.TextBox();
             this.ShowPasswordCheckBox = new System.Windows.Forms.CheckBox();
-            this.RoleLabel = new System.Windows.Forms.Label();
-            this.RoleComboBox = new System.Windows.Forms.ComboBox();
             this.LoginButton = new System.Windows.Forms.Button();
+            this.CreateAccountLinkLabel = new System.Windows.Forms.LinkLabel();
             this.FooterLabel = new System.Windows.Forms.Label();
             this.HeaderPanel.SuspendLayout();
             this.FormLayout.SuspendLayout();
@@ -92,26 +91,24 @@ namespace EquipCheckoutMaintenance_System
             this.FormLayout.Controls.Add(this.PasswordLabel, 0, 2);
             this.FormLayout.Controls.Add(this.PasswordTextBox, 0, 3);
             this.FormLayout.Controls.Add(this.ShowPasswordCheckBox, 0, 4);
-            this.FormLayout.Controls.Add(this.RoleLabel, 0, 5);
-            this.FormLayout.Controls.Add(this.RoleComboBox, 0, 6);
-            this.FormLayout.Controls.Add(this.LoginButton, 0, 7);
-            this.FormLayout.Controls.Add(this.FooterLabel, 0, 8);
+            this.FormLayout.Controls.Add(this.LoginButton, 0, 5);
+            this.FormLayout.Controls.Add(this.CreateAccountLinkLabel, 0, 6);
+            this.FormLayout.Controls.Add(this.FooterLabel, 0, 7);
             this.FormLayout.Dock = System.Windows.Forms.DockStyle.Fill;
             this.FormLayout.Location = new System.Drawing.Point(0, 200);
             this.FormLayout.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.FormLayout.Name = "FormLayout";
             this.FormLayout.Padding = new System.Windows.Forms.Padding(50, 30, 50, 25);
-            this.FormLayout.RowCount = 9;
+            this.FormLayout.RowCount = 8;
             this.FormLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.FormLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 50F));
             this.FormLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.FormLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 50F));
             this.FormLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 42F));
-            this.FormLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.FormLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 50F));
             this.FormLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 78F));
+            this.FormLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 40F));
             this.FormLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.FormLayout.Size = new System.Drawing.Size(550, 550);
+            this.FormLayout.Size = new System.Drawing.Size(550, 500);
             this.FormLayout.TabIndex = 1;
             this.FormLayout.Paint += new System.Windows.Forms.PaintEventHandler(this.FormLayout_Paint);
             // 
@@ -175,35 +172,7 @@ namespace EquipCheckoutMaintenance_System
             this.ShowPasswordCheckBox.Text = "Show password";
             this.ShowPasswordCheckBox.UseVisualStyleBackColor = true;
             this.ShowPasswordCheckBox.CheckedChanged += new System.EventHandler(this.ShowPasswordCheckBox_CheckedChanged);
-            // 
-            // RoleLabel
-            // 
-            this.RoleLabel.AutoSize = true;
-            this.RoleLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F);
-            this.RoleLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            this.RoleLabel.Location = new System.Drawing.Point(54, 247);
-            this.RoleLabel.Margin = new System.Windows.Forms.Padding(4, 5, 4, 2);
-            this.RoleLabel.Name = "RoleLabel";
-            this.RoleLabel.Size = new System.Drawing.Size(44, 23);
-            this.RoleLabel.TabIndex = 5;
-            this.RoleLabel.Text = "Role";
-            // 
-            // RoleComboBox
-            // 
-            this.RoleComboBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.RoleComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.RoleComboBox.Font = new System.Drawing.Font("Segoe UI", 11.25F);
-            this.RoleComboBox.FormattingEnabled = true;
-            this.RoleComboBox.Items.AddRange(new object[] {
-            "Admin / Equipment Manager",
-            "Staff",
-            "Borrower"});
-            this.RoleComboBox.Location = new System.Drawing.Point(54, 280);
-            this.RoleComboBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.RoleComboBox.Name = "RoleComboBox";
-            this.RoleComboBox.Size = new System.Drawing.Size(442, 33);
-            this.RoleComboBox.TabIndex = 6;
-            // 
+            //
             // LoginButton
             // 
             this.LoginButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
@@ -213,25 +182,44 @@ namespace EquipCheckoutMaintenance_System
             this.LoginButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.LoginButton.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.LoginButton.ForeColor = System.Drawing.Color.White;
-            this.LoginButton.Location = new System.Drawing.Point(54, 342);
+            this.LoginButton.Location = new System.Drawing.Point(54, 262);
             this.LoginButton.Margin = new System.Windows.Forms.Padding(4, 20, 4, 4);
             this.LoginButton.Name = "LoginButton";
             this.LoginButton.Size = new System.Drawing.Size(442, 54);
-            this.LoginButton.TabIndex = 7;
+            this.LoginButton.TabIndex = 5;
             this.LoginButton.Text = "Login";
             this.LoginButton.UseVisualStyleBackColor = false;
             this.LoginButton.Click += new System.EventHandler(this.LoginButton_Click);
-            // 
+            //
+            // CreateAccountLinkLabel
+            //
+            this.CreateAccountLinkLabel.ActiveLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(29)))), ((int)(((byte)(78)))), ((int)(((byte)(216)))));
+            this.CreateAccountLinkLabel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.CreateAccountLinkLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.CreateAccountLinkLabel.LinkArea = new System.Windows.Forms.LinkArea(23, 17);
+            this.CreateAccountLinkLabel.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
+            this.CreateAccountLinkLabel.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
+            this.CreateAccountLinkLabel.Location = new System.Drawing.Point(54, 320);
+            this.CreateAccountLinkLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.CreateAccountLinkLabel.Name = "CreateAccountLinkLabel";
+            this.CreateAccountLinkLabel.Size = new System.Drawing.Size(442, 40);
+            this.CreateAccountLinkLabel.TabIndex = 6;
+            this.CreateAccountLinkLabel.TabStop = true;
+            this.CreateAccountLinkLabel.Text = "Don\'t have an account? Create an account";
+            this.CreateAccountLinkLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.CreateAccountLinkLabel.UseCompatibleTextRendering = true;
+            this.CreateAccountLinkLabel.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.CreateAccountLinkLabel_LinkClicked);
+            //
             // FooterLabel
             // 
             this.FooterLabel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.FooterLabel.Font = new System.Drawing.Font("Segoe UI", 8.25F);
             this.FooterLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
-            this.FooterLabel.Location = new System.Drawing.Point(54, 400);
+            this.FooterLabel.Location = new System.Drawing.Point(54, 360);
             this.FooterLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.FooterLabel.Name = "FooterLabel";
-            this.FooterLabel.Size = new System.Drawing.Size(442, 125);
-            this.FooterLabel.TabIndex = 8;
+            this.FooterLabel.Size = new System.Drawing.Size(442, 115);
+            this.FooterLabel.TabIndex = 7;
             this.FooterLabel.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.FooterLabel.Click += new System.EventHandler(this.FooterLabel_Click);
             // 
@@ -241,7 +229,7 @@ namespace EquipCheckoutMaintenance_System
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(550, 750);
+            this.ClientSize = new System.Drawing.Size(550, 700);
             this.Controls.Add(this.FormLayout);
             this.Controls.Add(this.HeaderPanel);
             this.Font = new System.Drawing.Font("Segoe UI", 9.75F);
@@ -269,9 +257,8 @@ namespace EquipCheckoutMaintenance_System
         private System.Windows.Forms.Label PasswordLabel;
         private System.Windows.Forms.TextBox PasswordTextBox;
         private System.Windows.Forms.CheckBox ShowPasswordCheckBox;
-        private System.Windows.Forms.Label RoleLabel;
-        private System.Windows.Forms.ComboBox RoleComboBox;
         private System.Windows.Forms.Button LoginButton;
+        private System.Windows.Forms.LinkLabel CreateAccountLinkLabel;
         private System.Windows.Forms.Label FooterLabel;
     }
 }

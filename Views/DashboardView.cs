@@ -1,25 +1,27 @@
 using System;
 using System.Windows.Forms;
+using EquipCheckoutMaintenance_System.Interfaces;
+using EquipCheckoutMaintenance_System.Models;
 
 namespace EquipCheckoutMaintenance_System
 {
     public partial class DashboardView : UserControl, IRoleAware
     {
-        /// <summary>Hides quick actions that lead to screens or actions the role may not use.</summary>
-        void IRoleAware.ApplyRole(UserRole role)
+        /// <summary>Hides quick actions that lead to screens or actions the user may not use.</summary>
+        void IRoleAware.ApplyAccess(User user)
         {
             foreach (Control control in QuickActionsLayout.Controls)
             {
                 Button button = control as Button;
                 if (button == null) continue;
 
-                button.Visible = RoleAccess.CanOpenScreen(role, Convert.ToString(button.Tag));
+                button.Visible = user.CanAccess(Convert.ToString(button.Tag));
             }
 
             // "Add Equipment" opens the catalog, but only admins may add items.
-            AddEquipmentButton.Visible = RoleAccess.CanManageEquipment(role);
+            AddEquipmentButton.Visible = user.CanManageEquipment;
 
-            if (!RoleAccess.CanProcessCheckouts(role))
+            if (!user.CanProcessCheckouts)
             {
                 NewCheckoutButton.Text = "Request Reservation";
             }

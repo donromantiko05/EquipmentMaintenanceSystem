@@ -50,10 +50,10 @@ Managers and repositories are created once in `Program.cs` and passed into form 
 
 - [x] UI shell for all 7 modules (sample data, empty handlers)
 - [x] Phase 0: cleanup (delete Form1), folders, App.config connection string, README
-- [ ] Phase 1: database schema, seed and procedures + ERD
-- [ ] Phase 2: models and enums
-- [ ] Phase 3: repositories and managers
-- [ ] Phase 4: real login and role-based navigation
+- [ ] Phase 1: database schema, seed and procedures + ERD (Users and Borrowers tables done)
+- [ ] Phase 2: models and enums (User/Admin/Staff/Borrower, UserRole, BorrowerStatus, AppModule done)
+- [ ] Phase 3: repositories and managers (UserRepository, UserManager done)
+- [x] Phase 4: real login and role-based navigation, plus borrower sign-up
 - [ ] Phase 5: equipment catalog and inventory
 - [ ] Phase 6: borrowers
 - [ ] Phase 7: reservation and checkout

@@ -37,14 +37,32 @@ responsible for each item, record its condition, and keep unavailable equipment 
 ## Setup
 
 1. Clone the repository and open `EquipCheckoutMaintenance_System.sln` in Visual Studio.
-2. Create the database by running the scripts in `Database/` in order
-   (`01_schema.sql`, `02_seed.sql`, `03_procedures.sql`) against `(localdb)\MSSQLLocalDB`,
-   for example from SQL Server Object Explorer or SQL Server Management Studio.
+2. Create the database by running `Database/01_schema.sql` against `(localdb)\MSSQLLocalDB`:
+   in Visual Studio open **View > SQL Server Object Explorer**, right-click
+   `(localdb)\MSSQLLocalDB` > **New Query...**, paste the script and press **Execute**
+   (Ctrl+Shift+E). The script creates the `EquipmentDb` database and is safe to run again.
+   Later phases add `02_seed.sql` and `03_procedures.sql`, run in that order.
 3. If you use SQL Server Express instead of LocalDB, change the `EquipmentDb` connection
    string in `App.config` to `Server=.\SQLEXPRESS;Database=EquipmentDb;Integrated Security=True;`.
 4. Build and run (F5).
 
-Sample login accounts will be listed here once the seed data is added.
+## Default Admin account
+
+When the app starts and the `Users` table is empty, it creates one Admin account:
+
+| Username | Temporary password |
+|----------|--------------------|
+| `admin`  | `Admin@12345`      |
+
+Change this password once the Users & Settings screen is available.
+
+## Accounts and roles
+
+- The role (Admin, Staff or Borrower) is stored in the database. The login screen only asks
+  for a username and password.
+- Borrowers can create their own account with **Create an account** on the login screen.
+  New accounts are **Pending** and cannot log in until staff activate them.
+- Admin and Staff accounts are created by an Admin in the Users & Settings screen.
 
 ## Documentation
 

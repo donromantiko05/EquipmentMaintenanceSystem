@@ -1,14 +1,16 @@
 using System;
 using System.Windows.Forms;
+using EquipCheckoutMaintenance_System.Interfaces;
+using EquipCheckoutMaintenance_System.Models;
 
 namespace EquipCheckoutMaintenance_System
 {
     public partial class ReservationCheckoutView : UserControl, IRoleAware
     {
         /// <summary>Borrowers may only request reservations for themselves.</summary>
-        void IRoleAware.ApplyRole(UserRole role)
+        void IRoleAware.ApplyAccess(User user)
         {
-            bool canProcess = RoleAccess.CanProcessCheckouts(role);
+            bool canProcess = user.CanProcessCheckouts;
 
             ApproveButton.Visible = canProcess;
             DeclineButton.Visible = canProcess;

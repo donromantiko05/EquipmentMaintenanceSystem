@@ -1,31 +1,23 @@
 using System;
 using System.Windows.Forms;
+using EquipCheckoutMaintenance_System.Models;
+using EquipCheckoutMaintenance_System.Services;
+using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System
 {
     public partial class LoginForm : Form
     {
-        public LoginForm()
+        private readonly UserManager userManager;
+
+        public LoginForm(UserManager userManager)
         {
             InitializeComponent();
-            UiTheme.SelectFirstItem(RoleComboBox);
+            this.userManager = userManager;
         }
 
-        /// <summary>Display-only name passed to the main shell header.</summary>
-        public string DisplayUserName
-        {
-            get
-            {
-                string userName = UsernameTextBox.Text.Trim();
-                return userName.Length > 0 ? userName : "Guest User";
-            }
-        }
-
-        /// <summary>Display-only role passed to the main shell header badge.</summary>
-        public string SelectedRole
-        {
-            get { return RoleComboBox.Text; }
-        }
+        /// <summary>The account that logged in. Set only when the dialog returns OK.</summary>
+        public User AuthenticatedUser { get; private set; }
 
         private void ShowPasswordCheckBox_CheckedChanged(object sender, EventArgs e)
         {
@@ -34,9 +26,43 @@ namespace EquipCheckoutMaintenance_System
 
         private void LoginButton_Click(object sender, EventArgs e)
         {
-            // UI stub: no authentication. Simply proceeds to the main shell.
-            DialogResult = DialogResult.OK;
-            Close();
+            if (UsernameTextBox.Text.Trim().Length == 0 || PasswordTextBox.Text.Length == 0)
+            {
+                MessageBox.Show("Enter your username and password.", "Login",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                // The manager checks the password and reads the role from the database.
+                User user = userManager.Authenticate(UsernameTextBox.Text, PasswordTextBox.Text);
+
+                Session.Start(user);
+                AuthenticatedUser = user;
+                DialogResult = DialogResult.OK;
+                Close();
+            }
+            catch (BusinessRuleException ex)
+            {
+                MessageBox.Show(ex.Message, "Login", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                PasswordTextBox.Clear();
+                PasswordTextBox.Focus();
+            }
+        }
+
+        private void CreateAccountLinkLabel_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            using (SignUpForm signUpForm = new SignUpForm(userManager))
+            {
+                if (signUpForm.ShowDialog(this) == DialogResult.OK)
+                {
+                    // Back on the login screen with the new username ready.
+                    UsernameTextBox.Text = signUpForm.CreatedUsername;
+                    PasswordTextBox.Clear();
+                    PasswordTextBox.Focus();
+                }
+            }
         }
 
         private void UsernameTextBox_TextChanged(object sender, EventArgs e)

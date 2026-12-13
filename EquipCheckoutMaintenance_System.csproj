@@ -65,6 +65,12 @@
     <Compile Include="Forms\EquipmentEditorForm.Designer.cs">
       <DependentUpon>EquipmentEditorForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\SignUpForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\SignUpForm.Designer.cs">
+      <DependentUpon>SignUpForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\StockAdjustmentForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -113,7 +119,21 @@
     <Compile Include="Views\ReportsView.Designer.cs">
       <DependentUpon>ReportsView.cs</DependentUpon>
     </Compile>
-    <Compile Include="RoleAccess.cs" />
+    <Compile Include="Data\DbConnectionFactory.cs" />
+    <Compile Include="Data\UserRepository.cs" />
+    <Compile Include="Interfaces\IRoleAware.cs" />
+    <Compile Include="Models\Admin.cs" />
+    <Compile Include="Models\Borrower.cs" />
+    <Compile Include="Models\Enums\AppModule.cs" />
+    <Compile Include="Models\Enums\BorrowerStatus.cs" />
+    <Compile Include="Models\Enums\UserRole.cs" />
+    <Compile Include="Models\Staff.cs" />
+    <Compile Include="Models\User.cs" />
+    <Compile Include="Services\UserManager.cs" />
+    <Compile Include="Utilities\BusinessRuleException.cs" />
+    <Compile Include="Utilities\ErrorReporter.cs" />
+    <Compile Include="Utilities\PasswordHasher.cs" />
+    <Compile Include="Utilities\Session.cs" />
     <Compile Include="UiTheme.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -149,13 +169,11 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Data\" />
-    <Folder Include="Database\" />
+    <None Include="Database\01_schema.sql" />
+    <None Include="README.md" />
+  </ItemGroup>
+  <ItemGroup>
     <Folder Include="docs\" />
-    <Folder Include="Interfaces\" />
-    <Folder Include="Models\Enums\" />
-    <Folder Include="Services\" />
-    <Folder Include="Utilities\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
