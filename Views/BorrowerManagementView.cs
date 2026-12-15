@@ -1,10 +1,18 @@
 using System;
 using System.Windows.Forms;
+using EquipCheckoutMaintenance_System.Interfaces;
+using EquipCheckoutMaintenance_System.Models;
 
 namespace EquipCheckoutMaintenance_System
 {
-    public partial class BorrowerManagementView : UserControl
+    public partial class BorrowerManagementView : UserControl, IRoleAware
     {
+        /// <summary>Admin and Staff may suspend or reinstate borrowers.</summary>
+        void IRoleAware.ApplyAccess(User user)
+        {
+            SuspendButtonsFlowPanel.Visible = user.CanChangeBorrowerStanding;
+        }
+
         public BorrowerManagementView()
         {
             InitializeComponent();

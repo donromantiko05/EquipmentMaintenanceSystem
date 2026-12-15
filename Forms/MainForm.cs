@@ -1,45 +1,59 @@
 using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
+using EquipCheckoutMaintenance_System.Interfaces;
+using EquipCheckoutMaintenance_System.Models;
+using EquipCheckoutMaintenance_System.Models.Enums;
 
 namespace EquipCheckoutMaintenance_System
 {
     public partial class MainForm : Form
     {
         private readonly Dictionary<Type, UserControl> views = new Dictionary<Type, UserControl>();
+        private readonly User currentUser;
 
-        public MainForm()
-            : this("Guest User", "Staff")
-        {
-        }
-
-        public MainForm(string userName, string role)
+        /// <param name="currentUser">The account that logged in. Its role came from the database.</param>
+        public MainForm(User currentUser)
         {
             InitializeComponent();
-            SetUserDisplay(userName, role);
+            this.currentUser = currentUser;
+            SetUserDisplay();
+            ApplyNavigationAccess();
             NavigateTo("Dashboard");
         }
 
         /// <summary>True when the window was closed through the Logout button.</summary>
         public bool LogoutRequested { get; private set; }
 
-        private void SetUserDisplay(string userName, string role)
+        private void SetUserDisplay()
         {
-            UserNameLabel.Text = userName;
-            RoleBadgeLabel.Text = role;
+            UserNameLabel.Text = currentUser.FullName;
+            RoleBadgeLabel.Text = currentUser.Role.ToString();
 
             // Visual only: badge color per role.
-            if (role.StartsWith("Admin", StringComparison.OrdinalIgnoreCase))
+            switch (currentUser.Role)
             {
-                RoleBadgeLabel.BackColor = UiTheme.Purple;
+                case UserRole.Admin:
+                    RoleBadgeLabel.BackColor = UiTheme.Purple;
+                    break;
+                case UserRole.Borrower:
+                    RoleBadgeLabel.BackColor = UiTheme.Success;
+                    break;
+                default:
+                    RoleBadgeLabel.BackColor = UiTheme.Primary;
+                    break;
             }
-            else if (role.Equals("Borrower", StringComparison.OrdinalIgnoreCase))
+        }
+
+        /// <summary>Hides sidebar buttons for screens the current user may not open.</summary>
+        private void ApplyNavigationAccess()
+        {
+            foreach (Control control in NavFlowPanel.Controls)
             {
-                RoleBadgeLabel.BackColor = UiTheme.Success;
-            }
-            else
-            {
-                RoleBadgeLabel.BackColor = UiTheme.Primary;
+                Button button = control as Button;
+                if (button == null) continue;
+
+                button.Visible = currentUser.CanAccess(Convert.ToString(button.Tag));
             }
         }
 
@@ -54,6 +68,12 @@ namespace EquipCheckoutMaintenance_System
 
         private void NavigateTo(string key)
         {
+            // Guard every route (sidebar and dashboard quick actions alike).
+            if (!currentUser.CanAccess(key))
+            {
+                return;
+            }
+
             switch (key)
             {
                 case "Dashboard":
@@ -87,6 +107,12 @@ namespace EquipCheckoutMaintenance_System
             {
                 view = new T();
                 views.Add(typeof(T), view);
+
+                IRoleAware roleAware = view as IRoleAware;
+                if (roleAware != null)
+                {
+                    roleAware.ApplyAccess(currentUser);
+                }
 
                 DashboardView dashboardView = view as DashboardView;
                 if (dashboardView != null)
@@ -141,6 +167,11 @@ namespace EquipCheckoutMaintenance_System
             }
 
             base.OnFormClosed(e);
+        }
+
+        private void HeaderLayout_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

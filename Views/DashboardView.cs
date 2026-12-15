@@ -1,10 +1,32 @@
 using System;
 using System.Windows.Forms;
+using EquipCheckoutMaintenance_System.Interfaces;
+using EquipCheckoutMaintenance_System.Models;
 
 namespace EquipCheckoutMaintenance_System
 {
-    public partial class DashboardView : UserControl
+    public partial class DashboardView : UserControl, IRoleAware
     {
+        /// <summary>Hides quick actions that lead to screens or actions the user may not use.</summary>
+        void IRoleAware.ApplyAccess(User user)
+        {
+            foreach (Control control in QuickActionsLayout.Controls)
+            {
+                Button button = control as Button;
+                if (button == null) continue;
+
+                button.Visible = user.CanAccess(Convert.ToString(button.Tag));
+            }
+
+            // "Add Equipment" opens the catalog, but only admins may add items.
+            AddEquipmentButton.Visible = user.CanManageEquipment;
+
+            if (!user.CanProcessCheckouts)
+            {
+                NewCheckoutButton.Text = "Request Reservation";
+            }
+        }
+
         /// <summary>
         /// Raised when a Quick Action button is clicked. The argument is the
         /// navigation key stored in the button's Tag (e.g. "Checkout").
