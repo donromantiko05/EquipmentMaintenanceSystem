@@ -97,7 +97,7 @@ namespace EquipCheckoutMaintenance_System
             this.SubtitleLabel.Name = "SubtitleLabel";
             this.SubtitleLabel.Size = new System.Drawing.Size(600, 50);
             this.SubtitleLabel.TabIndex = 1;
-            this.SubtitleLabel.Text = "Staff will activate your account before you can borrow equipment.";
+            this.SubtitleLabel.Text = "An admin must approve your account before you can log in.";
             this.SubtitleLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             //
             // FieldsPanel
@@ -308,7 +308,7 @@ namespace EquipCheckoutMaintenance_System
             this.PasswordLabel.Name = "PasswordLabel";
             this.PasswordLabel.Size = new System.Drawing.Size(290, 23);
             this.PasswordLabel.TabIndex = 12;
-            this.PasswordLabel.Text = "Password (8+ chars, a number, a symbol)";
+            this.PasswordLabel.Text = "Password (at least 8 characters, 1 number, 1 symbol)";
             //
             // PasswordTextBox
             //

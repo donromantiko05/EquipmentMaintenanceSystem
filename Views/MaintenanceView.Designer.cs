@@ -62,6 +62,8 @@ namespace EquipCheckoutMaintenance_System
             this.AssetLabel = new System.Windows.Forms.Label();
             this.AssetComboBox = new System.Windows.Forms.ComboBox();
             this.IssueDescriptionLabel = new System.Windows.Forms.Label();
+            this.UnitsLabel = new System.Windows.Forms.Label();
+            this.UnitsNumericUpDown = new System.Windows.Forms.NumericUpDown();
             this.IssueDescriptionTextBox = new System.Windows.Forms.TextBox();
             this.TechnicianLabel = new System.Windows.Forms.Label();
             this.TechnicianComboBox = new System.Windows.Forms.ComboBox();
@@ -90,6 +92,7 @@ namespace EquipCheckoutMaintenance_System
             this.WorkOrderCardPanel.SuspendLayout();
             this.WorkOrderFieldsLayout.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.CostNumericUpDown)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.UnitsNumericUpDown)).BeginInit();
             this.FormButtonsFlowPanel.SuspendLayout();
             this.SuspendLayout();
             //
@@ -165,6 +168,7 @@ namespace EquipCheckoutMaintenance_System
             "Cancelled"});
             this.StatusFilterComboBox.Margin = new System.Windows.Forms.Padding(3, 3, 12, 3);
             this.StatusFilterComboBox.Name = "StatusFilterComboBox";
+            this.StatusFilterComboBox.SelectedIndexChanged += new System.EventHandler(this.StatusFilterComboBox_SelectedIndexChanged);
             this.StatusFilterComboBox.Size = new System.Drawing.Size(140, 25);
             this.StatusFilterComboBox.TabIndex = 1;
             //
@@ -195,7 +199,7 @@ namespace EquipCheckoutMaintenance_System
             this.ReportedBadgeLabel.Name = "ReportedBadgeLabel";
             this.ReportedBadgeLabel.Padding = new System.Windows.Forms.Padding(8, 3, 8, 3);
             this.ReportedBadgeLabel.TabIndex = 3;
-            this.ReportedBadgeLabel.Text = "Reported 1";
+            this.ReportedBadgeLabel.Text = "Reported 0";
             //
             // ScheduledBadgeLabel
             //
@@ -207,7 +211,7 @@ namespace EquipCheckoutMaintenance_System
             this.ScheduledBadgeLabel.Name = "ScheduledBadgeLabel";
             this.ScheduledBadgeLabel.Padding = new System.Windows.Forms.Padding(8, 3, 8, 3);
             this.ScheduledBadgeLabel.TabIndex = 4;
-            this.ScheduledBadgeLabel.Text = "Scheduled 1";
+            this.ScheduledBadgeLabel.Text = "Scheduled 0";
             //
             // InProgressBadgeLabel
             //
@@ -219,7 +223,7 @@ namespace EquipCheckoutMaintenance_System
             this.InProgressBadgeLabel.Name = "InProgressBadgeLabel";
             this.InProgressBadgeLabel.Padding = new System.Windows.Forms.Padding(8, 3, 8, 3);
             this.InProgressBadgeLabel.TabIndex = 5;
-            this.InProgressBadgeLabel.Text = "In Progress 1";
+            this.InProgressBadgeLabel.Text = "In Progress 0";
             //
             // CompletedBadgeLabel
             //
@@ -231,7 +235,7 @@ namespace EquipCheckoutMaintenance_System
             this.CompletedBadgeLabel.Name = "CompletedBadgeLabel";
             this.CompletedBadgeLabel.Padding = new System.Windows.Forms.Padding(8, 3, 8, 3);
             this.CompletedBadgeLabel.TabIndex = 6;
-            this.CompletedBadgeLabel.Text = "Completed 2";
+            this.CompletedBadgeLabel.Text = "Completed 0";
             //
             // CancelledBadgeLabel
             //
@@ -243,7 +247,7 @@ namespace EquipCheckoutMaintenance_System
             this.CancelledBadgeLabel.Name = "CancelledBadgeLabel";
             this.CancelledBadgeLabel.Padding = new System.Windows.Forms.Padding(8, 3, 8, 3);
             this.CancelledBadgeLabel.TabIndex = 7;
-            this.CancelledBadgeLabel.Text = "Cancelled 1";
+            this.CancelledBadgeLabel.Text = "Cancelled 0";
             //
             // WorkOrdersCardPanel
             //
@@ -276,6 +280,7 @@ namespace EquipCheckoutMaintenance_System
             this.WorkOrdersGrid.Dock = System.Windows.Forms.DockStyle.Fill;
             this.WorkOrdersGrid.MultiSelect = false;
             this.WorkOrdersGrid.Name = "WorkOrdersGrid";
+            this.WorkOrdersGrid.SelectionChanged += new System.EventHandler(this.WorkOrdersGrid_SelectionChanged);
             this.WorkOrdersGrid.ReadOnly = true;
             this.WorkOrdersGrid.RowHeadersVisible = false;
             this.WorkOrdersGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
@@ -283,49 +288,49 @@ namespace EquipCheckoutMaintenance_System
             //
             // WoNumberColumn
             //
-            this.WoNumberColumn.FillWeight = 95F;
+            this.WoNumberColumn.FillWeight = 98F;
             this.WoNumberColumn.HeaderText = "WO #";
             this.WoNumberColumn.Name = "WoNumberColumn";
             this.WoNumberColumn.ReadOnly = true;
             //
             // WoAssetColumn
             //
-            this.WoAssetColumn.FillWeight = 65F;
+            this.WoAssetColumn.FillWeight = 76F;
             this.WoAssetColumn.HeaderText = "Asset";
             this.WoAssetColumn.Name = "WoAssetColumn";
             this.WoAssetColumn.ReadOnly = true;
             //
             // WoEquipmentColumn
             //
-            this.WoEquipmentColumn.FillWeight = 140F;
+            this.WoEquipmentColumn.FillWeight = 100F;
             this.WoEquipmentColumn.HeaderText = "Equipment";
             this.WoEquipmentColumn.Name = "WoEquipmentColumn";
             this.WoEquipmentColumn.ReadOnly = true;
             //
             // WoIssueColumn
             //
-            this.WoIssueColumn.FillWeight = 150F;
+            this.WoIssueColumn.FillWeight = 96F;
             this.WoIssueColumn.HeaderText = "Issue";
             this.WoIssueColumn.Name = "WoIssueColumn";
             this.WoIssueColumn.ReadOnly = true;
             //
             // WoTechnicianColumn
             //
-            this.WoTechnicianColumn.FillWeight = 110F;
+            this.WoTechnicianColumn.FillWeight = 88F;
             this.WoTechnicianColumn.HeaderText = "Technician / Vendor";
             this.WoTechnicianColumn.Name = "WoTechnicianColumn";
             this.WoTechnicianColumn.ReadOnly = true;
             //
             // WoScheduledColumn
             //
-            this.WoScheduledColumn.FillWeight = 85F;
+            this.WoScheduledColumn.FillWeight = 80F;
             this.WoScheduledColumn.HeaderText = "Scheduled";
             this.WoScheduledColumn.Name = "WoScheduledColumn";
             this.WoScheduledColumn.ReadOnly = true;
             //
             // WoStatusColumn
             //
-            this.WoStatusColumn.FillWeight = 90F;
+            this.WoStatusColumn.FillWeight = 98F;
             this.WoStatusColumn.HeaderText = "Status";
             this.WoStatusColumn.Name = "WoStatusColumn";
             this.WoStatusColumn.ReadOnly = true;
@@ -417,7 +422,7 @@ namespace EquipCheckoutMaintenance_System
             this.HistoryHeaderLabel.Name = "HistoryHeaderLabel";
             this.HistoryHeaderLabel.Size = new System.Drawing.Size(600, 34);
             this.HistoryHeaderLabel.TabIndex = 0;
-            this.HistoryHeaderLabel.Text = "Asset Service History  -  EQ-0005 Fluke 117 Digital Multimeter";
+            this.HistoryHeaderLabel.Text = "Asset Service History";
             //
             // WorkOrderCardPanel
             //
@@ -437,27 +442,30 @@ namespace EquipCheckoutMaintenance_System
             this.WorkOrderFieldsLayout.Controls.Add(this.WorkOrderHeaderLabel, 0, 0);
             this.WorkOrderFieldsLayout.Controls.Add(this.AssetLabel, 0, 1);
             this.WorkOrderFieldsLayout.Controls.Add(this.AssetComboBox, 1, 1);
-            this.WorkOrderFieldsLayout.Controls.Add(this.IssueDescriptionLabel, 0, 2);
-            this.WorkOrderFieldsLayout.Controls.Add(this.IssueDescriptionTextBox, 1, 2);
-            this.WorkOrderFieldsLayout.Controls.Add(this.TechnicianLabel, 0, 3);
-            this.WorkOrderFieldsLayout.Controls.Add(this.TechnicianComboBox, 1, 3);
-            this.WorkOrderFieldsLayout.Controls.Add(this.ScheduledDateLabel, 0, 4);
-            this.WorkOrderFieldsLayout.Controls.Add(this.ScheduledDatePicker, 1, 4);
-            this.WorkOrderFieldsLayout.Controls.Add(this.StartDateLabel, 0, 5);
-            this.WorkOrderFieldsLayout.Controls.Add(this.StartDatePicker, 1, 5);
-            this.WorkOrderFieldsLayout.Controls.Add(this.CompletionDateLabel, 0, 6);
-            this.WorkOrderFieldsLayout.Controls.Add(this.CompletionDatePicker, 1, 6);
-            this.WorkOrderFieldsLayout.Controls.Add(this.CostLabel, 0, 7);
-            this.WorkOrderFieldsLayout.Controls.Add(this.CostNumericUpDown, 1, 7);
-            this.WorkOrderFieldsLayout.Controls.Add(this.WorkOrderStatusLabel, 0, 8);
-            this.WorkOrderFieldsLayout.Controls.Add(this.WorkOrderStatusComboBox, 1, 8);
-            this.WorkOrderFieldsLayout.Controls.Add(this.WorkPerformedLabel, 0, 9);
-            this.WorkOrderFieldsLayout.Controls.Add(this.WorkPerformedTextBox, 1, 9);
-            this.WorkOrderFieldsLayout.Controls.Add(this.FormButtonsFlowPanel, 0, 10);
+            this.WorkOrderFieldsLayout.Controls.Add(this.UnitsLabel, 0, 2);
+            this.WorkOrderFieldsLayout.Controls.Add(this.UnitsNumericUpDown, 1, 2);
+            this.WorkOrderFieldsLayout.Controls.Add(this.IssueDescriptionLabel, 0, 3);
+            this.WorkOrderFieldsLayout.Controls.Add(this.IssueDescriptionTextBox, 1, 3);
+            this.WorkOrderFieldsLayout.Controls.Add(this.TechnicianLabel, 0, 4);
+            this.WorkOrderFieldsLayout.Controls.Add(this.TechnicianComboBox, 1, 4);
+            this.WorkOrderFieldsLayout.Controls.Add(this.ScheduledDateLabel, 0, 5);
+            this.WorkOrderFieldsLayout.Controls.Add(this.ScheduledDatePicker, 1, 5);
+            this.WorkOrderFieldsLayout.Controls.Add(this.StartDateLabel, 0, 6);
+            this.WorkOrderFieldsLayout.Controls.Add(this.StartDatePicker, 1, 6);
+            this.WorkOrderFieldsLayout.Controls.Add(this.CompletionDateLabel, 0, 7);
+            this.WorkOrderFieldsLayout.Controls.Add(this.CompletionDatePicker, 1, 7);
+            this.WorkOrderFieldsLayout.Controls.Add(this.CostLabel, 0, 8);
+            this.WorkOrderFieldsLayout.Controls.Add(this.CostNumericUpDown, 1, 8);
+            this.WorkOrderFieldsLayout.Controls.Add(this.WorkOrderStatusLabel, 0, 9);
+            this.WorkOrderFieldsLayout.Controls.Add(this.WorkOrderStatusComboBox, 1, 9);
+            this.WorkOrderFieldsLayout.Controls.Add(this.WorkPerformedLabel, 0, 10);
+            this.WorkOrderFieldsLayout.Controls.Add(this.WorkPerformedTextBox, 1, 10);
+            this.WorkOrderFieldsLayout.Controls.Add(this.FormButtonsFlowPanel, 0, 11);
             this.WorkOrderFieldsLayout.Dock = System.Windows.Forms.DockStyle.Fill;
             this.WorkOrderFieldsLayout.Name = "WorkOrderFieldsLayout";
-            this.WorkOrderFieldsLayout.RowCount = 11;
+            this.WorkOrderFieldsLayout.RowCount = 12;
             this.WorkOrderFieldsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.WorkOrderFieldsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
             this.WorkOrderFieldsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
             this.WorkOrderFieldsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 72F));
             this.WorkOrderFieldsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
@@ -480,7 +488,7 @@ namespace EquipCheckoutMaintenance_System
             this.WorkOrderHeaderLabel.Margin = new System.Windows.Forms.Padding(3, 0, 3, 10);
             this.WorkOrderHeaderLabel.Name = "WorkOrderHeaderLabel";
             this.WorkOrderHeaderLabel.TabIndex = 0;
-            this.WorkOrderHeaderLabel.Text = "Work Order  |  WO-2026-0042";
+            this.WorkOrderHeaderLabel.Text = "New Work Order";
             //
             // AssetLabel
             //
@@ -496,14 +504,27 @@ namespace EquipCheckoutMaintenance_System
             this.AssetComboBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.AssetComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.AssetComboBox.FormattingEnabled = true;
-            this.AssetComboBox.Items.AddRange(new object[] {
-            "EQ-0005 - Fluke 117 Digital Multimeter",
-            "EQ-0006 - Bosch GSB 18V Cordless Drill",
-            "EQ-0007 - Sony ZV-E10 Mirrorless Camera",
-            "EQ-0003 - Epson EB-X51 Projector",
-            "EQ-0002 - Dell Latitude 5440 Laptop"});
             this.AssetComboBox.Name = "AssetComboBox";
+            this.AssetComboBox.SelectedIndexChanged += new System.EventHandler(this.AssetComboBox_SelectedIndexChanged);
             this.AssetComboBox.TabIndex = 2;
+            // 
+            // UnitsLabel
+            // 
+            this.UnitsLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.UnitsLabel.AutoSize = true;
+            this.UnitsLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
+            this.UnitsLabel.Name = "UnitsLabel";
+            this.UnitsLabel.TabIndex = 3;
+            this.UnitsLabel.Text = "Units";
+            // 
+            // UnitsNumericUpDown
+            // 
+            this.UnitsNumericUpDown.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.UnitsNumericUpDown.Minimum = new decimal(new int[] {1, 0, 0, 0});
+            this.UnitsNumericUpDown.Name = "UnitsNumericUpDown";
+            this.UnitsNumericUpDown.Size = new System.Drawing.Size(100, 25);
+            this.UnitsNumericUpDown.TabIndex = 4;
+            this.UnitsNumericUpDown.Value = new decimal(new int[] {1, 0, 0, 0});
             //
             // IssueDescriptionLabel
             //
@@ -512,7 +533,7 @@ namespace EquipCheckoutMaintenance_System
             this.IssueDescriptionLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
             this.IssueDescriptionLabel.Margin = new System.Windows.Forms.Padding(3, 8, 3, 0);
             this.IssueDescriptionLabel.Name = "IssueDescriptionLabel";
-            this.IssueDescriptionLabel.TabIndex = 3;
+            this.IssueDescriptionLabel.TabIndex = 5;
             this.IssueDescriptionLabel.Text = "Issue Description";
             //
             // IssueDescriptionTextBox
@@ -520,9 +541,9 @@ namespace EquipCheckoutMaintenance_System
             this.IssueDescriptionTextBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this.IssueDescriptionTextBox.Multiline = true;
             this.IssueDescriptionTextBox.Name = "IssueDescriptionTextBox";
+            this.IssueDescriptionTextBox.MaxLength = 500;
             this.IssueDescriptionTextBox.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.IssueDescriptionTextBox.TabIndex = 4;
-            this.IssueDescriptionTextBox.Text = "Voltage readings drift by about 2% compared to the reference meter.";
+            this.IssueDescriptionTextBox.TabIndex = 6;
             //
             // TechnicianLabel
             //
@@ -530,20 +551,16 @@ namespace EquipCheckoutMaintenance_System
             this.TechnicianLabel.AutoSize = true;
             this.TechnicianLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
             this.TechnicianLabel.Name = "TechnicianLabel";
-            this.TechnicianLabel.TabIndex = 5;
+            this.TechnicianLabel.TabIndex = 7;
             this.TechnicianLabel.Text = "Technician / Vendor";
             //
             // TechnicianComboBox
             //
             this.TechnicianComboBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.TechnicianComboBox.FormattingEnabled = true;
-            this.TechnicianComboBox.Items.AddRange(new object[] {
-            "MetroCal Services",
-            "R. Aquino (In-house)",
-            "Dell Service Center",
-            "Epson Authorized Service"});
             this.TechnicianComboBox.Name = "TechnicianComboBox";
-            this.TechnicianComboBox.TabIndex = 6;
+            this.TechnicianComboBox.MaxLength = 100;
+            this.TechnicianComboBox.TabIndex = 8;
             //
             // ScheduledDateLabel
             //
@@ -551,7 +568,7 @@ namespace EquipCheckoutMaintenance_System
             this.ScheduledDateLabel.AutoSize = true;
             this.ScheduledDateLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
             this.ScheduledDateLabel.Name = "ScheduledDateLabel";
-            this.ScheduledDateLabel.TabIndex = 7;
+            this.ScheduledDateLabel.TabIndex = 9;
             this.ScheduledDateLabel.Text = "Scheduled Date";
             //
             // ScheduledDatePicker
@@ -560,7 +577,7 @@ namespace EquipCheckoutMaintenance_System
             this.ScheduledDatePicker.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.ScheduledDatePicker.Name = "ScheduledDatePicker";
             this.ScheduledDatePicker.Size = new System.Drawing.Size(160, 25);
-            this.ScheduledDatePicker.TabIndex = 8;
+            this.ScheduledDatePicker.TabIndex = 10;
             //
             // StartDateLabel
             //
@@ -568,7 +585,7 @@ namespace EquipCheckoutMaintenance_System
             this.StartDateLabel.AutoSize = true;
             this.StartDateLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
             this.StartDateLabel.Name = "StartDateLabel";
-            this.StartDateLabel.TabIndex = 9;
+            this.StartDateLabel.TabIndex = 11;
             this.StartDateLabel.Text = "Start Date";
             //
             // StartDatePicker
@@ -576,9 +593,8 @@ namespace EquipCheckoutMaintenance_System
             this.StartDatePicker.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.StartDatePicker.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.StartDatePicker.Name = "StartDatePicker";
-            this.StartDatePicker.ShowCheckBox = true;
             this.StartDatePicker.Size = new System.Drawing.Size(160, 25);
-            this.StartDatePicker.TabIndex = 10;
+            this.StartDatePicker.TabIndex = 12;
             //
             // CompletionDateLabel
             //
@@ -586,18 +602,17 @@ namespace EquipCheckoutMaintenance_System
             this.CompletionDateLabel.AutoSize = true;
             this.CompletionDateLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
             this.CompletionDateLabel.Name = "CompletionDateLabel";
-            this.CompletionDateLabel.TabIndex = 11;
+            this.CompletionDateLabel.TabIndex = 13;
             this.CompletionDateLabel.Text = "Completion Date";
             //
             // CompletionDatePicker
             //
             this.CompletionDatePicker.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.CompletionDatePicker.Checked = false;
             this.CompletionDatePicker.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.CompletionDatePicker.Name = "CompletionDatePicker";
-            this.CompletionDatePicker.ShowCheckBox = true;
+            this.CompletionDatePicker.Enabled = false;
             this.CompletionDatePicker.Size = new System.Drawing.Size(160, 25);
-            this.CompletionDatePicker.TabIndex = 12;
+            this.CompletionDatePicker.TabIndex = 14;
             //
             // CostLabel
             //
@@ -605,7 +620,7 @@ namespace EquipCheckoutMaintenance_System
             this.CostLabel.AutoSize = true;
             this.CostLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
             this.CostLabel.Name = "CostLabel";
-            this.CostLabel.TabIndex = 13;
+            this.CostLabel.TabIndex = 15;
             this.CostLabel.Text = "Cost";
             //
             // CostNumericUpDown
@@ -618,14 +633,10 @@ namespace EquipCheckoutMaintenance_System
             0,
             0});
             this.CostNumericUpDown.Name = "CostNumericUpDown";
+            this.CostNumericUpDown.Enabled = false;
             this.CostNumericUpDown.Size = new System.Drawing.Size(160, 25);
-            this.CostNumericUpDown.TabIndex = 14;
+            this.CostNumericUpDown.TabIndex = 16;
             this.CostNumericUpDown.ThousandsSeparator = true;
-            this.CostNumericUpDown.Value = new decimal(new int[] {
-            1800,
-            0,
-            0,
-            0});
             //
             // WorkOrderStatusLabel
             //
@@ -633,7 +644,7 @@ namespace EquipCheckoutMaintenance_System
             this.WorkOrderStatusLabel.AutoSize = true;
             this.WorkOrderStatusLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
             this.WorkOrderStatusLabel.Name = "WorkOrderStatusLabel";
-            this.WorkOrderStatusLabel.TabIndex = 15;
+            this.WorkOrderStatusLabel.TabIndex = 17;
             this.WorkOrderStatusLabel.Text = "Status";
             //
             // WorkOrderStatusComboBox
@@ -641,15 +652,10 @@ namespace EquipCheckoutMaintenance_System
             this.WorkOrderStatusComboBox.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.WorkOrderStatusComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.WorkOrderStatusComboBox.FormattingEnabled = true;
-            this.WorkOrderStatusComboBox.Items.AddRange(new object[] {
-            "Reported",
-            "Scheduled",
-            "In Progress",
-            "Completed",
-            "Cancelled"});
             this.WorkOrderStatusComboBox.Name = "WorkOrderStatusComboBox";
+            this.WorkOrderStatusComboBox.SelectedIndexChanged += new System.EventHandler(this.WorkOrderStatusComboBox_SelectedIndexChanged);
             this.WorkOrderStatusComboBox.Size = new System.Drawing.Size(160, 25);
-            this.WorkOrderStatusComboBox.TabIndex = 16;
+            this.WorkOrderStatusComboBox.TabIndex = 18;
             //
             // WorkPerformedLabel
             //
@@ -658,7 +664,7 @@ namespace EquipCheckoutMaintenance_System
             this.WorkPerformedLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
             this.WorkPerformedLabel.Margin = new System.Windows.Forms.Padding(3, 8, 3, 0);
             this.WorkPerformedLabel.Name = "WorkPerformedLabel";
-            this.WorkPerformedLabel.TabIndex = 17;
+            this.WorkPerformedLabel.TabIndex = 19;
             this.WorkPerformedLabel.Text = "Work Performed";
             //
             // WorkPerformedTextBox
@@ -666,9 +672,9 @@ namespace EquipCheckoutMaintenance_System
             this.WorkPerformedTextBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this.WorkPerformedTextBox.Multiline = true;
             this.WorkPerformedTextBox.Name = "WorkPerformedTextBox";
+            this.WorkPerformedTextBox.ReadOnly = true;
             this.WorkPerformedTextBox.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.WorkPerformedTextBox.TabIndex = 18;
-            this.WorkPerformedTextBox.Text = "Unit sent to vendor for calibration. Awaiting certificate.";
+            this.WorkPerformedTextBox.TabIndex = 20;
             //
             // FormButtonsFlowPanel
             //
@@ -680,7 +686,7 @@ namespace EquipCheckoutMaintenance_System
             this.FormButtonsFlowPanel.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
             this.FormButtonsFlowPanel.Margin = new System.Windows.Forms.Padding(0, 12, 0, 0);
             this.FormButtonsFlowPanel.Name = "FormButtonsFlowPanel";
-            this.FormButtonsFlowPanel.TabIndex = 19;
+            this.FormButtonsFlowPanel.TabIndex = 21;
             //
             // SaveWorkOrderButton
             //
@@ -735,6 +741,7 @@ namespace EquipCheckoutMaintenance_System
             this.WorkOrderFieldsLayout.ResumeLayout(false);
             this.WorkOrderFieldsLayout.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.CostNumericUpDown)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.UnitsNumericUpDown)).EndInit();
             this.FormButtonsFlowPanel.ResumeLayout(false);
             this.FormButtonsFlowPanel.PerformLayout();
             this.ResumeLayout(false);
@@ -778,6 +785,8 @@ namespace EquipCheckoutMaintenance_System
         private System.Windows.Forms.Label AssetLabel;
         private System.Windows.Forms.ComboBox AssetComboBox;
         private System.Windows.Forms.Label IssueDescriptionLabel;
+        private System.Windows.Forms.Label UnitsLabel;
+        private System.Windows.Forms.NumericUpDown UnitsNumericUpDown;
         private System.Windows.Forms.TextBox IssueDescriptionTextBox;
         private System.Windows.Forms.Label TechnicianLabel;
         private System.Windows.Forms.ComboBox TechnicianComboBox;

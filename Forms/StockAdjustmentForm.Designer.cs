@@ -27,6 +27,7 @@ namespace EquipCheckoutMaintenance_System
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.HeaderPanel = new System.Windows.Forms.Panel();
             this.HeaderSubtitleLabel = new System.Windows.Forms.Label();
             this.HeaderTitleLabel = new System.Windows.Forms.Label();
@@ -50,11 +51,13 @@ namespace EquipCheckoutMaintenance_System
             this.AdjustmentDatePicker = new System.Windows.Forms.DateTimePicker();
             this.AdjustmentReasonLabel = new System.Windows.Forms.Label();
             this.AdjustmentReasonTextBox = new System.Windows.Forms.TextBox();
+            this.AdjustmentErrorProvider = new System.Windows.Forms.ErrorProvider(this.components);
             this.HeaderPanel.SuspendLayout();
             this.ButtonBarPanel.SuspendLayout();
             this.ButtonFlowPanel.SuspendLayout();
             this.FieldsLayout.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.AdjustmentQuantityNumericUpDown)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.AdjustmentErrorProvider)).BeginInit();
             this.SuspendLayout();
             //
             // HeaderPanel
@@ -255,6 +258,7 @@ namespace EquipCheckoutMaintenance_System
             "Write-off (Damaged / Lost)"});
             this.AdjustmentTypeComboBox.Name = "AdjustmentTypeComboBox";
             this.AdjustmentTypeComboBox.TabIndex = 7;
+            this.AdjustmentTypeComboBox.SelectedIndexChanged += new System.EventHandler(this.AdjustmentTypeComboBox_SelectedIndexChanged);
             //
             // AdjustmentQuantityLabel
             //
@@ -312,11 +316,17 @@ namespace EquipCheckoutMaintenance_System
             // AdjustmentReasonTextBox
             //
             this.AdjustmentReasonTextBox.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.AdjustmentReasonTextBox.Margin = new System.Windows.Forms.Padding(3, 9, 3, 3);
+            this.AdjustmentReasonTextBox.Margin = new System.Windows.Forms.Padding(3, 9, 18, 3);
+            this.AdjustmentReasonTextBox.MaxLength = 300;
             this.AdjustmentReasonTextBox.Multiline = true;
             this.AdjustmentReasonTextBox.Name = "AdjustmentReasonTextBox";
             this.AdjustmentReasonTextBox.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.AdjustmentReasonTextBox.TabIndex = 13;
+            // 
+            // AdjustmentErrorProvider
+            // 
+            this.AdjustmentErrorProvider.BlinkStyle = System.Windows.Forms.ErrorBlinkStyle.NeverBlink;
+            this.AdjustmentErrorProvider.ContainerControl = this;
             //
             // StockAdjustmentForm
             //
@@ -343,6 +353,7 @@ namespace EquipCheckoutMaintenance_System
             this.FieldsLayout.ResumeLayout(false);
             this.FieldsLayout.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.AdjustmentQuantityNumericUpDown)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.AdjustmentErrorProvider)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -372,5 +383,6 @@ namespace EquipCheckoutMaintenance_System
         private System.Windows.Forms.DateTimePicker AdjustmentDatePicker;
         private System.Windows.Forms.Label AdjustmentReasonLabel;
         private System.Windows.Forms.TextBox AdjustmentReasonTextBox;
+        private System.Windows.Forms.ErrorProvider AdjustmentErrorProvider;
     }
 }

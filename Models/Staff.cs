@@ -4,7 +4,7 @@ namespace EquipCheckoutMaintenance_System.Models
 {
     /// <summary>
     /// Staff: registers borrowers, processes checkouts and returns, reports problems.
-    /// May open every screen except Users and Settings.
+    /// Approving accounts and answering borrower requests is done by the Admin.
     /// </summary>
     public class Staff : User
     {
@@ -20,7 +20,14 @@ namespace EquipCheckoutMaintenance_System.Models
 
         public override bool CanAccess(AppModule module)
         {
-            return module != AppModule.UsersSettings;
+            return module != AppModule.UsersSettings
+                && module != AppModule.Requests
+                && module != AppModule.Profile;
+        }
+
+        public override bool CanViewEquipmentHistory
+        {
+            get { return true; }
         }
 
         public override bool CanProcessCheckouts

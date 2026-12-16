@@ -1,3 +1,4 @@
+using System;
 using System.Configuration;
 using System.Data.SqlClient;
 
@@ -27,6 +28,28 @@ namespace EquipCheckoutMaintenance_System.Data
         public SqlConnection Create()
         {
             return new SqlConnection(connectionString);
+        }
+
+        /// <summary>Runs the given work in one transaction: all of it is saved, or none of it.</summary>
+        public void RunInTransaction(Action<SqlConnection, SqlTransaction> work)
+        {
+            using (SqlConnection connection = Create())
+            {
+                connection.Open();
+                using (SqlTransaction transaction = connection.BeginTransaction())
+                {
+                    try
+                    {
+                        work(connection, transaction);
+                        transaction.Commit();
+                    }
+                    catch
+                    {
+                        transaction.Rollback();
+                        throw;
+                    }
+                }
+            }
         }
     }
 }

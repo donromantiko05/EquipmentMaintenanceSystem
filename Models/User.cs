@@ -56,8 +56,26 @@ namespace EquipCheckoutMaintenance_System.Models
             get { return false; }
         }
 
+        /// <summary>See what happened to an item: transfers, stock changes and so on.</summary>
+        public virtual bool CanViewEquipmentHistory
+        {
+            get { return false; }
+        }
+
         /// <summary>Approve or decline reservations and process checkouts.</summary>
         public virtual bool CanProcessCheckouts
+        {
+            get { return false; }
+        }
+
+        /// <summary>Schedule, start, complete and cancel work orders.</summary>
+        public virtual bool CanManageMaintenance
+        {
+            get { return false; }
+        }
+
+        /// <summary>Resolve damage reports and change the late penalty rule.</summary>
+        public virtual bool CanReviewIssues
         {
             get { return false; }
         }
@@ -66,6 +84,24 @@ namespace EquipCheckoutMaintenance_System.Models
         public virtual bool CanChangeBorrowerStanding
         {
             get { return false; }
+        }
+
+        /// <summary>Approve new borrower accounts so they can log in.</summary>
+        public virtual bool CanApproveBorrowers
+        {
+            get { return false; }
+        }
+
+        /// <summary>See every borrower request and approve or decline it.</summary>
+        public virtual bool CanRespondToRequests
+        {
+            get { return false; }
+        }
+
+        /// <summary>Lets a subclass change the name after its details were edited.</summary>
+        protected void ChangeFullName(string fullName)
+        {
+            FullName = fullName;
         }
 
         /// <summary>Stores a new password hash and salt (made by PasswordHasher).</summary>

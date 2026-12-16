@@ -41,6 +41,7 @@ namespace EquipCheckoutMaintenance_System
             this.BodyLayout = new System.Windows.Forms.TableLayoutPanel();
             this.AvailableCardPanel = new System.Windows.Forms.Panel();
             this.AvailableGrid = new System.Windows.Forms.DataGridView();
+            this.AvailPickColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.AvailAssetTagColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.AvailNameColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.AvailCategoryColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -48,6 +49,23 @@ namespace EquipCheckoutMaintenance_System
             this.AvailConditionColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.AvailQuantityColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.AvailableHeaderLabel = new System.Windows.Forms.Label();
+            this.LeftLayout = new System.Windows.Forms.TableLayoutPanel();
+            this.ReservationsCardPanel = new System.Windows.Forms.Panel();
+            this.ReservationsGrid = new System.Windows.Forms.DataGridView();
+            this.ReservationNoColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ReservationBorrowerColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ReservationItemColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ReservationQuantityColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ReservationPickupColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ReservationReturnColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ReservationStatusColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ShowClosedCheckBox = new System.Windows.Forms.CheckBox();
+            this.ReservationsHeaderLabel = new System.Windows.Forms.Label();
+            this.CancelReservationButton = new System.Windows.Forms.Button();
+            this.SlipButtonsFlowPanel = new System.Windows.Forms.FlowLayoutPanel();
+            this.PrintSlipButton = new System.Windows.Forms.Button();
+            this.ViewCheckoutsButton = new System.Windows.Forms.Button();
+            this.RightScrollPanel = new System.Windows.Forms.Panel();
             this.RightLayout = new System.Windows.Forms.TableLayoutPanel();
             this.CheckoutCardPanel = new System.Windows.Forms.Panel();
             this.CheckoutFieldsLayout = new System.Windows.Forms.TableLayoutPanel();
@@ -80,6 +98,11 @@ namespace EquipCheckoutMaintenance_System
             this.BodyLayout.SuspendLayout();
             this.AvailableCardPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.AvailableGrid)).BeginInit();
+            this.LeftLayout.SuspendLayout();
+            this.ReservationsCardPanel.SuspendLayout();
+            this.SlipButtonsFlowPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.ReservationsGrid)).BeginInit();
+            this.RightScrollPanel.SuspendLayout();
             this.RightLayout.SuspendLayout();
             this.CheckoutCardPanel.SuspendLayout();
             this.CheckoutFieldsLayout.SuspendLayout();
@@ -137,15 +160,6 @@ namespace EquipCheckoutMaintenance_System
             this.CategoryComboBox.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.CategoryComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.CategoryComboBox.FormattingEnabled = true;
-            this.CategoryComboBox.Items.AddRange(new object[] {
-            "All Categories",
-            "Cameras & Photography",
-            "Laptops & Computers",
-            "Audio Equipment",
-            "Projectors & Displays",
-            "Lab Instruments",
-            "Power Tools",
-            "Networking"});
             this.CategoryComboBox.Margin = new System.Windows.Forms.Padding(3, 3, 12, 3);
             this.CategoryComboBox.Name = "CategoryComboBox";
             this.CategoryComboBox.Size = new System.Drawing.Size(150, 25);
@@ -165,13 +179,6 @@ namespace EquipCheckoutMaintenance_System
             this.LocationComboBox.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.LocationComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.LocationComboBox.FormattingEnabled = true;
-            this.LocationComboBox.Items.AddRange(new object[] {
-            "All Locations",
-            "Main Storage Room",
-            "AV Room 101",
-            "IT Office",
-            "Science Lab B",
-            "Engineering Workshop"});
             this.LocationComboBox.Margin = new System.Windows.Forms.Padding(3, 3, 12, 3);
             this.LocationComboBox.Name = "LocationComboBox";
             this.LocationComboBox.Size = new System.Drawing.Size(150, 25);
@@ -233,8 +240,8 @@ namespace EquipCheckoutMaintenance_System
             this.BodyLayout.ColumnCount = 2;
             this.BodyLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.BodyLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.BodyLayout.Controls.Add(this.AvailableCardPanel, 0, 0);
-            this.BodyLayout.Controls.Add(this.RightLayout, 1, 0);
+            this.BodyLayout.Controls.Add(this.LeftLayout, 0, 0);
+            this.BodyLayout.Controls.Add(this.RightScrollPanel, 1, 0);
             this.BodyLayout.Dock = System.Windows.Forms.DockStyle.Fill;
             this.BodyLayout.Margin = new System.Windows.Forms.Padding(0);
             this.BodyLayout.Name = "BodyLayout";
@@ -263,6 +270,7 @@ namespace EquipCheckoutMaintenance_System
             this.AvailableGrid.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.AvailableGrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.AvailableGrid.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.AvailPickColumn,
             this.AvailAssetTagColumn,
             this.AvailNameColumn,
             this.AvailCategoryColumn,
@@ -272,14 +280,25 @@ namespace EquipCheckoutMaintenance_System
             this.AvailableGrid.Dock = System.Windows.Forms.DockStyle.Fill;
             this.AvailableGrid.MultiSelect = false;
             this.AvailableGrid.Name = "AvailableGrid";
+            this.AvailableGrid.SelectionChanged += new System.EventHandler(this.AvailableGrid_SelectionChanged);
+            this.AvailableGrid.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.AvailableGrid_CellClick);
+            this.AvailableGrid.KeyDown += new System.Windows.Forms.KeyEventHandler(this.AvailableGrid_KeyDown);
             this.AvailableGrid.ReadOnly = true;
             this.AvailableGrid.RowHeadersVisible = false;
             this.AvailableGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.AvailableGrid.TabIndex = 1;
             //
+            // AvailPickColumn
+            //
+            this.AvailPickColumn.FillWeight = 52F;
+            this.AvailPickColumn.HeaderText = "Pick";
+            this.AvailPickColumn.Name = "AvailPickColumn";
+            this.AvailPickColumn.ReadOnly = true;
+            this.AvailPickColumn.Visible = false;
+            //
             // AvailAssetTagColumn
             //
-            this.AvailAssetTagColumn.FillWeight = 75F;
+            this.AvailAssetTagColumn.FillWeight = 90F;
             this.AvailAssetTagColumn.HeaderText = "Asset Tag";
             this.AvailAssetTagColumn.Name = "AvailAssetTagColumn";
             this.AvailAssetTagColumn.ReadOnly = true;
@@ -293,29 +312,29 @@ namespace EquipCheckoutMaintenance_System
             //
             // AvailCategoryColumn
             //
-            this.AvailCategoryColumn.FillWeight = 115F;
+            this.AvailCategoryColumn.FillWeight = 105F;
             this.AvailCategoryColumn.HeaderText = "Category";
             this.AvailCategoryColumn.Name = "AvailCategoryColumn";
             this.AvailCategoryColumn.ReadOnly = true;
             //
             // AvailLocationColumn
             //
-            this.AvailLocationColumn.FillWeight = 110F;
+            this.AvailLocationColumn.FillWeight = 105F;
             this.AvailLocationColumn.HeaderText = "Location";
             this.AvailLocationColumn.Name = "AvailLocationColumn";
             this.AvailLocationColumn.ReadOnly = true;
             //
             // AvailConditionColumn
             //
-            this.AvailConditionColumn.FillWeight = 85F;
+            this.AvailConditionColumn.FillWeight = 95F;
             this.AvailConditionColumn.HeaderText = "Condition";
             this.AvailConditionColumn.Name = "AvailConditionColumn";
             this.AvailConditionColumn.ReadOnly = true;
             //
             // AvailQuantityColumn
             //
-            this.AvailQuantityColumn.FillWeight = 55F;
-            this.AvailQuantityColumn.HeaderText = "Qty";
+            this.AvailQuantityColumn.FillWeight = 50F;
+            this.AvailQuantityColumn.HeaderText = "Free";
             this.AvailQuantityColumn.Name = "AvailQuantityColumn";
             this.AvailQuantityColumn.ReadOnly = true;
             //
@@ -328,6 +347,137 @@ namespace EquipCheckoutMaintenance_System
             this.AvailableHeaderLabel.Size = new System.Drawing.Size(500, 36);
             this.AvailableHeaderLabel.TabIndex = 0;
             this.AvailableHeaderLabel.Text = "Available Equipment";
+            // 
+            // LeftLayout
+            // 
+            this.LeftLayout.ColumnCount = 1;
+            this.LeftLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.LeftLayout.Controls.Add(this.AvailableCardPanel, 0, 0);
+            this.LeftLayout.Controls.Add(this.ReservationsCardPanel, 0, 1);
+            this.LeftLayout.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.LeftLayout.Margin = new System.Windows.Forms.Padding(0);
+            this.LeftLayout.Name = "LeftLayout";
+            this.LeftLayout.RowCount = 2;
+            this.LeftLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.LeftLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.LeftLayout.TabIndex = 0;
+            //
+            // ReservationsCardPanel
+            //
+            this.ReservationsCardPanel.BackColor = System.Drawing.Color.White;
+            this.ReservationsCardPanel.Controls.Add(this.ReservationsGrid);
+            this.ReservationsCardPanel.Controls.Add(this.ShowClosedCheckBox);
+            this.ReservationsCardPanel.Controls.Add(this.ReservationsHeaderLabel);
+            this.ReservationsCardPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.ReservationsCardPanel.Margin = new System.Windows.Forms.Padding(0, 0, 16, 0);
+            this.ReservationsCardPanel.Name = "ReservationsCardPanel";
+            this.ReservationsCardPanel.Padding = new System.Windows.Forms.Padding(16);
+            this.ReservationsCardPanel.TabIndex = 1;
+            //
+            // ReservationsGrid
+            //
+            this.ReservationsGrid.AllowUserToAddRows = false;
+            this.ReservationsGrid.AllowUserToDeleteRows = false;
+            this.ReservationsGrid.AllowUserToResizeRows = false;
+            this.ReservationsGrid.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.ReservationsGrid.BackgroundColor = System.Drawing.Color.White;
+            this.ReservationsGrid.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.ReservationsGrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.ReservationsGrid.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.ReservationNoColumn,
+            this.ReservationBorrowerColumn,
+            this.ReservationItemColumn,
+            this.ReservationQuantityColumn,
+            this.ReservationPickupColumn,
+            this.ReservationReturnColumn,
+            this.ReservationStatusColumn});
+            this.ReservationsGrid.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.ReservationsGrid.MultiSelect = false;
+            this.ReservationsGrid.Name = "ReservationsGrid";
+            this.ReservationsGrid.SelectionChanged += new System.EventHandler(this.ReservationsGrid_SelectionChanged);
+            this.ReservationsGrid.ReadOnly = true;
+            this.ReservationsGrid.RowHeadersVisible = false;
+            this.ReservationsGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.ReservationsGrid.TabIndex = 1;
+            // 
+            // ReservationNoColumn
+            // 
+            this.ReservationNoColumn.FillWeight = 35F;
+            this.ReservationNoColumn.HeaderText = "No.";
+            this.ReservationNoColumn.Name = "ReservationNoColumn";
+            this.ReservationNoColumn.ReadOnly = true;
+            // 
+            // ReservationBorrowerColumn
+            // 
+            this.ReservationBorrowerColumn.FillWeight = 85F;
+            this.ReservationBorrowerColumn.HeaderText = "Borrower";
+            this.ReservationBorrowerColumn.Name = "ReservationBorrowerColumn";
+            this.ReservationBorrowerColumn.ReadOnly = true;
+            // 
+            // ReservationItemColumn
+            // 
+            this.ReservationItemColumn.FillWeight = 120F;
+            this.ReservationItemColumn.HeaderText = "Equipment";
+            this.ReservationItemColumn.Name = "ReservationItemColumn";
+            this.ReservationItemColumn.ReadOnly = true;
+            // 
+            // ReservationQuantityColumn
+            // 
+            this.ReservationQuantityColumn.FillWeight = 35F;
+            this.ReservationQuantityColumn.HeaderText = "Qty";
+            this.ReservationQuantityColumn.Name = "ReservationQuantityColumn";
+            this.ReservationQuantityColumn.ReadOnly = true;
+            // 
+            // ReservationPickupColumn
+            // 
+            this.ReservationPickupColumn.FillWeight = 68F;
+            this.ReservationPickupColumn.HeaderText = "Pickup";
+            this.ReservationPickupColumn.Name = "ReservationPickupColumn";
+            this.ReservationPickupColumn.ReadOnly = true;
+            // 
+            // ReservationReturnColumn
+            // 
+            this.ReservationReturnColumn.FillWeight = 68F;
+            this.ReservationReturnColumn.HeaderText = "Return";
+            this.ReservationReturnColumn.Name = "ReservationReturnColumn";
+            this.ReservationReturnColumn.ReadOnly = true;
+            // 
+            // ReservationStatusColumn
+            // 
+            this.ReservationStatusColumn.FillWeight = 85F;
+            this.ReservationStatusColumn.HeaderText = "Status";
+            this.ReservationStatusColumn.Name = "ReservationStatusColumn";
+            this.ReservationStatusColumn.ReadOnly = true;
+            // 
+            // ShowClosedCheckBox
+            // 
+            this.ShowClosedCheckBox.Dock = System.Windows.Forms.DockStyle.Top;
+            this.ShowClosedCheckBox.Name = "ShowClosedCheckBox";
+            this.ShowClosedCheckBox.Size = new System.Drawing.Size(500, 26);
+            this.ShowClosedCheckBox.TabIndex = 1;
+            this.ShowClosedCheckBox.Text = "Show declined, cancelled and fulfilled";
+            this.ShowClosedCheckBox.UseVisualStyleBackColor = true;
+            this.ShowClosedCheckBox.CheckedChanged += new System.EventHandler(this.ShowClosedCheckBox_CheckedChanged);
+            //
+            // ReservationsHeaderLabel
+            //
+            this.ReservationsHeaderLabel.Dock = System.Windows.Forms.DockStyle.Top;
+            this.ReservationsHeaderLabel.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold);
+            this.ReservationsHeaderLabel.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.ReservationsHeaderLabel.Name = "ReservationsHeaderLabel";
+            this.ReservationsHeaderLabel.Size = new System.Drawing.Size(500, 36);
+            this.ReservationsHeaderLabel.TabIndex = 0;
+            this.ReservationsHeaderLabel.Text = "Reservations";
+            //
+            // RightScrollPanel
+            //
+            this.RightScrollPanel.AutoScroll = true;
+            this.RightScrollPanel.AutoScrollMinSize = new System.Drawing.Size(0, 780);
+            this.RightScrollPanel.Controls.Add(this.RightLayout);
+            this.RightScrollPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.RightScrollPanel.Margin = new System.Windows.Forms.Padding(0);
+            this.RightScrollPanel.Name = "RightScrollPanel";
+            this.RightScrollPanel.TabIndex = 1;
             //
             // RightLayout
             //
@@ -339,9 +489,64 @@ namespace EquipCheckoutMaintenance_System
             this.RightLayout.Margin = new System.Windows.Forms.Padding(0);
             this.RightLayout.Name = "RightLayout";
             this.RightLayout.RowCount = 2;
-            this.RightLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 400F));
+            this.RightLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 440F));
             this.RightLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.RightLayout.TabIndex = 1;
+            //
+            // CancelReservationButton
+            //
+            this.CancelReservationButton.BackColor = System.Drawing.Color.FromArgb(220, 38, 38);
+            this.CancelReservationButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.CancelReservationButton.FlatAppearance.BorderSize = 0;
+            this.CancelReservationButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.CancelReservationButton.ForeColor = System.Drawing.Color.White;
+            this.CancelReservationButton.Margin = new System.Windows.Forms.Padding(0, 3, 6, 3);
+            this.CancelReservationButton.Name = "CancelReservationButton";
+            this.CancelReservationButton.Size = new System.Drawing.Size(150, 36);
+            this.CancelReservationButton.TabIndex = 4;
+            this.CancelReservationButton.Text = "Cancel Reservation";
+            this.CancelReservationButton.UseVisualStyleBackColor = false;
+            this.CancelReservationButton.Click += new System.EventHandler(this.CancelReservationButton_Click);
+            //
+            // PrintSlipButton
+            //
+            this.PrintSlipButton.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.PrintSlipButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.PrintSlipButton.FlatAppearance.BorderSize = 0;
+            this.PrintSlipButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.PrintSlipButton.ForeColor = System.Drawing.Color.White;
+            this.PrintSlipButton.Margin = new System.Windows.Forms.Padding(0, 3, 6, 3);
+            this.PrintSlipButton.Name = "PrintSlipButton";
+            this.PrintSlipButton.Size = new System.Drawing.Size(110, 36);
+            this.PrintSlipButton.TabIndex = 0;
+            this.PrintSlipButton.Text = "Print Slip";
+            this.PrintSlipButton.UseVisualStyleBackColor = false;
+            this.PrintSlipButton.Click += new System.EventHandler(this.PrintSlipButton_Click);
+            //
+            // ViewCheckoutsButton
+            //
+            this.ViewCheckoutsButton.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.ViewCheckoutsButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.ViewCheckoutsButton.FlatAppearance.BorderSize = 0;
+            this.ViewCheckoutsButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.ViewCheckoutsButton.ForeColor = System.Drawing.Color.White;
+            this.ViewCheckoutsButton.Margin = new System.Windows.Forms.Padding(0, 3, 6, 3);
+            this.ViewCheckoutsButton.Name = "ViewCheckoutsButton";
+            this.ViewCheckoutsButton.Size = new System.Drawing.Size(130, 36);
+            this.ViewCheckoutsButton.TabIndex = 1;
+            this.ViewCheckoutsButton.Text = "View Checkouts";
+            this.ViewCheckoutsButton.UseVisualStyleBackColor = false;
+            this.ViewCheckoutsButton.Click += new System.EventHandler(this.ViewCheckoutsButton_Click);
+            // 
+            // SlipButtonsFlowPanel
+            // 
+            this.SlipButtonsFlowPanel.Controls.Add(this.PrintSlipButton);
+            this.SlipButtonsFlowPanel.Controls.Add(this.ViewCheckoutsButton);
+            this.SlipButtonsFlowPanel.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.SlipButtonsFlowPanel.Name = "SlipButtonsFlowPanel";
+            this.SlipButtonsFlowPanel.Padding = new System.Windows.Forms.Padding(0, 8, 0, 0);
+            this.SlipButtonsFlowPanel.Size = new System.Drawing.Size(440, 50);
+            this.SlipButtonsFlowPanel.TabIndex = 2;
             //
             // CheckoutCardPanel
             //
@@ -402,12 +607,7 @@ namespace EquipCheckoutMaintenance_System
             //
             this.BorrowerComboBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.BorrowerComboBox.FormattingEnabled = true;
-            this.BorrowerComboBox.Items.AddRange(new object[] {
-            "STU-2024-1042 - Juan Dela Cruz",
-            "STU-2024-1107 - Ana Reyes",
-            "FAC-0021 - Mark Villanueva",
-            "STU-2023-0988 - Liza Gomez",
-            "STU-2025-0315 - Carlo Mendoza"});
+            this.BorrowerComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.BorrowerComboBox.Name = "BorrowerComboBox";
             this.BorrowerComboBox.TabIndex = 1;
             //
@@ -427,7 +627,6 @@ namespace EquipCheckoutMaintenance_System
             this.ItemTextBox.Name = "ItemTextBox";
             this.ItemTextBox.ReadOnly = true;
             this.ItemTextBox.TabIndex = 3;
-            this.ItemTextBox.Text = "EQ-0001 - Canon EOS 90D DSLR Camera";
             //
             // QuantityLabel
             //
@@ -505,7 +704,6 @@ namespace EquipCheckoutMaintenance_System
             this.IssuingStaffTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.IssuingStaffTextBox.Name = "IssuingStaffTextBox";
             this.IssuingStaffTextBox.TabIndex = 11;
-            this.IssuingStaffTextBox.Text = "Maria Santos";
             //
             // CheckoutConditionLabel
             //
@@ -538,6 +736,7 @@ namespace EquipCheckoutMaintenance_System
             this.ActionButtonsFlowPanel.Controls.Add(this.ApproveButton);
             this.ActionButtonsFlowPanel.Controls.Add(this.DeclineButton);
             this.ActionButtonsFlowPanel.Controls.Add(this.ProcessCheckoutButton);
+            this.ActionButtonsFlowPanel.Controls.Add(this.CancelReservationButton);
             this.ActionButtonsFlowPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.ActionButtonsFlowPanel.Margin = new System.Windows.Forms.Padding(0, 12, 0, 0);
             this.ActionButtonsFlowPanel.Name = "ActionButtonsFlowPanel";
@@ -618,6 +817,7 @@ namespace EquipCheckoutMaintenance_System
             this.SlipCardPanel.BackColor = System.Drawing.Color.White;
             this.SlipCardPanel.Controls.Add(this.SlipPreviewPanel);
             this.SlipCardPanel.Controls.Add(this.SlipHeaderLabel);
+            this.SlipCardPanel.Controls.Add(this.SlipButtonsFlowPanel);
             this.SlipCardPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.SlipCardPanel.Margin = new System.Windows.Forms.Padding(0);
             this.SlipCardPanel.Name = "SlipCardPanel";
@@ -643,17 +843,7 @@ namespace EquipCheckoutMaintenance_System
             this.SlipPreviewLabel.Location = new System.Drawing.Point(12, 10);
             this.SlipPreviewLabel.Name = "SlipPreviewLabel";
             this.SlipPreviewLabel.TabIndex = 0;
-            this.SlipPreviewLabel.Text = "EQUIPMENT CHECKOUT SLIP           No. CO-2026-0163\r\n" +
-    "--------------------------------------------------\r\n" +
-    "Borrower : Juan Dela Cruz (STU-2024-1042)\r\n" +
-    "Item     : EQ-0001  Canon EOS 90D DSLR Camera\r\n" +
-    "Quantity : 1\r\n" +
-    "Pickup   : Dec 08, 2026  09:00 AM\r\n" +
-    "Due      : Dec 11, 2026  05:00 PM\r\n" +
-    "Condition: Excellent\r\n" +
-    "Issued by: Maria Santos\r\n" +
-    "\r\n" +
-    "Borrower Signature: ______________________";
+            this.SlipPreviewLabel.UseMnemonic = false;
             //
             // SlipHeaderLabel
             //
@@ -681,6 +871,11 @@ namespace EquipCheckoutMaintenance_System
             this.BodyLayout.ResumeLayout(false);
             this.AvailableCardPanel.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.AvailableGrid)).EndInit();
+            this.LeftLayout.ResumeLayout(false);
+            this.ReservationsCardPanel.ResumeLayout(false);
+            this.SlipButtonsFlowPanel.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.ReservationsGrid)).EndInit();
+            this.RightScrollPanel.ResumeLayout(false);
             this.RightLayout.ResumeLayout(false);
             this.CheckoutCardPanel.ResumeLayout(false);
             this.CheckoutFieldsLayout.ResumeLayout(false);
@@ -711,6 +906,7 @@ namespace EquipCheckoutMaintenance_System
         private System.Windows.Forms.TableLayoutPanel BodyLayout;
         private System.Windows.Forms.Panel AvailableCardPanel;
         private System.Windows.Forms.DataGridView AvailableGrid;
+        private System.Windows.Forms.DataGridViewCheckBoxColumn AvailPickColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn AvailAssetTagColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn AvailNameColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn AvailCategoryColumn;
@@ -718,6 +914,23 @@ namespace EquipCheckoutMaintenance_System
         private System.Windows.Forms.DataGridViewTextBoxColumn AvailConditionColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn AvailQuantityColumn;
         private System.Windows.Forms.Label AvailableHeaderLabel;
+        private System.Windows.Forms.TableLayoutPanel LeftLayout;
+        private System.Windows.Forms.Panel ReservationsCardPanel;
+        private System.Windows.Forms.DataGridView ReservationsGrid;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ReservationNoColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ReservationBorrowerColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ReservationItemColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ReservationQuantityColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ReservationPickupColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ReservationReturnColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ReservationStatusColumn;
+        private System.Windows.Forms.CheckBox ShowClosedCheckBox;
+        private System.Windows.Forms.Label ReservationsHeaderLabel;
+        private System.Windows.Forms.Button CancelReservationButton;
+        private System.Windows.Forms.FlowLayoutPanel SlipButtonsFlowPanel;
+        private System.Windows.Forms.Button PrintSlipButton;
+        private System.Windows.Forms.Button ViewCheckoutsButton;
+        private System.Windows.Forms.Panel RightScrollPanel;
         private System.Windows.Forms.TableLayoutPanel RightLayout;
         private System.Windows.Forms.Panel CheckoutCardPanel;
         private System.Windows.Forms.TableLayoutPanel CheckoutFieldsLayout;

@@ -43,6 +43,9 @@ namespace EquipCheckoutMaintenance_System
             this.EditSelectedButton = new System.Windows.Forms.Button();
             this.StockAdjustmentButton = new System.Windows.Forms.Button();
             this.RetireButton = new System.Windows.Forms.Button();
+            this.HistoryButton = new System.Windows.Forms.Button();
+            this.ListsButton = new System.Windows.Forms.Button();
+            this.AccessoriesButton = new System.Windows.Forms.Button();
             this.EquipmentGrid = new System.Windows.Forms.DataGridView();
             this.AssetTagColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.NameColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -50,6 +53,7 @@ namespace EquipCheckoutMaintenance_System
             this.BrandModelColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.SerialNoColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.LocationColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.QuantityColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.ConditionColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.StatusColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.RootLayout.SuspendLayout();
@@ -109,6 +113,7 @@ namespace EquipCheckoutMaintenance_System
             this.SearchTextBox.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.SearchTextBox.Margin = new System.Windows.Forms.Padding(3, 3, 12, 3);
             this.SearchTextBox.Name = "SearchTextBox";
+            this.SearchTextBox.TextChanged += new System.EventHandler(this.Filter_Changed);
             this.SearchTextBox.Size = new System.Drawing.Size(190, 25);
             this.SearchTextBox.TabIndex = 1;
             //
@@ -126,17 +131,9 @@ namespace EquipCheckoutMaintenance_System
             this.CategoryComboBox.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.CategoryComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.CategoryComboBox.FormattingEnabled = true;
-            this.CategoryComboBox.Items.AddRange(new object[] {
-            "All Categories",
-            "Cameras & Photography",
-            "Laptops & Computers",
-            "Audio Equipment",
-            "Projectors & Displays",
-            "Lab Instruments",
-            "Power Tools",
-            "Networking"});
             this.CategoryComboBox.Margin = new System.Windows.Forms.Padding(3, 3, 12, 3);
             this.CategoryComboBox.Name = "CategoryComboBox";
+            this.CategoryComboBox.SelectedIndexChanged += new System.EventHandler(this.Filter_Changed);
             this.CategoryComboBox.Size = new System.Drawing.Size(155, 25);
             this.CategoryComboBox.TabIndex = 3;
             //
@@ -154,15 +151,9 @@ namespace EquipCheckoutMaintenance_System
             this.LocationComboBox.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.LocationComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.LocationComboBox.FormattingEnabled = true;
-            this.LocationComboBox.Items.AddRange(new object[] {
-            "All Locations",
-            "Main Storage Room",
-            "AV Room 101",
-            "IT Office",
-            "Science Lab B",
-            "Engineering Workshop"});
             this.LocationComboBox.Margin = new System.Windows.Forms.Padding(3, 3, 12, 3);
             this.LocationComboBox.Name = "LocationComboBox";
+            this.LocationComboBox.SelectedIndexChanged += new System.EventHandler(this.Filter_Changed);
             this.LocationComboBox.Size = new System.Drawing.Size(155, 25);
             this.LocationComboBox.TabIndex = 5;
             //
@@ -190,6 +181,7 @@ namespace EquipCheckoutMaintenance_System
             "Retired"});
             this.StatusComboBox.Margin = new System.Windows.Forms.Padding(3, 3, 12, 3);
             this.StatusComboBox.Name = "StatusComboBox";
+            this.StatusComboBox.SelectedIndexChanged += new System.EventHandler(this.Filter_Changed);
             this.StatusComboBox.Size = new System.Drawing.Size(135, 25);
             this.StatusComboBox.TabIndex = 7;
             //
@@ -216,6 +208,9 @@ namespace EquipCheckoutMaintenance_System
             this.ToolbarFlowPanel.Controls.Add(this.EditSelectedButton);
             this.ToolbarFlowPanel.Controls.Add(this.StockAdjustmentButton);
             this.ToolbarFlowPanel.Controls.Add(this.RetireButton);
+            this.ToolbarFlowPanel.Controls.Add(this.HistoryButton);
+            this.ToolbarFlowPanel.Controls.Add(this.AccessoriesButton);
+            this.ToolbarFlowPanel.Controls.Add(this.ListsButton);
             this.ToolbarFlowPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.ToolbarFlowPanel.Margin = new System.Windows.Forms.Padding(0, 0, 0, 12);
             this.ToolbarFlowPanel.Name = "ToolbarFlowPanel";
@@ -274,13 +269,58 @@ namespace EquipCheckoutMaintenance_System
             this.RetireButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(252, 165, 165);
             this.RetireButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.RetireButton.ForeColor = System.Drawing.Color.FromArgb(220, 38, 38);
-            this.RetireButton.Margin = new System.Windows.Forms.Padding(0);
+            this.RetireButton.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
             this.RetireButton.Name = "RetireButton";
             this.RetireButton.Size = new System.Drawing.Size(110, 36);
             this.RetireButton.TabIndex = 3;
             this.RetireButton.Text = "Retire";
             this.RetireButton.UseVisualStyleBackColor = false;
             this.RetireButton.Click += new System.EventHandler(this.RetireButton_Click);
+            //
+            // HistoryButton
+            //
+            this.HistoryButton.BackColor = System.Drawing.Color.White;
+            this.HistoryButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.HistoryButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.HistoryButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.HistoryButton.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.HistoryButton.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
+            this.HistoryButton.Name = "HistoryButton";
+            this.HistoryButton.Size = new System.Drawing.Size(120, 36);
+            this.HistoryButton.TabIndex = 4;
+            this.HistoryButton.Text = "View History";
+            this.HistoryButton.UseVisualStyleBackColor = false;
+            this.HistoryButton.Click += new System.EventHandler(this.HistoryButton_Click);
+            //
+            // ListsButton
+            //
+            this.ListsButton.BackColor = System.Drawing.Color.White;
+            this.ListsButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.ListsButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.ListsButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.ListsButton.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.ListsButton.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
+            this.ListsButton.Name = "ListsButton";
+            this.ListsButton.Size = new System.Drawing.Size(180, 36);
+            this.ListsButton.TabIndex = 5;
+            this.ListsButton.Text = "Categories && Locations";
+            this.ListsButton.UseVisualStyleBackColor = false;
+            this.ListsButton.Click += new System.EventHandler(this.ListsButton_Click);
+            //
+            // AccessoriesButton
+            //
+            this.AccessoriesButton.BackColor = System.Drawing.Color.White;
+            this.AccessoriesButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.AccessoriesButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.AccessoriesButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.AccessoriesButton.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.AccessoriesButton.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
+            this.AccessoriesButton.Name = "AccessoriesButton";
+            this.AccessoriesButton.Size = new System.Drawing.Size(120, 36);
+            this.AccessoriesButton.TabIndex = 6;
+            this.AccessoriesButton.Text = "Accessories";
+            this.AccessoriesButton.UseVisualStyleBackColor = false;
+            this.AccessoriesButton.Click += new System.EventHandler(this.AccessoriesButton_Click);
             //
             // EquipmentGrid
             //
@@ -298,6 +338,7 @@ namespace EquipCheckoutMaintenance_System
             this.BrandModelColumn,
             this.SerialNoColumn,
             this.LocationColumn,
+            this.QuantityColumn,
             this.ConditionColumn,
             this.StatusColumn});
             this.EquipmentGrid.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -307,6 +348,7 @@ namespace EquipCheckoutMaintenance_System
             this.EquipmentGrid.ReadOnly = true;
             this.EquipmentGrid.RowHeadersVisible = false;
             this.EquipmentGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.EquipmentGrid.SelectionChanged += new System.EventHandler(this.EquipmentGrid_SelectionChanged);
             this.EquipmentGrid.TabIndex = 2;
             //
             // AssetTagColumn
@@ -350,6 +392,13 @@ namespace EquipCheckoutMaintenance_System
             this.LocationColumn.HeaderText = "Location";
             this.LocationColumn.Name = "LocationColumn";
             this.LocationColumn.ReadOnly = true;
+            // 
+            // QuantityColumn
+            // 
+            this.QuantityColumn.FillWeight = 45F;
+            this.QuantityColumn.HeaderText = "Qty";
+            this.QuantityColumn.Name = "QuantityColumn";
+            this.QuantityColumn.ReadOnly = true;
             //
             // ConditionColumn
             //
@@ -403,6 +452,9 @@ namespace EquipCheckoutMaintenance_System
         private System.Windows.Forms.Button EditSelectedButton;
         private System.Windows.Forms.Button StockAdjustmentButton;
         private System.Windows.Forms.Button RetireButton;
+        private System.Windows.Forms.Button HistoryButton;
+        private System.Windows.Forms.Button ListsButton;
+        private System.Windows.Forms.Button AccessoriesButton;
         private System.Windows.Forms.DataGridView EquipmentGrid;
         private System.Windows.Forms.DataGridViewTextBoxColumn AssetTagColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn NameColumn;
@@ -410,6 +462,7 @@ namespace EquipCheckoutMaintenance_System
         private System.Windows.Forms.DataGridViewTextBoxColumn BrandModelColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn SerialNoColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn LocationColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn QuantityColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn ConditionColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn StatusColumn;
     }

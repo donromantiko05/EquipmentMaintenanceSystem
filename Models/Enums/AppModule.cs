@@ -13,6 +13,13 @@ namespace EquipCheckoutMaintenance_System.Models.Enums
         Return,
         Maintenance,
         Reports,
+
+        /// <summary>Borrowers see their own requests here; the Admin sees the inbox.</summary>
+        Requests,
+
+        /// <summary>A borrower's own profile.</summary>
+        Profile,
+
         UsersSettings
     }
 }

@@ -22,7 +22,13 @@ namespace EquipCheckoutMaintenance_System.Services
         // so nobody can find out which usernames exist.
         private const string InvalidLoginMessage = "Invalid username or password.";
 
+        public const string InvalidContactMessage =
+            "Enter a valid contact number, for example 0917 555 0142.";
+
         private static readonly Regex EmailPattern = new Regex(@"^[^@\s]+@[^@\s]+\.[^@\s]+$");
+
+        // Digits, spaces, dashes and brackets, with one optional + at the start.
+        private static readonly Regex ContactPattern = new Regex(@"^\+?[0-9\s()-]+$");
 
         private readonly UserRepository userRepository;
 
@@ -63,7 +69,7 @@ namespace EquipCheckoutMaintenance_System.Services
                 switch (borrower.Status)
                 {
                     case BorrowerStatus.Pending:
-                        throw new BusinessRuleException("Your account is waiting for staff approval.");
+                        throw new BusinessRuleException("Your account is waiting for admin approval.");
                     case BorrowerStatus.Suspended:
                         throw new BusinessRuleException("Your borrowing privileges are suspended. Please contact staff.");
                     case BorrowerStatus.Inactive:
@@ -76,22 +82,14 @@ namespace EquipCheckoutMaintenance_System.Services
 
         /// <summary>
         /// Creates a borrower account from the sign-up form. The new account is always
-        /// a Borrower with status Pending, so staff must activate it before it can log in.
+        /// a Borrower with status Pending, so the Admin must approve it before it can log in.
         /// </summary>
         /// <exception cref="BusinessRuleException">A field is missing or invalid, or the username or Borrower ID is taken.</exception>
         public void RegisterBorrower(Borrower borrower, string password, string confirmPassword)
         {
-            RequireText(borrower.FullName, "Full name", 100);
-            RequireText(borrower.BorrowerCode, "Borrower ID", 30);
-            RequireText(borrower.Department, "Department/Class", 100);
-            RequireText(borrower.ContactNo, "Contact number", 30);
-            RequireText(borrower.Email, "Email", 100);
+            CheckBorrowerDetails(borrower.FullName, borrower.BorrowerCode, borrower.Department,
+                borrower.ContactNo, borrower.Email);
             RequireText(borrower.Username, "Username", 50);
-
-            if (!IsValidEmail(borrower.Email))
-            {
-                throw new BusinessRuleException("Enter a valid email address.");
-            }
 
             string passwordProblem = GetPasswordProblem(password);
             if (passwordProblem != null)
@@ -181,6 +179,53 @@ namespace EquipCheckoutMaintenance_System.Services
             return !string.IsNullOrWhiteSpace(email) && EmailPattern.IsMatch(email.Trim());
         }
 
+        /// <summary>True for 7 to 15 digits, with optional spaces, dashes, brackets and a leading +.</summary>
+        public static bool IsValidContactNo(string contactNo)
+        {
+            if (string.IsNullOrWhiteSpace(contactNo) || !ContactPattern.IsMatch(contactNo.Trim()))
+            {
+                return false;
+            }
+
+            int digits = 0;
+            foreach (char character in contactNo)
+            {
+                if (char.IsDigit(character))
+                {
+                    digits++;
+                }
+            }
+
+            return digits >= 7 && digits <= 15;
+        }
+
+        /// <summary>Rules for a borrower's details, shared by sign-up and BorrowerManager.</summary>
+        internal static void CheckBorrowerDetails(string fullName, string borrowerCode, string department,
+            string contactNo, string email)
+        {
+            RequireText(fullName, "Full name", 100);
+            RequireText(borrowerCode, "Borrower ID", 30);
+            RequireText(department, "Department/Class", 100);
+            CheckContactDetails(contactNo, email);
+        }
+
+        /// <summary>Rules for the two details a borrower may change themselves.</summary>
+        internal static void CheckContactDetails(string contactNo, string email)
+        {
+            RequireText(contactNo, "Contact number", 30);
+            RequireText(email, "Email", 100);
+
+            if (!IsValidContactNo(contactNo))
+            {
+                throw new BusinessRuleException(InvalidContactMessage);
+            }
+
+            if (!IsValidEmail(email))
+            {
+                throw new BusinessRuleException("Enter a valid email address.");
+            }
+        }
+
         /// <summary>
         /// Creates the default Admin account if there are no users at all,
         /// so a fresh database can still be logged into. Returns true if it was created.
@@ -201,7 +246,7 @@ namespace EquipCheckoutMaintenance_System.Services
             return true;
         }
 
-        private static void RequireText(string value, string fieldName, int maxLength)
+        internal static void RequireText(string value, string fieldName, int maxLength)
         {
             if (string.IsNullOrWhiteSpace(value))
             {

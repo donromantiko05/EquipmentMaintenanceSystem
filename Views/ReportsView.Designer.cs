@@ -56,13 +56,6 @@ namespace EquipCheckoutMaintenance_System
             this.ExportCsvButton = new System.Windows.Forms.Button();
             this.PrintButton = new System.Windows.Forms.Button();
             this.PreviewGrid = new System.Windows.Forms.DataGridView();
-            this.RptCategoryColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.RptTotalColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.RptAvailableColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.RptCheckedOutColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.RptMaintenanceColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.RptRetiredLostColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.RptValueColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.PreviewFooterLabel = new System.Windows.Forms.Label();
             this.RootLayout.SuspendLayout();
             this.FilterCardPanel.SuspendLayout();
@@ -161,12 +154,8 @@ namespace EquipCheckoutMaintenance_System
             this.ReportTypeComboBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.ReportTypeComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.ReportTypeComboBox.FormattingEnabled = true;
-            this.ReportTypeComboBox.Items.AddRange(new object[] {
-            "Inventory Summary",
-            "Checkouts & Overdue",
-            "Equipment Utilization",
-            "Maintenance & Costs"});
             this.ReportTypeComboBox.Name = "ReportTypeComboBox";
+            this.ReportTypeComboBox.SelectedIndexChanged += new System.EventHandler(this.ReportTypeComboBox_SelectedIndexChanged);
             this.ReportTypeComboBox.TabIndex = 2;
             //
             // FromDateLabel
@@ -215,15 +204,6 @@ namespace EquipCheckoutMaintenance_System
             this.CategoryComboBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.CategoryComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.CategoryComboBox.FormattingEnabled = true;
-            this.CategoryComboBox.Items.AddRange(new object[] {
-            "All Categories",
-            "Cameras & Photography",
-            "Laptops & Computers",
-            "Audio Equipment",
-            "Projectors & Displays",
-            "Lab Instruments",
-            "Power Tools",
-            "Networking"});
             this.CategoryComboBox.Name = "CategoryComboBox";
             this.CategoryComboBox.TabIndex = 8;
             //
@@ -241,13 +221,6 @@ namespace EquipCheckoutMaintenance_System
             this.LocationComboBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.LocationComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.LocationComboBox.FormattingEnabled = true;
-            this.LocationComboBox.Items.AddRange(new object[] {
-            "All Locations",
-            "Main Storage Room",
-            "AV Room 101",
-            "IT Office",
-            "Science Lab B",
-            "Engineering Workshop"});
             this.LocationComboBox.Name = "LocationComboBox";
             this.LocationComboBox.TabIndex = 10;
             //
@@ -265,14 +238,6 @@ namespace EquipCheckoutMaintenance_System
             this.StatusComboBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.StatusComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.StatusComboBox.FormattingEnabled = true;
-            this.StatusComboBox.Items.AddRange(new object[] {
-            "All",
-            "Available",
-            "Reserved",
-            "Checked Out",
-            "Under Maintenance",
-            "Lost",
-            "Retired"});
             this.StatusComboBox.Name = "StatusComboBox";
             this.StatusComboBox.TabIndex = 12;
             //
@@ -361,7 +326,7 @@ namespace EquipCheckoutMaintenance_System
             this.ReportSubtitleLabel.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.ReportSubtitleLabel.Name = "ReportSubtitleLabel";
             this.ReportSubtitleLabel.TabIndex = 1;
-            this.ReportSubtitleLabel.Text = "Dec 01, 2026 - Dec 08, 2026  |  All categories  |  All locations";
+            this.ReportSubtitleLabel.Text = "-";
             //
             // ExportFlowPanel
             //
@@ -446,14 +411,6 @@ namespace EquipCheckoutMaintenance_System
             this.PreviewGrid.BackgroundColor = System.Drawing.Color.White;
             this.PreviewGrid.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.PreviewGrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.PreviewGrid.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.RptCategoryColumn,
-            this.RptTotalColumn,
-            this.RptAvailableColumn,
-            this.RptCheckedOutColumn,
-            this.RptMaintenanceColumn,
-            this.RptRetiredLostColumn,
-            this.RptValueColumn});
             this.PreviewGrid.Dock = System.Windows.Forms.DockStyle.Fill;
             this.PreviewGrid.MultiSelect = false;
             this.PreviewGrid.Name = "PreviewGrid";
@@ -461,55 +418,6 @@ namespace EquipCheckoutMaintenance_System
             this.PreviewGrid.RowHeadersVisible = false;
             this.PreviewGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.PreviewGrid.TabIndex = 1;
-            //
-            // RptCategoryColumn
-            //
-            this.RptCategoryColumn.FillWeight = 150F;
-            this.RptCategoryColumn.HeaderText = "Category";
-            this.RptCategoryColumn.Name = "RptCategoryColumn";
-            this.RptCategoryColumn.ReadOnly = true;
-            //
-            // RptTotalColumn
-            //
-            this.RptTotalColumn.FillWeight = 70F;
-            this.RptTotalColumn.HeaderText = "Total Items";
-            this.RptTotalColumn.Name = "RptTotalColumn";
-            this.RptTotalColumn.ReadOnly = true;
-            //
-            // RptAvailableColumn
-            //
-            this.RptAvailableColumn.FillWeight = 70F;
-            this.RptAvailableColumn.HeaderText = "Available";
-            this.RptAvailableColumn.Name = "RptAvailableColumn";
-            this.RptAvailableColumn.ReadOnly = true;
-            //
-            // RptCheckedOutColumn
-            //
-            this.RptCheckedOutColumn.FillWeight = 75F;
-            this.RptCheckedOutColumn.HeaderText = "Checked Out";
-            this.RptCheckedOutColumn.Name = "RptCheckedOutColumn";
-            this.RptCheckedOutColumn.ReadOnly = true;
-            //
-            // RptMaintenanceColumn
-            //
-            this.RptMaintenanceColumn.FillWeight = 90F;
-            this.RptMaintenanceColumn.HeaderText = "Under Maintenance";
-            this.RptMaintenanceColumn.Name = "RptMaintenanceColumn";
-            this.RptMaintenanceColumn.ReadOnly = true;
-            //
-            // RptRetiredLostColumn
-            //
-            this.RptRetiredLostColumn.FillWeight = 80F;
-            this.RptRetiredLostColumn.HeaderText = "Retired / Lost";
-            this.RptRetiredLostColumn.Name = "RptRetiredLostColumn";
-            this.RptRetiredLostColumn.ReadOnly = true;
-            //
-            // RptValueColumn
-            //
-            this.RptValueColumn.FillWeight = 100F;
-            this.RptValueColumn.HeaderText = "Total Value";
-            this.RptValueColumn.Name = "RptValueColumn";
-            this.RptValueColumn.ReadOnly = true;
             //
             // PreviewFooterLabel
             //
@@ -519,7 +427,7 @@ namespace EquipCheckoutMaintenance_System
             this.PreviewFooterLabel.Margin = new System.Windows.Forms.Padding(3, 10, 3, 0);
             this.PreviewFooterLabel.Name = "PreviewFooterLabel";
             this.PreviewFooterLabel.TabIndex = 2;
-            this.PreviewFooterLabel.Text = "Preview  |  7 categories  |  248 assets  |  Sample data shown";
+            this.PreviewFooterLabel.Text = "-";
             //
             // ReportsView
             //
@@ -579,13 +487,6 @@ namespace EquipCheckoutMaintenance_System
         private System.Windows.Forms.Button ExportCsvButton;
         private System.Windows.Forms.Button PrintButton;
         private System.Windows.Forms.DataGridView PreviewGrid;
-        private System.Windows.Forms.DataGridViewTextBoxColumn RptCategoryColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn RptTotalColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn RptAvailableColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn RptCheckedOutColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn RptMaintenanceColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn RptRetiredLostColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn RptValueColumn;
         private System.Windows.Forms.Label PreviewFooterLabel;
     }
 }

@@ -27,6 +27,7 @@ namespace EquipCheckoutMaintenance_System
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.SidebarPanel = new System.Windows.Forms.Panel();
             this.NavFlowPanel = new System.Windows.Forms.FlowLayoutPanel();
             this.DashboardNavButton = new System.Windows.Forms.Button();
@@ -36,6 +37,7 @@ namespace EquipCheckoutMaintenance_System
             this.ReturnsNavButton = new System.Windows.Forms.Button();
             this.MaintenanceNavButton = new System.Windows.Forms.Button();
             this.ReportsNavButton = new System.Windows.Forms.Button();
+            this.RequestsNavButton = new System.Windows.Forms.Button();
             this.LogoutButton = new System.Windows.Forms.Button();
             this.BrandPanel = new System.Windows.Forms.Panel();
             this.BrandSubtitleLabel = new System.Windows.Forms.Label();
@@ -46,6 +48,7 @@ namespace EquipCheckoutMaintenance_System
             this.UserInfoFlowPanel = new System.Windows.Forms.FlowLayoutPanel();
             this.UserNameLabel = new System.Windows.Forms.Label();
             this.RoleBadgeLabel = new System.Windows.Forms.Label();
+            this.RoleBadgeToolTip = new System.Windows.Forms.ToolTip(this.components);
             this.HeaderDividerPanel = new System.Windows.Forms.Panel();
             this.ContentHostPanel = new System.Windows.Forms.Panel();
             this.SidebarPanel.SuspendLayout();
@@ -78,6 +81,7 @@ namespace EquipCheckoutMaintenance_System
             this.NavFlowPanel.Controls.Add(this.ReturnsNavButton);
             this.NavFlowPanel.Controls.Add(this.MaintenanceNavButton);
             this.NavFlowPanel.Controls.Add(this.ReportsNavButton);
+            this.NavFlowPanel.Controls.Add(this.RequestsNavButton);
             this.NavFlowPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.NavFlowPanel.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.NavFlowPanel.Location = new System.Drawing.Point(0, 95);
@@ -227,6 +231,26 @@ namespace EquipCheckoutMaintenance_System
             this.ReportsNavButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.ReportsNavButton.UseVisualStyleBackColor = false;
             this.ReportsNavButton.Click += new System.EventHandler(this.NavButton_Click);
+            // 
+            // RequestsNavButton
+            // 
+            this.RequestsNavButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.RequestsNavButton.FlatAppearance.BorderSize = 0;
+            this.RequestsNavButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.RequestsNavButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.RequestsNavButton.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.RequestsNavButton.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(213)))), ((int)(((byte)(225)))));
+            this.RequestsNavButton.Location = new System.Drawing.Point(0, 421);
+            this.RequestsNavButton.Margin = new System.Windows.Forms.Padding(0);
+            this.RequestsNavButton.Name = "RequestsNavButton";
+            this.RequestsNavButton.Padding = new System.Windows.Forms.Padding(25, 0, 0, 0);
+            this.RequestsNavButton.Size = new System.Drawing.Size(300, 58);
+            this.RequestsNavButton.TabIndex = 7;
+            this.RequestsNavButton.Tag = "Requests";
+            this.RequestsNavButton.Text = "Borrower Requests";
+            this.RequestsNavButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.RequestsNavButton.UseVisualStyleBackColor = false;
+            this.RequestsNavButton.Click += new System.EventHandler(this.NavButton_Click);
             // 
             // LogoutButton
             // 
@@ -429,6 +453,7 @@ namespace EquipCheckoutMaintenance_System
         private System.Windows.Forms.Button ReturnsNavButton;
         private System.Windows.Forms.Button MaintenanceNavButton;
         private System.Windows.Forms.Button ReportsNavButton;
+        private System.Windows.Forms.Button RequestsNavButton;
         private System.Windows.Forms.Button LogoutButton;
         private System.Windows.Forms.Panel BrandPanel;
         private System.Windows.Forms.Label BrandSubtitleLabel;
@@ -439,6 +464,7 @@ namespace EquipCheckoutMaintenance_System
         private System.Windows.Forms.FlowLayoutPanel UserInfoFlowPanel;
         private System.Windows.Forms.Label UserNameLabel;
         private System.Windows.Forms.Label RoleBadgeLabel;
+        private System.Windows.Forms.ToolTip RoleBadgeToolTip;
         private System.Windows.Forms.Panel HeaderDividerPanel;
         private System.Windows.Forms.Panel ContentHostPanel;
     }

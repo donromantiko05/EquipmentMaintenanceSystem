@@ -17,7 +17,8 @@ namespace EquipCheckoutMaintenance_System.Data
         private const int UniqueConstraintError = 2627;
         private const int UniqueIndexError = 2601;
 
-        private const string SelectUserSql =
+        // SelectUserSql, Map and IsDuplicateKey are also used by BorrowerRepository.
+        internal const string SelectUserSql =
             "SELECT u.UserId, u.Username, u.PasswordHash, u.PasswordSalt, u.FullName, u.Role, u.IsActive, " +
             "       b.BorrowerId, b.BorrowerCode, b.Department, b.ContactNo, b.Email, b.Status, b.MaxItems " +
             "FROM dbo.Users u " +
@@ -172,7 +173,7 @@ namespace EquipCheckoutMaintenance_System.Data
         }
 
         /// <summary>Turns one row of <see cref="SelectUserSql"/> into the right User subclass.</summary>
-        private static User Map(SqlDataReader reader)
+        internal static User Map(SqlDataReader reader)
         {
             int userId = reader.GetInt32(reader.GetOrdinal("UserId"));
             string username = reader.GetString(reader.GetOrdinal("Username"));
@@ -223,7 +224,7 @@ namespace EquipCheckoutMaintenance_System.Data
             return user;
         }
 
-        private static bool IsDuplicateKey(SqlException ex)
+        internal static bool IsDuplicateKey(SqlException ex)
         {
             return ex.Number == UniqueConstraintError || ex.Number == UniqueIndexError;
         }
