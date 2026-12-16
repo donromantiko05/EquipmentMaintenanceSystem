@@ -139,7 +139,7 @@ namespace EquipCheckoutMaintenance_System
             this.AvailableValueLabel.Name = "AvailableValueLabel";
             this.AvailableValueLabel.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.AvailableValueLabel.TabIndex = 0;
-            this.AvailableValueLabel.Text = "186";
+            this.AvailableValueLabel.Text = "0";
             this.AvailableValueLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             //
             // AvailableCaptionLabel
@@ -151,7 +151,7 @@ namespace EquipCheckoutMaintenance_System
             this.AvailableCaptionLabel.Padding = new System.Windows.Forms.Padding(14, 0, 0, 10);
             this.AvailableCaptionLabel.Size = new System.Drawing.Size(200, 32);
             this.AvailableCaptionLabel.TabIndex = 1;
-            this.AvailableCaptionLabel.Text = "of 248 total assets";
+            this.AvailableCaptionLabel.Text = "-";
             //
             // AvailableTitleLabel
             //
@@ -192,7 +192,7 @@ namespace EquipCheckoutMaintenance_System
             this.CheckedOutValueLabel.Name = "CheckedOutValueLabel";
             this.CheckedOutValueLabel.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.CheckedOutValueLabel.TabIndex = 0;
-            this.CheckedOutValueLabel.Text = "42";
+            this.CheckedOutValueLabel.Text = "0";
             this.CheckedOutValueLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             //
             // CheckedOutCaptionLabel
@@ -204,7 +204,7 @@ namespace EquipCheckoutMaintenance_System
             this.CheckedOutCaptionLabel.Padding = new System.Windows.Forms.Padding(14, 0, 0, 10);
             this.CheckedOutCaptionLabel.Size = new System.Drawing.Size(200, 32);
             this.CheckedOutCaptionLabel.TabIndex = 1;
-            this.CheckedOutCaptionLabel.Text = "12 due back today";
+            this.CheckedOutCaptionLabel.Text = "-";
             //
             // CheckedOutTitleLabel
             //
@@ -245,7 +245,7 @@ namespace EquipCheckoutMaintenance_System
             this.OverdueValueLabel.Name = "OverdueValueLabel";
             this.OverdueValueLabel.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.OverdueValueLabel.TabIndex = 0;
-            this.OverdueValueLabel.Text = "7";
+            this.OverdueValueLabel.Text = "0";
             this.OverdueValueLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             //
             // OverdueCaptionLabel
@@ -298,7 +298,7 @@ namespace EquipCheckoutMaintenance_System
             this.MaintenanceValueLabel.Name = "MaintenanceValueLabel";
             this.MaintenanceValueLabel.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.MaintenanceValueLabel.TabIndex = 0;
-            this.MaintenanceValueLabel.Text = "9";
+            this.MaintenanceValueLabel.Text = "0";
             this.MaintenanceValueLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             //
             // MaintenanceCaptionLabel
@@ -310,7 +310,7 @@ namespace EquipCheckoutMaintenance_System
             this.MaintenanceCaptionLabel.Padding = new System.Windows.Forms.Padding(14, 0, 0, 10);
             this.MaintenanceCaptionLabel.Size = new System.Drawing.Size(200, 32);
             this.MaintenanceCaptionLabel.TabIndex = 1;
-            this.MaintenanceCaptionLabel.Text = "3 scheduled this week";
+            this.MaintenanceCaptionLabel.Text = "-";
             //
             // MaintenanceTitleLabel
             //
@@ -351,7 +351,7 @@ namespace EquipCheckoutMaintenance_System
             this.PendingValueLabel.Name = "PendingValueLabel";
             this.PendingValueLabel.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.PendingValueLabel.TabIndex = 0;
-            this.PendingValueLabel.Text = "5";
+            this.PendingValueLabel.Text = "0";
             this.PendingValueLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             //
             // PendingCaptionLabel
@@ -420,35 +420,6 @@ namespace EquipCheckoutMaintenance_System
             this.AlertsListView.FullRowSelect = true;
             this.AlertsListView.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
             this.AlertsListView.HideSelection = false;
-            this.AlertsListView.Items.AddRange(new System.Windows.Forms.ListViewItem[] {
-            new System.Windows.Forms.ListViewItem(new string[] {
-                "Overdue",
-                "EQ-0007 Sony ZV-E10 - Juan Dela Cruz (3 days overdue)",
-                "Dec 05, 2026"}, -1, System.Drawing.Color.FromArgb(220, 38, 38), System.Drawing.Color.Empty, null),
-            new System.Windows.Forms.ListViewItem(new string[] {
-                "Overdue",
-                "EQ-0002 Dell Latitude 5440 - Ana Reyes (1 day overdue)",
-                "Dec 07, 2026"}, -1, System.Drawing.Color.FromArgb(220, 38, 38), System.Drawing.Color.Empty, null),
-            new System.Windows.Forms.ListViewItem(new string[] {
-                "Pending Request",
-                "Reservation RS-0311: Epson EB-X51 Projector for Mark Villanueva",
-                "Dec 08, 2026"}, -1, System.Drawing.Color.FromArgb(124, 58, 237), System.Drawing.Color.Empty, null),
-            new System.Windows.Forms.ListViewItem(new string[] {
-                "Pending Request",
-                "Reservation RS-0312: 2x Shure SM58 Microphone for Liza Gomez",
-                "Dec 08, 2026"}, -1, System.Drawing.Color.FromArgb(124, 58, 237), System.Drawing.Color.Empty, null),
-            new System.Windows.Forms.ListViewItem(new string[] {
-                "Maintenance",
-                "WO-2026-0041: Fluke 117 Multimeter calibration scheduled",
-                "Dec 09, 2026"}, -1, System.Drawing.Color.FromArgb(217, 119, 6), System.Drawing.Color.Empty, null),
-            new System.Windows.Forms.ListViewItem(new string[] {
-                "Maintenance",
-                "WO-2026-0042: Bosch GSB 18V Drill motor inspection",
-                "Dec 10, 2026"}, -1, System.Drawing.Color.FromArgb(217, 119, 6), System.Drawing.Color.Empty, null),
-            new System.Windows.Forms.ListViewItem(new string[] {
-                "Due Today",
-                "EQ-0003 Epson EB-X51 Projector - Carlo Mendoza",
-                "Dec 08, 2026"}, -1, System.Drawing.Color.FromArgb(37, 99, 235), System.Drawing.Color.Empty, null)});
             this.AlertsListView.Name = "AlertsListView";
             this.AlertsListView.TabIndex = 1;
             this.AlertsListView.UseCompatibleStateImageBehavior = false;

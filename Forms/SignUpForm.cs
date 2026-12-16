@@ -11,18 +11,27 @@ namespace EquipCheckoutMaintenance_System
     /// Lets a borrower create their own account. There is no role choice:
     /// sign-up always makes a Borrower with status Pending.
     /// Admin and Staff accounts are created by an Admin, not here.
+    /// Staff also use this form to register a borrower (openedByStaff).
     /// </summary>
     public partial class SignUpForm : Form
     {
         private readonly UserManager userManager;
 
-        public SignUpForm(UserManager userManager)
+        public SignUpForm(UserManager userManager, bool openedByStaff = false)
         {
             InitializeComponent();
             this.userManager = userManager;
 
             HeaderPanel.BackColor = UiTheme.Primary;
             CreateAccountButton.BackColor = UiTheme.Primary;
+
+            if (openedByStaff)
+            {
+                Text = "Add Borrower";
+                TitleLabel.Text = "Add a Borrower";
+                SubtitleLabel.Text = "An admin must approve the account before the borrower can log in.";
+                BackToLoginButton.Text = "Cancel";
+            }
         }
 
         /// <summary>The username of the new account, so the login screen can fill it in.</summary>
@@ -63,7 +72,7 @@ namespace EquipCheckoutMaintenance_System
                 return;
             }
 
-            MessageBox.Show("Account created. Staff will activate it before you can borrow.",
+            MessageBox.Show("Account created. An admin must approve it before it can be used to log in.",
                 "Create an account", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             CreatedUsername = borrower.Username;
@@ -83,7 +92,12 @@ namespace EquipCheckoutMaintenance_System
             RequireField(FullNameTextBox, "Full name", errors);
             bool hasBorrowerId = RequireField(BorrowerIdTextBox, "Borrower ID", errors);
             RequireField(DepartmentTextBox, "Department/Class", errors);
-            RequireField(ContactNumberTextBox, "Contact number", errors);
+            if (RequireField(ContactNumberTextBox, "Contact number", errors)
+                && !UserManager.IsValidContactNo(ContactNumberTextBox.Text))
+            {
+                AddError(ContactNumberTextBox, UserManager.InvalidContactMessage, errors);
+            }
+
             bool hasEmail = RequireField(EmailTextBox, "Email", errors);
             bool hasUsername = RequireField(UsernameTextBox, "Username", errors);
             bool hasPassword = RequireField(PasswordTextBox, "Password", errors);

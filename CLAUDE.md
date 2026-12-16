@@ -18,8 +18,9 @@ Services/        7 managers: User, Equipment, Reservation, Checkout, Return, Mai
 Data/            DbConnectionFactory + repositories. The only place SQL appears. Parameterized, transactions for multi-table writes.
 Models/          User (abstract) -> Admin/Staff/Borrower, Equipment, Reservation, Checkout, CheckoutItem, ReturnRecord,
                  EquipmentReport (abstract) -> ConditionReport/DamageReport, MaintenanceRequest, MaintenanceRecord. Enums in Models/Enums/.
-Interfaces/      IRepository<T>, IPenaltyPolicy, IReportExporter, IRefreshable
-Utilities/       Session, PasswordHasher, BusinessRuleException, CsvExporter
+Interfaces/      IPenaltyPolicy, IReportExporter, IRefreshable, IRoleAware
+Exporters/       CSV, Excel, PDF and print for reports
+Utilities/       Session, PasswordHasher, BusinessRuleException, ErrorReporter, EnumText, PhotoStore
 Database/        01_schema.sql, 02_seed.sql, 03_procedures.sql (+ .bak at submission)
 docs/            ERD, class diagram, use case diagram, project document
 ```
@@ -50,14 +51,14 @@ Managers and repositories are created once in `Program.cs` and passed into form 
 
 - [x] UI shell for all 7 modules (sample data, empty handlers)
 - [x] Phase 0: cleanup (delete Form1), folders, App.config connection string, README
-- [ ] Phase 1: database schema, seed and procedures + ERD (Users and Borrowers tables done)
-- [ ] Phase 2: models and enums (User/Admin/Staff/Borrower, UserRole, BorrowerStatus, AppModule done)
-- [ ] Phase 3: repositories and managers (UserRepository, UserManager done)
+- [ ] Phase 1: database schema, seed and procedures + ERD (only the ERD is left; 03_procedures.sql has 3 read-only procedures that the app does not call; Users, Borrowers, BorrowerStatusLog, BorrowerRequests, EquipmentCategories, Locations, Equipment, EquipmentHistory, Reservations, ReservationStatusLog, Checkouts, CheckoutItems, EquipmentAccessories, PenaltyRules, ReturnRecords, DamageReports, CheckoutReminders, MaintenanceRequests, MaintenanceRecords, MaintenanceStatusLog and 02_seed.sql done)
+- [x] Phase 2: models and enums (User/Admin/Staff/Borrower, UserRole, BorrowerStatus, AppModule, BorrowerRequest, RequestStatus, Equipment and its category, location, history and enums, Reservation, Checkout, CheckoutItem, ReturnRecord, EquipmentReport, ConditionReport, DamageReport, MaintenanceRequest and MaintenanceRecord done)
+- [x] Phase 3: repositories and managers (ReportManager reads through the existing repositories, so there is no report repository)
 - [x] Phase 4: real login and role-based navigation, plus borrower sign-up
-- [ ] Phase 5: equipment catalog and inventory
-- [ ] Phase 6: borrowers
-- [ ] Phase 7: reservation and checkout
-- [ ] Phase 8: returns and condition
-- [ ] Phase 9: maintenance
-- [ ] Phase 10: dashboard and reports
+- [x] Phase 5: equipment catalog and inventory
+- [x] Phase 6: borrowers
+- [x] Phase 7: reservation and checkout (no waitlist)
+- [x] Phase 8: returns and condition
+- [x] Phase 9: maintenance (a damaged return opens a work order; completing it resolves the damage report)
+- [x] Phase 10: dashboard and reports (reports in Services/Reports, a new one is a class that inherits from ReportBase)
 - [ ] Phase 11: docs, test cases, submission

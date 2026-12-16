@@ -36,6 +36,7 @@
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
+    <Reference Include="System.IO.Compression" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -119,21 +120,184 @@
     <Compile Include="Views\ReportsView.Designer.cs">
       <DependentUpon>ReportsView.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\BorrowerEditorForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\BorrowerEditorForm.Designer.cs">
+      <DependentUpon>BorrowerEditorForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MyProfileView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\MyProfileView.Designer.cs">
+      <DependentUpon>MyProfileView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MyRequestsView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\MyRequestsView.Designer.cs">
+      <DependentUpon>MyRequestsView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\RequestInboxView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\RequestInboxView.Designer.cs">
+      <DependentUpon>RequestInboxView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CategoryLocationForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CategoryLocationForm.Designer.cs">
+      <DependentUpon>CategoryLocationForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\EquipmentHistoryForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\EquipmentHistoryForm.Designer.cs">
+      <DependentUpon>EquipmentHistoryForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\ReasonForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\ReasonForm.Designer.cs">
+      <DependentUpon>ReasonForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CheckoutListForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CheckoutListForm.Designer.cs">
+      <DependentUpon>CheckoutListForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\ConfirmPasswordForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\ConfirmPasswordForm.Designer.cs">
+      <DependentUpon>ConfirmPasswordForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CompleteWorkOrderForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CompleteWorkOrderForm.Designer.cs">
+      <DependentUpon>CompleteWorkOrderForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AccessoriesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AccessoriesForm.Designer.cs">
+      <DependentUpon>AccessoriesForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\PenaltyRuleForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\PenaltyRuleForm.Designer.cs">
+      <DependentUpon>PenaltyRuleForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\DamageReportsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\DamageReportsForm.Designer.cs">
+      <DependentUpon>DamageReportsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\ResolveIssueForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\ResolveIssueForm.Designer.cs">
+      <DependentUpon>ResolveIssueForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Data\BookingRepository.cs" />
+    <Compile Include="Data\BorrowerRepository.cs" />
+    <Compile Include="Data\BorrowerRequestRepository.cs" />
+    <Compile Include="Data\CheckoutRepository.cs" />
     <Compile Include="Data\DbConnectionFactory.cs" />
+    <Compile Include="Data\CategoryRepository.cs" />
+    <Compile Include="Data\EquipmentRepository.cs" />
+    <Compile Include="Data\LocationRepository.cs" />
+    <Compile Include="Data\NamedItemRepository.cs" />
+    <Compile Include="Data\ReservationRepository.cs" />
+    <Compile Include="Data\MaintenanceRepository.cs" />
+    <Compile Include="Data\ReturnRepository.cs" />
     <Compile Include="Data\UserRepository.cs" />
+    <Compile Include="Exporters\CsvReportExporter.cs" />
+    <Compile Include="Exporters\ExcelReportExporter.cs" />
+    <Compile Include="Exporters\PdfReportExporter.cs" />
+    <Compile Include="Exporters\ReportPrinter.cs" />
+    <Compile Include="Interfaces\IPenaltyPolicy.cs" />
+    <Compile Include="Interfaces\IRefreshable.cs" />
+    <Compile Include="Interfaces\IReportExporter.cs" />
     <Compile Include="Interfaces\IRoleAware.cs" />
     <Compile Include="Models\Admin.cs" />
+    <Compile Include="Models\AvailableEquipment.cs" />
+    <Compile Include="Models\BookedUnits.cs" />
     <Compile Include="Models\Borrower.cs" />
+    <Compile Include="Models\BorrowerRequest.cs" />
+    <Compile Include="Models\BorrowerStanding.cs" />
+    <Compile Include="Models\BorrowerStatusLogEntry.cs" />
+    <Compile Include="Models\Checkout.cs" />
+    <Compile Include="Models\CheckoutItem.cs" />
+    <Compile Include="Models\ConditionReport.cs" />
+    <Compile Include="Models\DamageReport.cs" />
+    <Compile Include="Models\EquipmentReport.cs" />
+    <Compile Include="Models\DashboardAlert.cs" />
+    <Compile Include="Models\DashboardSummary.cs" />
+    <Compile Include="Models\Enums\AlertType.cs" />
     <Compile Include="Models\Enums\AppModule.cs" />
     <Compile Include="Models\Enums\BorrowerStatus.cs" />
+    <Compile Include="Models\Enums\CheckoutStatus.cs" />
+    <Compile Include="Models\Enums\EquipmentCondition.cs" />
+    <Compile Include="Models\Enums\EquipmentEventType.cs" />
+    <Compile Include="Models\Enums\EquipmentStatus.cs" />
+    <Compile Include="Models\Enums\RequestStatus.cs" />
+    <Compile Include="Models\Enums\ReservationStatus.cs" />
+    <Compile Include="Models\Enums\MaintenanceStatus.cs" />
+    <Compile Include="Models\Enums\IssueOutcome.cs" />
+    <Compile Include="Models\Enums\IssueType.cs" />
+    <Compile Include="Models\Enums\StockAdjustmentType.cs" />
     <Compile Include="Models\Enums\UserRole.cs" />
+    <Compile Include="Models\Equipment.cs" />
+    <Compile Include="Models\EquipmentCategory.cs" />
+    <Compile Include="Models\EquipmentDetails.cs" />
+    <Compile Include="Models\EquipmentHistoryEntry.cs" />
+    <Compile Include="Models\Location.cs" />
+    <Compile Include="Models\NamedItem.cs" />
+    <Compile Include="Models\Reservation.cs" />
+    <Compile Include="Models\ReservationStatusChange.cs" />
+    <Compile Include="Models\MaintenanceRecord.cs" />
+    <Compile Include="Models\MaintenanceRequest.cs" />
+    <Compile Include="Models\RequestedItem.cs" />
+    <Compile Include="Models\ReportColumn.cs" />
+    <Compile Include="Models\ReportFilter.cs" />
+    <Compile Include="Models\ReportResult.cs" />
+    <Compile Include="Models\ReturnDetails.cs" />
+    <Compile Include="Models\ReturnRecord.cs" />
     <Compile Include="Models\Staff.cs" />
     <Compile Include="Models\User.cs" />
+    <Compile Include="Services\AvailabilityChecker.cs" />
+    <Compile Include="Services\BorrowerManager.cs" />
+    <Compile Include="Services\BorrowerRequestManager.cs" />
+    <Compile Include="Services\CheckoutManager.cs" />
+    <Compile Include="Services\DailyPenaltyPolicy.cs" />
+    <Compile Include="Services\EquipmentManager.cs" />
+    <Compile Include="Services\ReservationManager.cs" />
+    <Compile Include="Services\MaintenanceManager.cs" />
+    <Compile Include="Services\ReportManager.cs" />
+    <Compile Include="Services\Reports\ReportBase.cs" />
+    <Compile Include="Services\Reports\InventoryReport.cs" />
+    <Compile Include="Services\Reports\CheckoutReport.cs" />
+    <Compile Include="Services\Reports\UtilizationReport.cs" />
+    <Compile Include="Services\Reports\MaintenanceReport.cs" />
+    <Compile Include="Services\ReturnManager.cs" />
     <Compile Include="Services\UserManager.cs" />
     <Compile Include="Utilities\BusinessRuleException.cs" />
+    <Compile Include="Utilities\EnumText.cs" />
     <Compile Include="Utilities\ErrorReporter.cs" />
     <Compile Include="Utilities\PasswordHasher.cs" />
+    <Compile Include="Utilities\PhotoStore.cs" />
     <Compile Include="Utilities\Session.cs" />
+    <Compile Include="FormValidator.cs" />
+    <Compile Include="NamedItemComboBox.cs" />
+    <Compile Include="CheckoutSlipFormatter.cs" />
+    <Compile Include="RequestDetailsFormatter.cs" />
+    <Compile Include="SlipPrinter.cs" />
     <Compile Include="UiTheme.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -170,6 +334,13 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Database\01_schema.sql" />
+    <None Include="Database\02_seed.sql" />
+    <None Include="Database\03_procedures.sql" />
+    <None Include="Database\04_migration_borrowers_requests.sql" />
+    <None Include="Database\05_migration_equipment.sql" />
+    <None Include="Database\06_migration_reservations_checkouts.sql" />
+    <None Include="Database\07_migration_returns.sql" />
+    <None Include="Database\08_migration_maintenance.sql" />
     <None Include="README.md" />
   </ItemGroup>
   <ItemGroup>

@@ -63,6 +63,8 @@ namespace EquipCheckoutMaintenance_System
                 case "eligible":
                 case "completed":
                 case "returned":
+                case "fulfilled":
+                case "back in service":
                 case "approved":
                 case "excellent":
                 case "good":
@@ -73,6 +75,7 @@ namespace EquipCheckoutMaintenance_System
                     return Info;
                 case "checked out":
                 case "in progress":
+                case "in repair":
                     return Primary;
                 case "under maintenance":
                 case "reported":
@@ -84,8 +87,10 @@ namespace EquipCheckoutMaintenance_System
                 case "poor":
                 case "damaged":
                 case "declined":
+                case "open":
                     return Danger;
                 case "retired":
+                case "written off":
                 case "cancelled":
                 case "inactive":
                     return Neutral;
@@ -138,6 +143,20 @@ namespace EquipCheckoutMaintenance_System
                 {
                     comboBox.SelectedIndex = 0;
                 }
+            }
+        }
+
+        /// <summary>Makes colored buttons gray while they are disabled, so they do not look clickable.</summary>
+        public static void GrayWhenDisabled(params Button[] buttons)
+        {
+            foreach (Button button in buttons)
+            {
+                Color enabledColor = button.BackColor;
+                button.EnabledChanged += delegate(object sender, EventArgs e)
+                {
+                    Button changed = (Button)sender;
+                    changed.BackColor = changed.Enabled ? enabledColor : Border;
+                };
             }
         }
 

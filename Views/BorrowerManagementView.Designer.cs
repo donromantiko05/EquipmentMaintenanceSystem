@@ -27,6 +27,7 @@ namespace EquipCheckoutMaintenance_System
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.RootLayout = new System.Windows.Forms.TableLayoutPanel();
             this.LeftLayout = new System.Windows.Forms.TableLayoutPanel();
             this.SearchFlowPanel = new System.Windows.Forms.FlowLayoutPanel();
@@ -35,6 +36,11 @@ namespace EquipCheckoutMaintenance_System
             this.StatusFilterLabel = new System.Windows.Forms.Label();
             this.StatusFilterComboBox = new System.Windows.Forms.ComboBox();
             this.SearchButton = new System.Windows.Forms.Button();
+            this.AddBorrowerButton = new System.Windows.Forms.Button();
+            this.EditBorrowerButton = new System.Windows.Forms.Button();
+            this.StatusHistoryButton = new System.Windows.Forms.Button();
+            this.ApproveButton = new System.Windows.Forms.Button();
+            this.ReasonErrorProvider = new System.Windows.Forms.ErrorProvider(this.components);
             this.BorrowersGrid = new System.Windows.Forms.DataGridView();
             this.BorrowerIdColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.BorrowerNameColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -96,6 +102,7 @@ namespace EquipCheckoutMaintenance_System
             this.CheckoutsTilePanel.SuspendLayout();
             this.SuspendButtonsFlowPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.HistoryGrid)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ReasonErrorProvider)).BeginInit();
             this.SuspendLayout();
             //
             // RootLayout
@@ -136,6 +143,9 @@ namespace EquipCheckoutMaintenance_System
             this.SearchFlowPanel.Controls.Add(this.StatusFilterLabel);
             this.SearchFlowPanel.Controls.Add(this.StatusFilterComboBox);
             this.SearchFlowPanel.Controls.Add(this.SearchButton);
+            this.SearchFlowPanel.Controls.Add(this.AddBorrowerButton);
+            this.SearchFlowPanel.Controls.Add(this.EditBorrowerButton);
+            this.SearchFlowPanel.Controls.Add(this.StatusHistoryButton);
             this.SearchFlowPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.SearchFlowPanel.Margin = new System.Windows.Forms.Padding(0, 0, 0, 12);
             this.SearchFlowPanel.Name = "SearchFlowPanel";
@@ -158,6 +168,7 @@ namespace EquipCheckoutMaintenance_System
             this.SearchTextBox.Name = "SearchTextBox";
             this.SearchTextBox.Size = new System.Drawing.Size(180, 25);
             this.SearchTextBox.TabIndex = 1;
+            this.SearchTextBox.KeyDown += new System.Windows.Forms.KeyEventHandler(this.SearchTextBox_KeyDown);
             //
             // StatusFilterLabel
             //
@@ -175,6 +186,7 @@ namespace EquipCheckoutMaintenance_System
             this.StatusFilterComboBox.FormattingEnabled = true;
             this.StatusFilterComboBox.Items.AddRange(new object[] {
             "All",
+            "Pending",
             "Active",
             "Suspended",
             "Inactive"});
@@ -197,6 +209,54 @@ namespace EquipCheckoutMaintenance_System
             this.SearchButton.Text = "Search";
             this.SearchButton.UseVisualStyleBackColor = false;
             this.SearchButton.Click += new System.EventHandler(this.SearchButton_Click);
+            //
+            // AddBorrowerButton
+            //
+            this.AddBorrowerButton.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.AddBorrowerButton.BackColor = System.Drawing.Color.FromArgb(22, 163, 74);
+            this.AddBorrowerButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.AddBorrowerButton.FlatAppearance.BorderSize = 0;
+            this.AddBorrowerButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.AddBorrowerButton.ForeColor = System.Drawing.Color.White;
+            this.AddBorrowerButton.Margin = new System.Windows.Forms.Padding(3, 3, 3, 3);
+            this.AddBorrowerButton.Name = "AddBorrowerButton";
+            this.AddBorrowerButton.Size = new System.Drawing.Size(120, 32);
+            this.AddBorrowerButton.TabIndex = 5;
+            this.AddBorrowerButton.Text = "Add Borrower";
+            this.AddBorrowerButton.UseVisualStyleBackColor = false;
+            this.AddBorrowerButton.Click += new System.EventHandler(this.AddBorrowerButton_Click);
+            //
+            // EditBorrowerButton
+            //
+            this.EditBorrowerButton.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.EditBorrowerButton.BackColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            this.EditBorrowerButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.EditBorrowerButton.FlatAppearance.BorderSize = 0;
+            this.EditBorrowerButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.EditBorrowerButton.ForeColor = System.Drawing.Color.White;
+            this.EditBorrowerButton.Margin = new System.Windows.Forms.Padding(3, 3, 3, 3);
+            this.EditBorrowerButton.Name = "EditBorrowerButton";
+            this.EditBorrowerButton.Size = new System.Drawing.Size(120, 32);
+            this.EditBorrowerButton.TabIndex = 6;
+            this.EditBorrowerButton.Text = "Edit Selected";
+            this.EditBorrowerButton.UseVisualStyleBackColor = false;
+            this.EditBorrowerButton.Click += new System.EventHandler(this.EditBorrowerButton_Click);
+            //
+            // StatusHistoryButton
+            //
+            this.StatusHistoryButton.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.StatusHistoryButton.BackColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            this.StatusHistoryButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.StatusHistoryButton.FlatAppearance.BorderSize = 0;
+            this.StatusHistoryButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.StatusHistoryButton.ForeColor = System.Drawing.Color.White;
+            this.StatusHistoryButton.Margin = new System.Windows.Forms.Padding(3, 3, 3, 3);
+            this.StatusHistoryButton.Name = "StatusHistoryButton";
+            this.StatusHistoryButton.Size = new System.Drawing.Size(120, 32);
+            this.StatusHistoryButton.TabIndex = 7;
+            this.StatusHistoryButton.Text = "Status History";
+            this.StatusHistoryButton.UseVisualStyleBackColor = false;
+            this.StatusHistoryButton.Click += new System.EventHandler(this.StatusHistoryButton_Click);
             //
             // BorrowersGrid
             //
@@ -223,6 +283,7 @@ namespace EquipCheckoutMaintenance_System
             this.BorrowersGrid.RowHeadersVisible = false;
             this.BorrowersGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.BorrowersGrid.TabIndex = 1;
+            this.BorrowersGrid.SelectionChanged += new System.EventHandler(this.BorrowersGrid_SelectionChanged);
             //
             // BorrowerIdColumn
             //
@@ -240,7 +301,7 @@ namespace EquipCheckoutMaintenance_System
             //
             // DepartmentColumn
             //
-            this.DepartmentColumn.FillWeight = 120F;
+            this.DepartmentColumn.FillWeight = 105F;
             this.DepartmentColumn.HeaderText = "Department / Class";
             this.DepartmentColumn.Name = "DepartmentColumn";
             this.DepartmentColumn.ReadOnly = true;
@@ -268,7 +329,7 @@ namespace EquipCheckoutMaintenance_System
             //
             // OverdueColumn
             //
-            this.OverdueColumn.FillWeight = 60F;
+            this.OverdueColumn.FillWeight = 80F;
             this.OverdueColumn.HeaderText = "Overdue";
             this.OverdueColumn.Name = "OverdueColumn";
             this.OverdueColumn.ReadOnly = true;
@@ -553,7 +614,7 @@ namespace EquipCheckoutMaintenance_System
             this.SuspendSectionLabel.Margin = new System.Windows.Forms.Padding(3, 12, 3, 4);
             this.SuspendSectionLabel.Name = "SuspendSectionLabel";
             this.SuspendSectionLabel.TabIndex = 4;
-            this.SuspendSectionLabel.Text = "Suspend / Reinstate";
+            this.SuspendSectionLabel.Text = "Change Status";
             //
             // SuspendReasonLabel
             //
@@ -561,11 +622,13 @@ namespace EquipCheckoutMaintenance_System
             this.SuspendReasonLabel.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
             this.SuspendReasonLabel.Name = "SuspendReasonLabel";
             this.SuspendReasonLabel.TabIndex = 5;
-            this.SuspendReasonLabel.Text = "Reason";
+            this.SuspendReasonLabel.Text = "Reason (required)";
             //
             // SuspendReasonTextBox
             //
             this.SuspendReasonTextBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.SuspendReasonTextBox.Margin = new System.Windows.Forms.Padding(3, 3, 24, 3);
+            this.SuspendReasonTextBox.MaxLength = 300;
             this.SuspendReasonTextBox.Multiline = true;
             this.SuspendReasonTextBox.Name = "SuspendReasonTextBox";
             this.SuspendReasonTextBox.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
@@ -575,11 +638,27 @@ namespace EquipCheckoutMaintenance_System
             //
             this.SuspendButtonsFlowPanel.AutoSize = true;
             this.SuspendButtonsFlowPanel.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.SuspendButtonsFlowPanel.Controls.Add(this.ApproveButton);
             this.SuspendButtonsFlowPanel.Controls.Add(this.SuspendButton);
             this.SuspendButtonsFlowPanel.Controls.Add(this.ReinstateButton);
             this.SuspendButtonsFlowPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.SuspendButtonsFlowPanel.Name = "SuspendButtonsFlowPanel";
             this.SuspendButtonsFlowPanel.TabIndex = 7;
+            //
+            // ApproveButton
+            //
+            this.ApproveButton.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.ApproveButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.ApproveButton.FlatAppearance.BorderSize = 0;
+            this.ApproveButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.ApproveButton.ForeColor = System.Drawing.Color.White;
+            this.ApproveButton.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
+            this.ApproveButton.Name = "ApproveButton";
+            this.ApproveButton.Size = new System.Drawing.Size(100, 34);
+            this.ApproveButton.TabIndex = 0;
+            this.ApproveButton.Text = "Approve";
+            this.ApproveButton.UseVisualStyleBackColor = false;
+            this.ApproveButton.Click += new System.EventHandler(this.ApproveButton_Click);
             //
             // SuspendButton
             //
@@ -590,9 +669,9 @@ namespace EquipCheckoutMaintenance_System
             this.SuspendButton.ForeColor = System.Drawing.Color.White;
             this.SuspendButton.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
             this.SuspendButton.Name = "SuspendButton";
-            this.SuspendButton.Size = new System.Drawing.Size(150, 34);
-            this.SuspendButton.TabIndex = 0;
-            this.SuspendButton.Text = "Suspend Borrower";
+            this.SuspendButton.Size = new System.Drawing.Size(100, 34);
+            this.SuspendButton.TabIndex = 1;
+            this.SuspendButton.Text = "Suspend";
             this.SuspendButton.UseVisualStyleBackColor = false;
             this.SuspendButton.Click += new System.EventHandler(this.SuspendButton_Click);
             //
@@ -605,8 +684,8 @@ namespace EquipCheckoutMaintenance_System
             this.ReinstateButton.ForeColor = System.Drawing.Color.White;
             this.ReinstateButton.Margin = new System.Windows.Forms.Padding(0);
             this.ReinstateButton.Name = "ReinstateButton";
-            this.ReinstateButton.Size = new System.Drawing.Size(120, 34);
-            this.ReinstateButton.TabIndex = 1;
+            this.ReinstateButton.Size = new System.Drawing.Size(100, 34);
+            this.ReinstateButton.TabIndex = 2;
             this.ReinstateButton.Text = "Reinstate";
             this.ReinstateButton.UseVisualStyleBackColor = false;
             this.ReinstateButton.Click += new System.EventHandler(this.ReinstateButton_Click);
@@ -647,35 +726,35 @@ namespace EquipCheckoutMaintenance_System
             //
             // HistoryCheckoutIdColumn
             //
-            this.HistoryCheckoutIdColumn.FillWeight = 105F;
+            this.HistoryCheckoutIdColumn.FillWeight = 115F;
             this.HistoryCheckoutIdColumn.HeaderText = "Checkout ID";
             this.HistoryCheckoutIdColumn.Name = "HistoryCheckoutIdColumn";
             this.HistoryCheckoutIdColumn.ReadOnly = true;
             //
             // HistoryEquipmentColumn
             //
-            this.HistoryEquipmentColumn.FillWeight = 140F;
+            this.HistoryEquipmentColumn.FillWeight = 108F;
             this.HistoryEquipmentColumn.HeaderText = "Equipment";
             this.HistoryEquipmentColumn.Name = "HistoryEquipmentColumn";
             this.HistoryEquipmentColumn.ReadOnly = true;
             //
             // HistoryCheckoutDateColumn
             //
-            this.HistoryCheckoutDateColumn.FillWeight = 90F;
+            this.HistoryCheckoutDateColumn.FillWeight = 102F;
             this.HistoryCheckoutDateColumn.HeaderText = "Checked Out";
             this.HistoryCheckoutDateColumn.Name = "HistoryCheckoutDateColumn";
             this.HistoryCheckoutDateColumn.ReadOnly = true;
             //
             // HistoryDueDateColumn
             //
-            this.HistoryDueDateColumn.FillWeight = 90F;
+            this.HistoryDueDateColumn.FillWeight = 102F;
             this.HistoryDueDateColumn.HeaderText = "Due";
             this.HistoryDueDateColumn.Name = "HistoryDueDateColumn";
             this.HistoryDueDateColumn.ReadOnly = true;
             //
             // HistoryReturnedColumn
             //
-            this.HistoryReturnedColumn.FillWeight = 90F;
+            this.HistoryReturnedColumn.FillWeight = 92F;
             this.HistoryReturnedColumn.HeaderText = "Returned";
             this.HistoryReturnedColumn.Name = "HistoryReturnedColumn";
             this.HistoryReturnedColumn.ReadOnly = true;
@@ -686,6 +765,11 @@ namespace EquipCheckoutMaintenance_System
             this.HistoryStatusColumn.HeaderText = "Status";
             this.HistoryStatusColumn.Name = "HistoryStatusColumn";
             this.HistoryStatusColumn.ReadOnly = true;
+            //
+            // ReasonErrorProvider
+            //
+            this.ReasonErrorProvider.BlinkStyle = System.Windows.Forms.ErrorBlinkStyle.NeverBlink;
+            this.ReasonErrorProvider.ContainerControl = this;
             //
             // BorrowerManagementView
             //
@@ -715,6 +799,7 @@ namespace EquipCheckoutMaintenance_System
             this.SuspendButtonsFlowPanel.ResumeLayout(false);
             this.SuspendButtonsFlowPanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.HistoryGrid)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ReasonErrorProvider)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -729,6 +814,11 @@ namespace EquipCheckoutMaintenance_System
         private System.Windows.Forms.Label StatusFilterLabel;
         private System.Windows.Forms.ComboBox StatusFilterComboBox;
         private System.Windows.Forms.Button SearchButton;
+        private System.Windows.Forms.Button AddBorrowerButton;
+        private System.Windows.Forms.Button EditBorrowerButton;
+        private System.Windows.Forms.Button StatusHistoryButton;
+        private System.Windows.Forms.Button ApproveButton;
+        private System.Windows.Forms.ErrorProvider ReasonErrorProvider;
         private System.Windows.Forms.DataGridView BorrowersGrid;
         private System.Windows.Forms.DataGridViewTextBoxColumn BorrowerIdColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn BorrowerNameColumn;

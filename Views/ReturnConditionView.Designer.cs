@@ -27,11 +27,12 @@ namespace EquipCheckoutMaintenance_System
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.RootLayout = new System.Windows.Forms.TableLayoutPanel();
             this.LookupFlowPanel = new System.Windows.Forms.FlowLayoutPanel();
             this.ActiveCheckoutLabel = new System.Windows.Forms.Label();
             this.ActiveCheckoutComboBox = new System.Windows.Forms.ComboBox();
-            this.LoadCheckoutButton = new System.Windows.Forms.Button();
+            this.ReminderButton = new System.Windows.Forms.Button();
             this.LookupHintLabel = new System.Windows.Forms.Label();
             this.SummaryLayout = new System.Windows.Forms.TableLayoutPanel();
             this.SummaryBorrowerCaptionLabel = new System.Windows.Forms.Label();
@@ -61,12 +62,6 @@ namespace EquipCheckoutMaintenance_System
             this.PenaltyCaptionLabel = new System.Windows.Forms.Label();
             this.AccessoriesHeaderLabel = new System.Windows.Forms.Label();
             this.AccessoriesFlowPanel = new System.Windows.Forms.FlowLayoutPanel();
-            this.BatteryCheckBox = new System.Windows.Forms.CheckBox();
-            this.ChargerCheckBox = new System.Windows.Forms.CheckBox();
-            this.LensCapCheckBox = new System.Windows.Forms.CheckBox();
-            this.StrapCheckBox = new System.Windows.Forms.CheckBox();
-            this.CaseCheckBox = new System.Windows.Forms.CheckBox();
-            this.MemoryCardCheckBox = new System.Windows.Forms.CheckBox();
             this.ComparisonCardPanel = new System.Windows.Forms.Panel();
             this.ComparisonLayout = new System.Windows.Forms.TableLayoutPanel();
             this.ComparisonHeaderLabel = new System.Windows.Forms.Label();
@@ -83,6 +78,10 @@ namespace EquipCheckoutMaintenance_System
             this.IssueHeaderLabel = new System.Windows.Forms.Label();
             this.IssueTypeLabel = new System.Windows.Forms.Label();
             this.IssueTypeComboBox = new System.Windows.Forms.ComboBox();
+            this.IssueTypeRowLayout = new System.Windows.Forms.TableLayoutPanel();
+            this.IssueQuantityNumericUpDown = new System.Windows.Forms.NumericUpDown();
+            this.PenaltyRuleButton = new System.Windows.Forms.Button();
+            this.PenaltyToolTip = new System.Windows.Forms.ToolTip(this.components);
             this.IssueNotesLabel = new System.Windows.Forms.Label();
             this.IssueNotesTextBox = new System.Windows.Forms.TextBox();
             this.IssuePhotoLabel = new System.Windows.Forms.Label();
@@ -90,7 +89,7 @@ namespace EquipCheckoutMaintenance_System
             this.AttachPhotoButton = new System.Windows.Forms.Button();
             this.ActionFlowPanel = new System.Windows.Forms.FlowLayoutPanel();
             this.CompleteReturnButton = new System.Windows.Forms.Button();
-            this.LogIssueButton = new System.Windows.Forms.Button();
+            this.DamageReportsButton = new System.Windows.Forms.Button();
             this.RootLayout.SuspendLayout();
             this.LookupFlowPanel.SuspendLayout();
             this.SummaryLayout.SuspendLayout();
@@ -107,6 +106,8 @@ namespace EquipCheckoutMaintenance_System
             this.AtReturnPanel.SuspendLayout();
             this.IssueCardPanel.SuspendLayout();
             this.IssueLayout.SuspendLayout();
+            this.IssueTypeRowLayout.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.IssueQuantityNumericUpDown)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.IssuePhotoPictureBox)).BeginInit();
             this.ActionFlowPanel.SuspendLayout();
             this.SuspendLayout();
@@ -136,7 +137,7 @@ namespace EquipCheckoutMaintenance_System
             this.LookupFlowPanel.BackColor = System.Drawing.Color.White;
             this.LookupFlowPanel.Controls.Add(this.ActiveCheckoutLabel);
             this.LookupFlowPanel.Controls.Add(this.ActiveCheckoutComboBox);
-            this.LookupFlowPanel.Controls.Add(this.LoadCheckoutButton);
+            this.LookupFlowPanel.Controls.Add(this.ReminderButton);
             this.LookupFlowPanel.Controls.Add(this.LookupHintLabel);
             this.LookupFlowPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.LookupFlowPanel.Margin = new System.Windows.Forms.Padding(0, 0, 0, 12);
@@ -158,31 +159,28 @@ namespace EquipCheckoutMaintenance_System
             this.ActiveCheckoutComboBox.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.ActiveCheckoutComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.ActiveCheckoutComboBox.FormattingEnabled = true;
-            this.ActiveCheckoutComboBox.Items.AddRange(new object[] {
-            "CO-2026-0158  |  EQ-0007 Sony ZV-E10 Mirrorless Camera  |  Juan Dela Cruz",
-            "CO-2026-0160  |  EQ-0002 Dell Latitude 5440 Laptop  |  Ana Reyes",
-            "CO-2026-0161  |  EQ-0003 Epson EB-X51 Projector  |  Carlo Mendoza",
-            "CO-2026-0162  |  EQ-0004 Shure SM58 Microphone  |  Juan Dela Cruz"});
             this.ActiveCheckoutComboBox.Margin = new System.Windows.Forms.Padding(3, 3, 10, 3);
+            this.ActiveCheckoutComboBox.DropDownWidth = 640;
             this.ActiveCheckoutComboBox.Name = "ActiveCheckoutComboBox";
+            this.ActiveCheckoutComboBox.SelectedIndexChanged += new System.EventHandler(this.ActiveCheckoutComboBox_SelectedIndexChanged);
             this.ActiveCheckoutComboBox.Size = new System.Drawing.Size(460, 25);
             this.ActiveCheckoutComboBox.TabIndex = 1;
             //
-            // LoadCheckoutButton
+            // ReminderButton
             //
-            this.LoadCheckoutButton.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.LoadCheckoutButton.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
-            this.LoadCheckoutButton.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.LoadCheckoutButton.FlatAppearance.BorderSize = 0;
-            this.LoadCheckoutButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.LoadCheckoutButton.ForeColor = System.Drawing.Color.White;
-            this.LoadCheckoutButton.Margin = new System.Windows.Forms.Padding(3, 3, 16, 3);
-            this.LoadCheckoutButton.Name = "LoadCheckoutButton";
-            this.LoadCheckoutButton.Size = new System.Drawing.Size(90, 32);
-            this.LoadCheckoutButton.TabIndex = 2;
-            this.LoadCheckoutButton.Text = "Load";
-            this.LoadCheckoutButton.UseVisualStyleBackColor = false;
-            this.LoadCheckoutButton.Click += new System.EventHandler(this.LoadCheckoutButton_Click);
+            this.ReminderButton.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.ReminderButton.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.ReminderButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.ReminderButton.FlatAppearance.BorderSize = 0;
+            this.ReminderButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.ReminderButton.ForeColor = System.Drawing.Color.White;
+            this.ReminderButton.Margin = new System.Windows.Forms.Padding(3, 3, 16, 3);
+            this.ReminderButton.Name = "ReminderButton";
+            this.ReminderButton.Size = new System.Drawing.Size(140, 32);
+            this.ReminderButton.TabIndex = 2;
+            this.ReminderButton.Text = "Record Reminder";
+            this.ReminderButton.UseVisualStyleBackColor = false;
+            this.ReminderButton.Click += new System.EventHandler(this.ReminderButton_Click);
             //
             // LookupHintLabel
             //
@@ -277,7 +275,7 @@ namespace EquipCheckoutMaintenance_System
             this.SummaryBorrowerValueLabel.Margin = new System.Windows.Forms.Padding(3, 4, 3, 0);
             this.SummaryBorrowerValueLabel.Name = "SummaryBorrowerValueLabel";
             this.SummaryBorrowerValueLabel.TabIndex = 5;
-            this.SummaryBorrowerValueLabel.Text = "Juan Dela Cruz";
+            this.SummaryBorrowerValueLabel.Text = "-";
             //
             // SummaryAssetValueLabel
             //
@@ -287,7 +285,7 @@ namespace EquipCheckoutMaintenance_System
             this.SummaryAssetValueLabel.Margin = new System.Windows.Forms.Padding(3, 4, 3, 0);
             this.SummaryAssetValueLabel.Name = "SummaryAssetValueLabel";
             this.SummaryAssetValueLabel.TabIndex = 6;
-            this.SummaryAssetValueLabel.Text = "EQ-0007  Sony ZV-E10";
+            this.SummaryAssetValueLabel.Text = "-";
             //
             // SummaryCheckoutDateValueLabel
             //
@@ -297,7 +295,7 @@ namespace EquipCheckoutMaintenance_System
             this.SummaryCheckoutDateValueLabel.Margin = new System.Windows.Forms.Padding(3, 4, 3, 0);
             this.SummaryCheckoutDateValueLabel.Name = "SummaryCheckoutDateValueLabel";
             this.SummaryCheckoutDateValueLabel.TabIndex = 7;
-            this.SummaryCheckoutDateValueLabel.Text = "Dec 01, 2026";
+            this.SummaryCheckoutDateValueLabel.Text = "-";
             //
             // SummaryDueDateValueLabel
             //
@@ -307,7 +305,7 @@ namespace EquipCheckoutMaintenance_System
             this.SummaryDueDateValueLabel.Margin = new System.Windows.Forms.Padding(3, 4, 3, 0);
             this.SummaryDueDateValueLabel.Name = "SummaryDueDateValueLabel";
             this.SummaryDueDateValueLabel.TabIndex = 8;
-            this.SummaryDueDateValueLabel.Text = "Dec 05, 2026";
+            this.SummaryDueDateValueLabel.Text = "-";
             //
             // SummaryConditionValueLabel
             //
@@ -317,7 +315,7 @@ namespace EquipCheckoutMaintenance_System
             this.SummaryConditionValueLabel.Margin = new System.Windows.Forms.Padding(3, 4, 3, 0);
             this.SummaryConditionValueLabel.Name = "SummaryConditionValueLabel";
             this.SummaryConditionValueLabel.TabIndex = 9;
-            this.SummaryConditionValueLabel.Text = "Good";
+            this.SummaryConditionValueLabel.Text = "-";
             //
             // BodyLayout
             //
@@ -394,6 +392,7 @@ namespace EquipCheckoutMaintenance_System
             this.ActualReturnDatePicker.CustomFormat = "MMM dd, yyyy  hh:mm tt";
             this.ActualReturnDatePicker.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.ActualReturnDatePicker.Name = "ActualReturnDatePicker";
+            this.ActualReturnDatePicker.ValueChanged += new System.EventHandler(this.Input_Changed);
             this.ActualReturnDatePicker.TabIndex = 2;
             //
             // ReturnedConditionLabel
@@ -417,6 +416,7 @@ namespace EquipCheckoutMaintenance_System
             "Poor",
             "Damaged"});
             this.ReturnedConditionComboBox.Name = "ReturnedConditionComboBox";
+            this.ReturnedConditionComboBox.SelectedIndexChanged += new System.EventHandler(this.Input_Changed);
             this.ReturnedConditionComboBox.TabIndex = 4;
             //
             // OverduePenaltyLayout
@@ -450,7 +450,7 @@ namespace EquipCheckoutMaintenance_System
             this.OverdueDaysValueLabel.ForeColor = System.Drawing.Color.FromArgb(220, 38, 38);
             this.OverdueDaysValueLabel.Name = "OverdueDaysValueLabel";
             this.OverdueDaysValueLabel.TabIndex = 1;
-            this.OverdueDaysValueLabel.Text = "3 days";
+            this.OverdueDaysValueLabel.Text = "-";
             this.OverdueDaysValueLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             //
             // OverdueDaysCaptionLabel
@@ -480,7 +480,7 @@ namespace EquipCheckoutMaintenance_System
             this.PenaltyValueLabel.ForeColor = System.Drawing.Color.FromArgb(217, 119, 6);
             this.PenaltyValueLabel.Name = "PenaltyValueLabel";
             this.PenaltyValueLabel.TabIndex = 1;
-            this.PenaltyValueLabel.Text = "150.00";
+            this.PenaltyValueLabel.Text = "-";
             this.PenaltyValueLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             //
             // PenaltyCaptionLabel
@@ -506,76 +506,11 @@ namespace EquipCheckoutMaintenance_System
             // AccessoriesFlowPanel
             //
             this.AccessoriesFlowPanel.AutoScroll = true;
-            this.AccessoriesFlowPanel.Controls.Add(this.BatteryCheckBox);
-            this.AccessoriesFlowPanel.Controls.Add(this.ChargerCheckBox);
-            this.AccessoriesFlowPanel.Controls.Add(this.LensCapCheckBox);
-            this.AccessoriesFlowPanel.Controls.Add(this.StrapCheckBox);
-            this.AccessoriesFlowPanel.Controls.Add(this.CaseCheckBox);
-            this.AccessoriesFlowPanel.Controls.Add(this.MemoryCardCheckBox);
             this.AccessoriesFlowPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.AccessoriesFlowPanel.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.AccessoriesFlowPanel.Name = "AccessoriesFlowPanel";
             this.AccessoriesFlowPanel.TabIndex = 7;
             this.AccessoriesFlowPanel.WrapContents = false;
-            //
-            // BatteryCheckBox
-            //
-            this.BatteryCheckBox.AutoSize = true;
-            this.BatteryCheckBox.Checked = true;
-            this.BatteryCheckBox.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.BatteryCheckBox.Name = "BatteryCheckBox";
-            this.BatteryCheckBox.TabIndex = 0;
-            this.BatteryCheckBox.Text = "Battery Pack (NP-FW50)";
-            this.BatteryCheckBox.UseVisualStyleBackColor = true;
-            //
-            // ChargerCheckBox
-            //
-            this.ChargerCheckBox.AutoSize = true;
-            this.ChargerCheckBox.Checked = true;
-            this.ChargerCheckBox.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.ChargerCheckBox.Name = "ChargerCheckBox";
-            this.ChargerCheckBox.TabIndex = 1;
-            this.ChargerCheckBox.Text = "Battery Charger";
-            this.ChargerCheckBox.UseVisualStyleBackColor = true;
-            //
-            // LensCapCheckBox
-            //
-            this.LensCapCheckBox.AutoSize = true;
-            this.LensCapCheckBox.ForeColor = System.Drawing.Color.FromArgb(220, 38, 38);
-            this.LensCapCheckBox.Name = "LensCapCheckBox";
-            this.LensCapCheckBox.TabIndex = 2;
-            this.LensCapCheckBox.Text = "Lens Cap  (missing)";
-            this.LensCapCheckBox.UseVisualStyleBackColor = true;
-            //
-            // StrapCheckBox
-            //
-            this.StrapCheckBox.AutoSize = true;
-            this.StrapCheckBox.Checked = true;
-            this.StrapCheckBox.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.StrapCheckBox.Name = "StrapCheckBox";
-            this.StrapCheckBox.TabIndex = 3;
-            this.StrapCheckBox.Text = "Neck Strap";
-            this.StrapCheckBox.UseVisualStyleBackColor = true;
-            //
-            // CaseCheckBox
-            //
-            this.CaseCheckBox.AutoSize = true;
-            this.CaseCheckBox.Checked = true;
-            this.CaseCheckBox.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.CaseCheckBox.Name = "CaseCheckBox";
-            this.CaseCheckBox.TabIndex = 4;
-            this.CaseCheckBox.Text = "Carrying Case";
-            this.CaseCheckBox.UseVisualStyleBackColor = true;
-            //
-            // MemoryCardCheckBox
-            //
-            this.MemoryCardCheckBox.AutoSize = true;
-            this.MemoryCardCheckBox.Checked = true;
-            this.MemoryCardCheckBox.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.MemoryCardCheckBox.Name = "MemoryCardCheckBox";
-            this.MemoryCardCheckBox.TabIndex = 5;
-            this.MemoryCardCheckBox.Text = "SD Memory Card (64 GB)";
-            this.MemoryCardCheckBox.UseVisualStyleBackColor = true;
             //
             // ComparisonCardPanel
             //
@@ -630,7 +565,7 @@ namespace EquipCheckoutMaintenance_System
             this.AtCheckoutNotesLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
             this.AtCheckoutNotesLabel.Name = "AtCheckoutNotesLabel";
             this.AtCheckoutNotesLabel.TabIndex = 2;
-            this.AtCheckoutNotesLabel.Text = "Body and LCD clean, no visible scratches. All 6 accessories present.";
+            this.AtCheckoutNotesLabel.Text = "-";
             //
             // AtCheckoutConditionLabel
             //
@@ -640,7 +575,7 @@ namespace EquipCheckoutMaintenance_System
             this.AtCheckoutConditionLabel.Name = "AtCheckoutConditionLabel";
             this.AtCheckoutConditionLabel.Size = new System.Drawing.Size(260, 36);
             this.AtCheckoutConditionLabel.TabIndex = 1;
-            this.AtCheckoutConditionLabel.Text = "Good";
+            this.AtCheckoutConditionLabel.Text = "-";
             this.AtCheckoutConditionLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             //
             // AtCheckoutCaptionLabel
@@ -671,7 +606,7 @@ namespace EquipCheckoutMaintenance_System
             this.AtReturnNotesLabel.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
             this.AtReturnNotesLabel.Name = "AtReturnNotesLabel";
             this.AtReturnNotesLabel.TabIndex = 2;
-            this.AtReturnNotesLabel.Text = "Minor scratch on LCD screen. Lens cap missing.";
+            this.AtReturnNotesLabel.Text = "-";
             //
             // AtReturnConditionLabel
             //
@@ -681,7 +616,7 @@ namespace EquipCheckoutMaintenance_System
             this.AtReturnConditionLabel.Name = "AtReturnConditionLabel";
             this.AtReturnConditionLabel.Size = new System.Drawing.Size(260, 36);
             this.AtReturnConditionLabel.TabIndex = 1;
-            this.AtReturnConditionLabel.Text = "Fair";
+            this.AtReturnConditionLabel.Text = "-";
             this.AtReturnConditionLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             //
             // AtReturnCaptionLabel
@@ -710,7 +645,7 @@ namespace EquipCheckoutMaintenance_System
             this.IssueLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.IssueLayout.Controls.Add(this.IssueHeaderLabel, 0, 0);
             this.IssueLayout.Controls.Add(this.IssueTypeLabel, 0, 1);
-            this.IssueLayout.Controls.Add(this.IssueTypeComboBox, 0, 2);
+            this.IssueLayout.Controls.Add(this.IssueTypeRowLayout, 0, 2);
             this.IssueLayout.Controls.Add(this.IssueNotesLabel, 0, 3);
             this.IssueLayout.Controls.Add(this.IssueNotesTextBox, 0, 4);
             this.IssueLayout.Controls.Add(this.IssuePhotoLabel, 0, 5);
@@ -745,20 +680,37 @@ namespace EquipCheckoutMaintenance_System
             this.IssueTypeLabel.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
             this.IssueTypeLabel.Name = "IssueTypeLabel";
             this.IssueTypeLabel.TabIndex = 1;
-            this.IssueTypeLabel.Text = "Issue Type";
+            this.IssueTypeLabel.Text = "Issue Type and Units Affected";
+            // 
+            // IssueTypeRowLayout
+            // 
+            this.IssueTypeRowLayout.ColumnCount = 2;
+            this.IssueTypeRowLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.IssueTypeRowLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 70F));
+            this.IssueTypeRowLayout.Controls.Add(this.IssueTypeComboBox, 0, 0);
+            this.IssueTypeRowLayout.Controls.Add(this.IssueQuantityNumericUpDown, 1, 0);
+            this.IssueTypeRowLayout.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.IssueTypeRowLayout.Margin = new System.Windows.Forms.Padding(0);
+            this.IssueTypeRowLayout.Name = "IssueTypeRowLayout";
+            this.IssueTypeRowLayout.RowCount = 1;
+            this.IssueTypeRowLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.IssueTypeRowLayout.TabIndex = 2;
+            // 
+            // IssueQuantityNumericUpDown
+            // 
+            this.IssueQuantityNumericUpDown.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.IssueQuantityNumericUpDown.Minimum = new decimal(new int[] {1, 0, 0, 0});
+            this.IssueQuantityNumericUpDown.Name = "IssueQuantityNumericUpDown";
+            this.IssueQuantityNumericUpDown.TabIndex = 1;
+            this.IssueQuantityNumericUpDown.Value = new decimal(new int[] {1, 0, 0, 0});
             //
             // IssueTypeComboBox
             //
             this.IssueTypeComboBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.IssueTypeComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.IssueTypeComboBox.FormattingEnabled = true;
-            this.IssueTypeComboBox.Items.AddRange(new object[] {
-            "Missing Accessory",
-            "Physical Damage",
-            "Malfunction",
-            "Other",
-            "None"});
             this.IssueTypeComboBox.Name = "IssueTypeComboBox";
+            this.IssueTypeComboBox.SelectedIndexChanged += new System.EventHandler(this.IssueTypeComboBox_SelectedIndexChanged);
             this.IssueTypeComboBox.TabIndex = 2;
             //
             // IssueNotesLabel
@@ -777,7 +729,7 @@ namespace EquipCheckoutMaintenance_System
             this.IssueNotesTextBox.Name = "IssueNotesTextBox";
             this.IssueNotesTextBox.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.IssueNotesTextBox.TabIndex = 4;
-            this.IssueNotesTextBox.Text = "Lens cap not returned. Small scratch on the lower-left corner of the LCD screen.";
+            this.IssueNotesTextBox.MaxLength = 500;
             //
             // IssuePhotoLabel
             //
@@ -818,7 +770,8 @@ namespace EquipCheckoutMaintenance_System
             this.ActionFlowPanel.AutoSize = true;
             this.ActionFlowPanel.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.ActionFlowPanel.Controls.Add(this.CompleteReturnButton);
-            this.ActionFlowPanel.Controls.Add(this.LogIssueButton);
+            this.ActionFlowPanel.Controls.Add(this.DamageReportsButton);
+            this.ActionFlowPanel.Controls.Add(this.PenaltyRuleButton);
             this.ActionFlowPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.ActionFlowPanel.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
             this.ActionFlowPanel.Margin = new System.Windows.Forms.Padding(0, 12, 0, 0);
@@ -841,21 +794,37 @@ namespace EquipCheckoutMaintenance_System
             this.CompleteReturnButton.UseVisualStyleBackColor = false;
             this.CompleteReturnButton.Click += new System.EventHandler(this.CompleteReturnButton_Click);
             //
-            // LogIssueButton
+            // DamageReportsButton
             //
-            this.LogIssueButton.BackColor = System.Drawing.Color.FromArgb(217, 119, 6);
-            this.LogIssueButton.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.LogIssueButton.FlatAppearance.BorderSize = 0;
-            this.LogIssueButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.LogIssueButton.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F);
-            this.LogIssueButton.ForeColor = System.Drawing.Color.White;
-            this.LogIssueButton.Margin = new System.Windows.Forms.Padding(0);
-            this.LogIssueButton.Name = "LogIssueButton";
-            this.LogIssueButton.Size = new System.Drawing.Size(130, 40);
-            this.LogIssueButton.TabIndex = 1;
-            this.LogIssueButton.Text = "Log Issue";
-            this.LogIssueButton.UseVisualStyleBackColor = false;
-            this.LogIssueButton.Click += new System.EventHandler(this.LogIssueButton_Click);
+            this.DamageReportsButton.BackColor = System.Drawing.Color.FromArgb(217, 119, 6);
+            this.DamageReportsButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.DamageReportsButton.FlatAppearance.BorderSize = 0;
+            this.DamageReportsButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.DamageReportsButton.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F);
+            this.DamageReportsButton.ForeColor = System.Drawing.Color.White;
+            this.DamageReportsButton.Margin = new System.Windows.Forms.Padding(0);
+            this.DamageReportsButton.Name = "DamageReportsButton";
+            this.DamageReportsButton.Size = new System.Drawing.Size(150, 40);
+            this.DamageReportsButton.TabIndex = 1;
+            this.DamageReportsButton.Text = "Damage Reports";
+            this.DamageReportsButton.UseVisualStyleBackColor = false;
+            this.DamageReportsButton.Click += new System.EventHandler(this.DamageReportsButton_Click);
+            //
+            // PenaltyRuleButton
+            //
+            this.PenaltyRuleButton.BackColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            this.PenaltyRuleButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.PenaltyRuleButton.FlatAppearance.BorderSize = 0;
+            this.PenaltyRuleButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.PenaltyRuleButton.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F);
+            this.PenaltyRuleButton.ForeColor = System.Drawing.Color.White;
+            this.PenaltyRuleButton.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
+            this.PenaltyRuleButton.Name = "PenaltyRuleButton";
+            this.PenaltyRuleButton.Size = new System.Drawing.Size(130, 40);
+            this.PenaltyRuleButton.TabIndex = 2;
+            this.PenaltyRuleButton.Text = "Penalty Rule";
+            this.PenaltyRuleButton.UseVisualStyleBackColor = false;
+            this.PenaltyRuleButton.Click += new System.EventHandler(this.PenaltyRuleButton_Click);
             //
             // ReturnConditionView
             //
@@ -887,6 +856,8 @@ namespace EquipCheckoutMaintenance_System
             this.AtCheckoutPanel.ResumeLayout(false);
             this.AtReturnPanel.ResumeLayout(false);
             this.IssueCardPanel.ResumeLayout(false);
+            this.IssueTypeRowLayout.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.IssueQuantityNumericUpDown)).EndInit();
             this.IssueLayout.ResumeLayout(false);
             this.IssueLayout.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.IssuePhotoPictureBox)).EndInit();
@@ -902,7 +873,7 @@ namespace EquipCheckoutMaintenance_System
         private System.Windows.Forms.FlowLayoutPanel LookupFlowPanel;
         private System.Windows.Forms.Label ActiveCheckoutLabel;
         private System.Windows.Forms.ComboBox ActiveCheckoutComboBox;
-        private System.Windows.Forms.Button LoadCheckoutButton;
+        private System.Windows.Forms.Button ReminderButton;
         private System.Windows.Forms.Label LookupHintLabel;
         private System.Windows.Forms.TableLayoutPanel SummaryLayout;
         private System.Windows.Forms.Label SummaryBorrowerCaptionLabel;
@@ -932,12 +903,6 @@ namespace EquipCheckoutMaintenance_System
         private System.Windows.Forms.Label PenaltyCaptionLabel;
         private System.Windows.Forms.Label AccessoriesHeaderLabel;
         private System.Windows.Forms.FlowLayoutPanel AccessoriesFlowPanel;
-        private System.Windows.Forms.CheckBox BatteryCheckBox;
-        private System.Windows.Forms.CheckBox ChargerCheckBox;
-        private System.Windows.Forms.CheckBox LensCapCheckBox;
-        private System.Windows.Forms.CheckBox StrapCheckBox;
-        private System.Windows.Forms.CheckBox CaseCheckBox;
-        private System.Windows.Forms.CheckBox MemoryCardCheckBox;
         private System.Windows.Forms.Panel ComparisonCardPanel;
         private System.Windows.Forms.TableLayoutPanel ComparisonLayout;
         private System.Windows.Forms.Label ComparisonHeaderLabel;
@@ -954,6 +919,10 @@ namespace EquipCheckoutMaintenance_System
         private System.Windows.Forms.Label IssueHeaderLabel;
         private System.Windows.Forms.Label IssueTypeLabel;
         private System.Windows.Forms.ComboBox IssueTypeComboBox;
+        private System.Windows.Forms.TableLayoutPanel IssueTypeRowLayout;
+        private System.Windows.Forms.NumericUpDown IssueQuantityNumericUpDown;
+        private System.Windows.Forms.Button PenaltyRuleButton;
+        private System.Windows.Forms.ToolTip PenaltyToolTip;
         private System.Windows.Forms.Label IssueNotesLabel;
         private System.Windows.Forms.TextBox IssueNotesTextBox;
         private System.Windows.Forms.Label IssuePhotoLabel;
@@ -961,6 +930,6 @@ namespace EquipCheckoutMaintenance_System
         private System.Windows.Forms.Button AttachPhotoButton;
         private System.Windows.Forms.FlowLayoutPanel ActionFlowPanel;
         private System.Windows.Forms.Button CompleteReturnButton;
-        private System.Windows.Forms.Button LogIssueButton;
+        private System.Windows.Forms.Button DamageReportsButton;
     }
 }
