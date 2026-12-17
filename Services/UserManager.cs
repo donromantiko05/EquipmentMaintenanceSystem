@@ -6,6 +6,7 @@ using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System.Services
 {
+    // BISAYA: SOLID - S: mga rules sa account ra ang naa diri (login, sign-up, unang Admin).
     /// <summary>
     /// Business rules for accounts: logging in, borrower sign-up and the first Admin account.
     /// Forms call this class; it calls <see cref="UserRepository"/> for the data.
@@ -49,8 +50,11 @@ namespace EquipCheckoutMaintenance_System.Services
                 throw new BusinessRuleException(InvalidLoginMessage);
             }
 
+            // BISAYA: Mangayo sa repository sa account. Ang repository ang modagan sa SQL, dili ang manager.
             User user = userRepository.GetByUsername(username.Trim());
 
+            // BISAYA: I-hash ang gi-type nga password unya itandi sa hash nga naa sa database.
+            //   Pareho ra ang mensahe kung sayop ang username o password, para dili matag-an sa uban.
             // Check the password before saying anything about the account's status.
             if (user == null || !user.HasPassword
                 || !PasswordHasher.Verify(password, user.PasswordHash, user.PasswordSalt))

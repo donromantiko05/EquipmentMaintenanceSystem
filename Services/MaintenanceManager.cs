@@ -7,6 +7,7 @@ using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System.Services
 {
+    // BISAYA: SOLID - S: rules sa maintenance ra. Admin ug Staff maka-report; Admin ra ang maka-usab sa status.
     /// <summary>
     /// Business rules for maintenance. Admin and Staff report problems and view work orders.
     /// Only the Admin schedules, starts, completes and cancels them.
@@ -115,6 +116,8 @@ namespace EquipCheckoutMaintenance_System.Services
             maintenanceRepository.SaveStatus(request, oldStatus, "Work started", null, null, actor.UserId);
         }
 
+        // BISAYA: FLOW SA PAG-REPAIR: Reported -> Scheduled -> In Progress -> Completed.
+        //   Pagkahuman: masulbad ang damage report (kung naa), ug ang item mobalik sa serbisyo o i-write off.
         /// <summary>
         /// Admin: finishes the repair. The units go back in service or are written off, and the
         /// damage report that started it, if any, is resolved at the same time.

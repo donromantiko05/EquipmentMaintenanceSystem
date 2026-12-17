@@ -4,6 +4,7 @@ using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System.Models
 {
+    // BISAYA: Anak sa EquipmentReport. Magpabilin ning bukas hangtod masulbad. Kausa ra ni masulbad.
     /// <summary>
     /// A problem found at a return. It stays open until the Admin resolves it with an outcome
     /// and an optional charge. It can only be resolved once.

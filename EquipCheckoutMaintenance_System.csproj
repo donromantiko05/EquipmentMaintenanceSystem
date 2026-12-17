@@ -12,6 +12,7 @@
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
+    <ApplicationIcon>Assets\Logo\EquipTrack.ico</ApplicationIcon>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -186,6 +187,12 @@
     <Compile Include="Forms\AccessoriesForm.Designer.cs">
       <DependentUpon>AccessoriesForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\TestModeForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\TestModeForm.Designer.cs">
+      <DependentUpon>TestModeForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\PenaltyRuleForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -246,7 +253,9 @@
     <Compile Include="Models\Enums\EquipmentCondition.cs" />
     <Compile Include="Models\Enums\EquipmentEventType.cs" />
     <Compile Include="Models\Enums\EquipmentStatus.cs" />
+    <Compile Include="Models\Enums\QuickAction.cs" />
     <Compile Include="Models\Enums\RequestStatus.cs" />
+    <Compile Include="Models\Enums\RequestType.cs" />
     <Compile Include="Models\Enums\ReservationStatus.cs" />
     <Compile Include="Models\Enums\MaintenanceStatus.cs" />
     <Compile Include="Models\Enums\IssueOutcome.cs" />
@@ -287,7 +296,9 @@
     <Compile Include="Services\Reports\MaintenanceReport.cs" />
     <Compile Include="Services\ReturnManager.cs" />
     <Compile Include="Services\UserManager.cs" />
+    <Compile Include="Utilities\AppClock.cs" />
     <Compile Include="Utilities\BusinessRuleException.cs" />
+    <Compile Include="Utilities\DuplicateAssetTagException.cs" />
     <Compile Include="Utilities\EnumText.cs" />
     <Compile Include="Utilities\ErrorReporter.cs" />
     <Compile Include="Utilities\PasswordHasher.cs" />
@@ -301,6 +312,12 @@
     <Compile Include="UiTheme.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Forms\CategoryLocationForm.resx">
+      <DependentUpon>CategoryLocationForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\CompleteWorkOrderForm.resx">
+      <DependentUpon>CompleteWorkOrderForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\EquipmentEditorForm.resx">
       <DependentUpon>EquipmentEditorForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -341,7 +358,19 @@
     <None Include="Database\06_migration_reservations_checkouts.sql" />
     <None Include="Database\07_migration_returns.sql" />
     <None Include="Database\08_migration_maintenance.sql" />
+    <None Include="Database\09_demo_data.sql" />
+    <None Include="Database\10_migration_requests_optional.sql" />
+    <None Include="Database\10_reset_demo.sql" />
     <None Include="README.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\Logo\EquipTrack.ico" />
+    <None Include="Assets\Logo\EquipTrack-Lockup-Dark.png" />
+    <None Include="Assets\Logo\EquipTrack-Lockup-Light.png" />
+    <None Include="Assets\Logo\EquipTrack-Mark-64.png" />
+    <None Include="Assets\Logo\EquipTrack-Mark-128.png" />
+    <None Include="Assets\Logo\EquipTrack-Mark-256.png" />
+    <None Include="Assets\Logo\EquipTrack-Mark-512.png" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="docs\" />

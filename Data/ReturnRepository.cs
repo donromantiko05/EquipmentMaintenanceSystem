@@ -86,13 +86,14 @@ namespace EquipCheckoutMaintenance_System.Data
         {
             using (SqlCommand command = new SqlCommand(
                 "UPDATE dbo.DamageReports SET Status = N'Resolved', Outcome = @Outcome, ChargeAmount = @Charge, " +
-                "ResolutionNotes = @Notes, ResolvedByUserId = @UserId, ResolvedAt = SYSDATETIME() " +
+                "ResolutionNotes = @Notes, ResolvedByUserId = @UserId, ResolvedAt = @ResolvedAt " +
                 "WHERE DamageReportId = @Id AND Status = N'Open'", connection, transaction))
             {
                 command.Parameters.Add("@Outcome", SqlDbType.NVarChar, 20).Value = report.Outcome.Value.ToString();
                 AddMoney(command, "@Charge", report.Charge);
                 command.Parameters.Add("@Notes", SqlDbType.NVarChar, 300).Value = report.ResolutionNotes;
                 command.Parameters.Add("@UserId", SqlDbType.Int).Value = resolvedByUserId;
+                command.Parameters.Add("@ResolvedAt", SqlDbType.DateTime2).Value = AppClock.Now;
                 command.Parameters.Add("@Id", SqlDbType.Int).Value = report.DamageReportId;
                 if (command.ExecuteNonQuery() == 0)
                 {
@@ -138,12 +139,13 @@ namespace EquipCheckoutMaintenance_System.Data
         {
             using (SqlConnection connection = connectionFactory.Create())
             using (SqlCommand command = new SqlCommand(
-                "INSERT INTO dbo.CheckoutReminders (CheckoutId, Notes, RemindedByUserId) " +
-                "VALUES (@CheckoutId, @Notes, @UserId)", connection))
+                "INSERT INTO dbo.CheckoutReminders (CheckoutId, Notes, RemindedByUserId, RemindedAt) " +
+                "VALUES (@CheckoutId, @Notes, @UserId, @RemindedAt)", connection))
             {
                 command.Parameters.Add("@CheckoutId", SqlDbType.Int).Value = checkoutId;
                 command.Parameters.Add("@Notes", SqlDbType.NVarChar, 300).Value = notes;
                 command.Parameters.Add("@UserId", SqlDbType.Int).Value = remindedByUserId;
+                command.Parameters.Add("@RemindedAt", SqlDbType.DateTime2).Value = AppClock.Now;
                 connection.Open();
                 command.ExecuteNonQuery();
             }

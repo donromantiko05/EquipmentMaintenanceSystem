@@ -7,6 +7,7 @@ using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System.Services
 {
+    // BISAYA: SOLID - S: rules sa equipment ra (add, edit, stock, retire). Ang Admin ra ang maka-usab.
     /// <summary>
     /// Business rules for the equipment catalog and inventory. Every method receives the
     /// logged-in user (actor) and checks their permission here, so hiding a button is
@@ -35,10 +36,10 @@ namespace EquipCheckoutMaintenance_System.Services
 
         /// <summary>Everyone: finds equipment. A null filter means "all".</summary>
         public List<Equipment> Search(User actor, string searchText, int? categoryId, int? locationId,
-            EquipmentStatus? status)
+            EquipmentStatus? status, EquipmentCondition? condition = null)
         {
             RequireCatalogAccess(actor);
-            return equipmentRepository.Search(Trim(searchText), categoryId, locationId, status);
+            return equipmentRepository.Search(Trim(searchText), categoryId, locationId, status, condition);
         }
 
         /// <summary>Everyone: the category list, sorted by name.</summary>
@@ -97,39 +98,55 @@ namespace EquipCheckoutMaintenance_System.Services
             equipmentRepository.SetAccessories(equipmentId, checkedNames);
         }
 
-        /// <summary>Admin: suggests the next free tag, for example EQ-0011.</summary>
-        public string SuggestAssetTag(User actor)
+        /// <summary>Admin: the tag after the highest one in use, for example EQ-0011.</summary>
+        public string GetNextAssetTag(User actor)
         {
             RequireManage(actor);
             return "EQ-" + (equipmentRepository.GetHighestTagNumber() + 1).ToString("D4");
         }
 
-        /// <summary>Admin: adds an item. The reason says how it was acquired. Returns the EquipmentId.</summary>
-        public int Add(User actor, string assetTag, EquipmentDetails details, Location location,
+        /// <summary>
+        /// Admin: adds an item with the next asset tag and returns that tag. A category or location
+        /// that does not exist yet is added too. The reason says how the item was acquired.
+        /// </summary>
+        public string Add(User actor, EquipmentDetails details, string categoryName, string locationName,
             int quantity, EquipmentCondition condition, string reason)
         {
             RequireManage(actor);
+            try
+            {
+                return AddWithNextTag(actor, details, categoryName, locationName, quantity, condition, reason);
+            }
+            catch (DuplicateAssetTagException)
+            {
+                // Someone else took the number a moment ago, so try once more with the next one.
+                return AddWithNextTag(actor, details, categoryName, locationName, quantity, condition, reason);
+            }
+        }
 
-            string checkedTag = Trim(assetTag);
-            UserManager.RequireText(checkedTag, "Asset tag", 30);
+        private string AddWithNextTag(User actor, EquipmentDetails details, string categoryName,
+            string locationName, int quantity, EquipmentCondition condition, string reason)
+        {
+            details.Category = FindOrNewCategory(categoryName);
             CheckDetails(details);
-            RequireSelected(location, "storage location");
 
-            Equipment equipment = Equipment.Acquire(checkedTag, details, location, quantity, condition,
-                CheckReason(reason), actor);
-            return equipmentRepository.Add(equipment);
+            Equipment equipment = Equipment.Acquire(GetNextAssetTag(actor), details,
+                FindOrNewLocation(locationName), quantity, condition, CheckReason(reason), actor);
+            equipmentRepository.Add(equipment);
+            return equipment.AssetTag;
         }
 
         /// <summary>
         /// Admin: changes an item's details, location and condition.
-        /// A reason is required only when the location or condition changes.
+        /// A reason is required only when the location or condition changes. The asset tag never changes.
         /// </summary>
-        public void Update(User actor, int equipmentId, EquipmentDetails details, Location location,
-            EquipmentCondition condition, string reason)
+        public void Update(User actor, int equipmentId, EquipmentDetails details, string categoryName,
+            string locationName, EquipmentCondition condition, string reason)
         {
             RequireManage(actor);
+            details.Category = FindOrNewCategory(categoryName);
             CheckDetails(details);
-            RequireSelected(location, "storage location");
+            Location location = FindOrNewLocation(locationName);
 
             Equipment equipment = GetExisting(equipmentId);
             equipment.UpdateDetails(details);
@@ -151,7 +168,7 @@ namespace EquipCheckoutMaintenance_System.Services
             RequireManage(actor);
             string checkedReason = CheckReason(reason);
 
-            if (date.Date > DateTime.Today)
+            if (date.Date > AppClock.Today)
             {
                 throw new BusinessRuleException("The adjustment date cannot be in the future.");
             }
@@ -177,28 +194,43 @@ namespace EquipCheckoutMaintenance_System.Services
         public void AddCategory(User actor, string name)
         {
             RequireManage(actor);
-            categoryRepository.Add(CheckListName(name));
+            categoryRepository.Add(CheckListName(name, "Name"));
         }
 
         /// <summary>Admin: renames a category. Its items keep it.</summary>
         public void RenameCategory(User actor, int categoryId, string name)
         {
             RequireManage(actor);
-            categoryRepository.Rename(categoryId, CheckListName(name));
+            categoryRepository.Rename(categoryId, CheckListName(name, "Name"));
         }
 
         /// <summary>Admin: adds a storage location.</summary>
         public void AddLocation(User actor, string name)
         {
             RequireManage(actor);
-            locationRepository.Add(CheckListName(name));
+            locationRepository.Add(CheckListName(name, "Name"));
         }
 
         /// <summary>Admin: renames a storage location. Its items stay there.</summary>
         public void RenameLocation(User actor, int locationId, string name)
         {
             RequireManage(actor);
-            locationRepository.Rename(locationId, CheckListName(name));
+            locationRepository.Rename(locationId, CheckListName(name, "Name"));
+        }
+
+        /// <summary>The category with this name, or a new one that is saved together with the item.</summary>
+        private EquipmentCategory FindOrNewCategory(string name)
+        {
+            string checkedName = CheckListName(name, "Category");
+            return categoryRepository.GetAll().Find(category => category.HasName(checkedName))
+                ?? new EquipmentCategory(0, checkedName);
+        }
+
+        private Location FindOrNewLocation(string name)
+        {
+            string checkedName = CheckListName(name, "Storage location");
+            return locationRepository.GetAll().Find(location => location.HasName(checkedName))
+                ?? new Location(0, checkedName);
         }
 
         private Equipment GetExisting(int equipmentId)
@@ -217,7 +249,6 @@ namespace EquipCheckoutMaintenance_System.Services
         {
             details.Name = Trim(details.Name);
             UserManager.RequireText(details.Name, "Name", 100);
-            RequireSelected(details.Category, "category");
 
             details.Description = CheckOptional(details.Description, "Description", 1000);
             details.Brand = CheckOptional(details.Brand, "Brand", 50);
@@ -229,7 +260,7 @@ namespace EquipCheckoutMaintenance_System.Services
                 throw new BusinessRuleException("The cost cannot be negative.");
             }
 
-            if (details.PurchaseDate.HasValue && details.PurchaseDate.Value.Date > DateTime.Today)
+            if (details.PurchaseDate.HasValue && details.PurchaseDate.Value.Date > AppClock.Today)
             {
                 throw new BusinessRuleException("The purchase date cannot be in the future.");
             }
@@ -260,19 +291,11 @@ namespace EquipCheckoutMaintenance_System.Services
             return trimmed;
         }
 
-        private static string CheckListName(string name)
+        private static string CheckListName(string name, string fieldName)
         {
-            string trimmed = Trim(name);
-            UserManager.RequireText(trimmed, "Name", 100);
-            return trimmed;
-        }
-
-        private static void RequireSelected(NamedItem item, string fieldName)
-        {
-            if (item == null)
-            {
-                throw new BusinessRuleException("Choose a " + fieldName + ".");
-            }
+            string cleanName = NamedItem.CleanName(name);
+            UserManager.RequireText(cleanName, fieldName, 100);
+            return cleanName;
         }
 
         private static void RequireCatalogAccess(User actor)

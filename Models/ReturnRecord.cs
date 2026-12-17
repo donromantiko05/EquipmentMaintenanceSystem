@@ -2,6 +2,7 @@ using System;
 
 namespace EquipCheckoutMaintenance_System.Models
 {
+    // BISAYA: Relasyon: naay usa ka ConditionReport kanunay, ug DamageReport kung naa ray problema.
     /// <summary>A finished return: when it came back, how late, the penalty and what was found.</summary>
     public class ReturnRecord
     {

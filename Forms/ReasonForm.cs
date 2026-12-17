@@ -13,6 +13,7 @@ namespace EquipCheckoutMaintenance_System
         public ReasonForm(string title, string message, string buttonText, Action<string> action)
         {
             InitializeComponent();
+            Icon = UiTheme.AppIcon;
             this.action = action;
 
             Text = title;

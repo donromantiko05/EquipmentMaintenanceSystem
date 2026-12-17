@@ -13,6 +13,7 @@ namespace EquipCheckoutMaintenance_System
         public ConfirmPasswordForm(string message, Action<string> action)
         {
             InitializeComponent();
+            Icon = UiTheme.AppIcon;
             this.action = action;
 
             // Labels treat "&" as a mnemonic prefix, so escape it for display.

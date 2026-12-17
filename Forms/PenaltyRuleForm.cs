@@ -13,6 +13,7 @@ namespace EquipCheckoutMaintenance_System
         public PenaltyRuleForm(ReturnManager returnManager)
         {
             InitializeComponent();
+            Icon = UiTheme.AppIcon;
             this.returnManager = returnManager;
 
             DailyPenaltyPolicy rule = returnManager.GetPenaltyRule(Session.CurrentUser);

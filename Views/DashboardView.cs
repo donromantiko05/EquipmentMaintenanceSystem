@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 using EquipCheckoutMaintenance_System.Interfaces;
@@ -16,23 +17,17 @@ namespace EquipCheckoutMaintenance_System
 
         private readonly ReportManager reportManager;
 
-        /// <summary>Hides quick actions that lead to screens or actions the user may not use.</summary>
+        /// <summary>Shows only the quick actions of this role.</summary>
         void IRoleAware.ApplyAccess(User user)
         {
-            foreach (Control control in QuickActionsLayout.Controls)
+            List<QuickAction> actions = user.GetQuickActions();
+            foreach (Control button in QuickActionsLayout.Controls)
             {
-                Button button = control as Button;
-                if (button == null) continue;
-
-                button.Visible = user.CanAccess(Convert.ToString(button.Tag));
+                button.Visible = actions.Contains(GetAction(button));
             }
-
-            // "Add Equipment" opens the catalog, but only admins may add items.
-            AddEquipmentButton.Visible = user.CanManageEquipment;
 
             if (!user.CanProcessCheckouts)
             {
-                NewCheckoutButton.Text = "Request Reservation";
                 CheckedOutTitleLabel.Text = "My Checkouts";
                 OverdueTitleLabel.Text = "My Overdue Items";
                 PendingTitleLabel.Text = "My Pending Requests";
@@ -99,11 +94,10 @@ namespace EquipCheckoutMaintenance_System
         }
 
         /// <summary>
-        /// Raised when a Quick Action button is clicked. The argument is the
-        /// navigation key stored in the button's Tag (e.g. "Checkout").
-        /// The main shell uses it to switch screens (UI navigation only).
+        /// Raised when a Quick Action button is clicked.
+        /// The main window opens the screen or dialog for it.
         /// </summary>
-        public event Action<string> QuickActionClicked;
+        public event Action<QuickAction> QuickActionClicked;
 
         public DashboardView(ReportManager reportManager)
         {
@@ -123,12 +117,17 @@ namespace EquipCheckoutMaintenance_System
 
         private void QuickActionButton_Click(object sender, EventArgs e)
         {
-            Button button = sender as Button;
-            Action<string> handler = QuickActionClicked;
-            if (button != null && handler != null)
+            Action<QuickAction> handler = QuickActionClicked;
+            if (handler != null)
             {
-                handler(Convert.ToString(button.Tag));
+                handler(GetAction((Control)sender));
             }
+        }
+
+        /// <summary>The action of a button is the name in its Tag, for example "AddBorrower".</summary>
+        private static QuickAction GetAction(Control button)
+        {
+            return EnumText.Parse<QuickAction>(Convert.ToString(button.Tag));
         }
     }
 }

@@ -20,6 +20,7 @@ namespace EquipCheckoutMaintenance_System
         public SignUpForm(UserManager userManager, bool openedByStaff = false)
         {
             InitializeComponent();
+            Icon = UiTheme.AppIcon;
             this.userManager = userManager;
 
             HeaderPanel.BackColor = UiTheme.Primary;

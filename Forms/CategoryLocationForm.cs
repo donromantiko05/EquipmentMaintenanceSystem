@@ -18,6 +18,7 @@ namespace EquipCheckoutMaintenance_System
         public CategoryLocationForm(EquipmentManager equipmentManager)
         {
             InitializeComponent();
+            Icon = UiTheme.AppIcon;
             this.equipmentManager = equipmentManager;
             LoadLists();
         }

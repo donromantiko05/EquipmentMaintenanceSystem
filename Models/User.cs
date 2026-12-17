@@ -1,8 +1,12 @@
 using System;
+using System.Collections.Generic;
 using EquipCheckoutMaintenance_System.Models.Enums;
 
 namespace EquipCheckoutMaintenance_System.Models
 {
+    //  OOP - Inheritance: ang User mao ang ginikanan (parent). Anak niya ang Admin, Staff ug Borrower.
+    //   Abstraction: "abstract" ni, busa dili pwede ang "new User()". Kinahanglan usa sa tulo ka anak.
+    //   SOLID - L: bisan asa nga nangayo og User, pwede ihatag ang Admin, Staff o Borrower ug mogana gihapon.
     /// <summary>
     /// Base class for every account (Admin, Staff, Borrower).
     /// Each subclass decides for itself which screens and actions it may use
@@ -18,6 +22,7 @@ namespace EquipCheckoutMaintenance_System.Models
             IsActive = isActive;
         }
 
+        //  Encapsulation: "private set", busa mabasa sa tanan pero dili mausab gikan sa gawas sa class.
         public int UserId { get; private set; }
         public string Username { get; private set; }
         public string FullName { get; private set; }
@@ -37,6 +42,8 @@ namespace EquipCheckoutMaintenance_System.Models
         /// <summary>The role of this account. Each subclass returns its own.</summary>
         public abstract UserRole Role { get; }
 
+        // BISAYA: Polymorphism: usa ra ka method, pero lain-lain ang tubag sa matag role.
+        //   Busa walay "if (role == Admin)" sa mga form. Ang user object mismo ang motubag.
         /// <summary>True if this user may open the given screen.</summary>
         public abstract bool CanAccess(AppModule module);
 
@@ -50,6 +57,11 @@ namespace EquipCheckoutMaintenance_System.Models
             return Enum.TryParse(moduleKey, out module) && CanAccess(module);
         }
 
+        /// <summary>The dashboard shortcuts of this role.</summary>
+        public abstract List<QuickAction> GetQuickActions();
+
+        // BISAYA: "virtual" = false ang default. Ang role nga gitugotan ra ang mo-override niini para mahimong
+        //   true.
         /// <summary>Add, edit, retire and adjust stock of equipment.</summary>
         public virtual bool CanManageEquipment
         {
@@ -94,6 +106,12 @@ namespace EquipCheckoutMaintenance_System.Models
 
         /// <summary>See every borrower request and approve or decline it.</summary>
         public virtual bool CanRespondToRequests
+        {
+            get { return false; }
+        }
+
+        /// <summary>Pretend it is another date, to try out overdue items and penalties.</summary>
+        public virtual bool CanUseTestMode
         {
             get { return false; }
         }

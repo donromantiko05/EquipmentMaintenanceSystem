@@ -102,7 +102,6 @@ namespace EquipCheckoutMaintenance_System
             ResponseTextBox.Enabled = isPending;
             ApproveButton.Enabled = isPending;
             DeclineButton.Enabled = isPending;
-            ResponseErrorProvider.Clear();
         }
 
         private void RequestsGrid_SelectionChanged(object sender, EventArgs e)
@@ -128,16 +127,11 @@ namespace EquipCheckoutMaintenance_System
 
         private void ApproveButton_Click(object sender, EventArgs e)
         {
-            ResponseErrorProvider.Clear();
             Respond("Approve", requestManager.Approve);
         }
 
         private void DeclineButton_Click(object sender, EventArgs e)
         {
-            FormValidator validator = new FormValidator(ResponseErrorProvider);
-            validator.Require(ResponseTextBox, "A reason for declining");
-            if (!validator.ShowSummary(MessageTitle)) return;
-
             Respond("Decline", requestManager.Decline);
         }
 

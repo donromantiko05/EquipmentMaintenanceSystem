@@ -44,7 +44,6 @@ namespace EquipCheckoutMaintenance_System
             this.ResponseButtonsFlowPanel = new System.Windows.Forms.FlowLayoutPanel();
             this.ApproveButton = new System.Windows.Forms.Button();
             this.DeclineButton = new System.Windows.Forms.Button();
-            this.ResponseErrorProvider = new System.Windows.Forms.ErrorProvider(this.components);
             this.SentColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.BorrowerColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.SubjectColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -57,7 +56,6 @@ namespace EquipCheckoutMaintenance_System
             this.ResponseCardPanel.SuspendLayout();
             this.ResponseLayout.SuspendLayout();
             this.ResponseButtonsFlowPanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.ResponseErrorProvider)).BeginInit();
             this.SuspendLayout();
             //
             // RootLayout
@@ -226,7 +224,7 @@ namespace EquipCheckoutMaintenance_System
             this.ResponseLabel.Margin = new System.Windows.Forms.Padding(3, 8, 3, 2);
             this.ResponseLabel.Name = "ResponseLabel";
             this.ResponseLabel.TabIndex = 2;
-            this.ResponseLabel.Text = "Reply (required when declining)";
+            this.ResponseLabel.Text = "Reply or reason (optional)";
             //
             // ResponseTextBox
             //
@@ -278,11 +276,6 @@ namespace EquipCheckoutMaintenance_System
             this.DeclineButton.TabIndex = 1;
             this.DeclineButton.Text = "Decline";
             this.DeclineButton.Click += new System.EventHandler(this.DeclineButton_Click);
-            //
-            // ResponseErrorProvider
-            //
-            this.ResponseErrorProvider.BlinkStyle = System.Windows.Forms.ErrorBlinkStyle.NeverBlink;
-            this.ResponseErrorProvider.ContainerControl = this;
             //
             // SentColumn
             //
@@ -342,7 +335,6 @@ namespace EquipCheckoutMaintenance_System
             this.ResponseLayout.PerformLayout();
             this.ResponseButtonsFlowPanel.ResumeLayout(false);
             this.ResponseButtonsFlowPanel.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.ResponseErrorProvider)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -365,7 +357,6 @@ namespace EquipCheckoutMaintenance_System
         private System.Windows.Forms.FlowLayoutPanel ResponseButtonsFlowPanel;
         private System.Windows.Forms.Button ApproveButton;
         private System.Windows.Forms.Button DeclineButton;
-        private System.Windows.Forms.ErrorProvider ResponseErrorProvider;
         private System.Windows.Forms.DataGridViewTextBoxColumn SentColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn BorrowerColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn SubjectColumn;

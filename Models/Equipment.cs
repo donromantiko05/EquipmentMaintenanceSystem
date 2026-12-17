@@ -5,6 +5,8 @@ using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System.Models
 {
+    // BISAYA: OOP - Encapsulation: ang datos ug ang rules sa usa ka item naa ra sa usa ka class.
+    //   Relasyon: ang Equipment naay EquipmentCategory, naay Location, ug daghan og EquipmentHistoryEntry.
     /// <summary>
     /// An item in the inventory. Location, condition, quantity and status have private setters:
     /// they only change through the methods below. Each method checks the rule and adds
@@ -45,6 +47,7 @@ namespace EquipCheckoutMaintenance_System.Models
         public string PhotoPath { get; private set; }
         public int QuantityOnHand { get; private set; }
         public EquipmentCondition Condition { get; private set; }
+        // BISAYA: "private set": ang Equipment ra ang maka-usab sa iyang status, pinaagi sa mga method sa ubos.
         public EquipmentStatus Status { get; private set; }
 
         /// <summary>
@@ -85,7 +88,7 @@ namespace EquipCheckoutMaintenance_System.Models
             Equipment equipment = new Equipment(0, assetTag, details, location, quantity, condition,
                 EquipmentStatus.Available, null);
             equipment.AddHistory(EquipmentEventType.Acquisition, null, "Quantity " + quantity, reason,
-                details.PurchaseDate ?? DateTime.Today, recordedBy);
+                details.PurchaseDate ?? AppClock.Today, recordedBy);
             return equipment;
         }
 
@@ -104,7 +107,7 @@ namespace EquipCheckoutMaintenance_System.Models
             if (newLocation.Id == Location.Id) return;
 
             AddHistory(EquipmentEventType.Transfer, Location.Name, newLocation.Name, reason,
-                DateTime.Today, recordedBy);
+                AppClock.Today, recordedBy);
             Location = newLocation;
         }
 
@@ -114,7 +117,7 @@ namespace EquipCheckoutMaintenance_System.Models
             if (newCondition == Condition) return;
 
             AddHistory(EquipmentEventType.ConditionChange, Condition.ToString(), newCondition.ToString(),
-                reason, DateTime.Today, recordedBy);
+                reason, AppClock.Today, recordedBy);
             Condition = newCondition;
         }
 
@@ -178,9 +181,10 @@ namespace EquipCheckoutMaintenance_System.Models
                     booked.OutOfService + " with an open issue.");
             }
 
-            ChangeStatus(EquipmentStatus.Retired, reason, DateTime.Today, recordedBy);
+            ChangeStatus(EquipmentStatus.Retired, reason, AppClock.Today, recordedBy);
         }
 
+        // BISAYA: Babagan ang item nga Lost, Retired, Damaged o Under Maintenance. Dili ni mahulam.
         /// <summary>Stops lost, retired, damaged or under-maintenance items from being borrowed.</summary>
         public void RequireBorrowable()
         {
@@ -204,7 +208,7 @@ namespace EquipCheckoutMaintenance_System.Models
 
             AddHistory(EquipmentEventType.Checkout, "In storage",
                 quantity + (quantity == 1 ? " unit" : " units") + " to " + checkout.BorrowerCode,
-                "Due " + checkout.DueDate.ToString("MMM dd, yyyy h:mm tt"), DateTime.Today, recordedBy);
+                "Due " + checkout.DueDate.ToString("MMM dd, yyyy h:mm tt"), AppClock.Today, recordedBy);
 
             if (QuantityOnHand == 1)
             {
@@ -264,12 +268,12 @@ namespace EquipCheckoutMaintenance_System.Models
             {
                 int newQuantity = Math.Max(0, QuantityOnHand - quantity);
                 AddHistory(EquipmentEventType.WriteOff, "Quantity " + QuantityOnHand, "Quantity " + newQuantity,
-                    reason, DateTime.Today, recordedBy);
+                    reason, AppClock.Today, recordedBy);
                 QuantityOnHand = newQuantity;
 
                 if (newQuantity == 0)
                 {
-                    ChangeStatus(EquipmentStatus.Retired, reason, DateTime.Today, recordedBy);
+                    ChangeStatus(EquipmentStatus.Retired, reason, AppClock.Today, recordedBy);
                     return;
                 }
             }
@@ -290,11 +294,11 @@ namespace EquipCheckoutMaintenance_System.Models
         {
             RequireNotRetired();
             AddHistory(EquipmentEventType.Maintenance, null, quantity + (quantity == 1 ? " unit" : " units") +
-                " out of service", reason, DateTime.Today, recordedBy);
+                " out of service", reason, AppClock.Today, recordedBy);
 
             if (booked.OutOfService >= QuantityOnHand)
             {
-                ChangeStatus(EquipmentStatus.UnderMaintenance, reason, DateTime.Today, recordedBy);
+                ChangeStatus(EquipmentStatus.UnderMaintenance, reason, AppClock.Today, recordedBy);
                 return;
             }
 
@@ -309,7 +313,7 @@ namespace EquipCheckoutMaintenance_System.Models
             if (request.Record == null)
             {
                 AddHistory(EquipmentEventType.Maintenance, null, result, request.CancelReason,
-                    DateTime.Today, recordedBy);
+                    AppClock.Today, recordedBy);
                 UpdateAfterIssue(booked, request.CancelReason, recordedBy);
                 return;
             }
@@ -343,6 +347,7 @@ namespace EquipCheckoutMaintenance_System.Models
             }
         }
 
+        // BISAYA: Diri kwentahon ang status gikan sa gidaghanon: Checked Out, Reserved o Available.
         /// <summary>
         /// Checked Out means no unit is left because borrowers have them; Reserved means the rest is
         /// promised to someone; otherwise at least one unit is Available.
@@ -361,7 +366,7 @@ namespace EquipCheckoutMaintenance_System.Models
 
             if (newStatus != Status)
             {
-                ChangeStatus(newStatus, reason, DateTime.Today, recordedBy);
+                ChangeStatus(newStatus, reason, AppClock.Today, recordedBy);
             }
         }
 
@@ -382,6 +387,7 @@ namespace EquipCheckoutMaintenance_System.Models
                 : QuantityOnHand - quantity;
         }
 
+        // BISAYA: Kada usab sa status naay history. Busa makita kanunay kung kinsa, kanus-a ug ngano.
         private void ChangeStatus(EquipmentStatus newStatus, string reason, DateTime date, User recordedBy)
         {
             AddHistory(EquipmentEventType.StatusChange, EnumText.ToDisplay(Status),

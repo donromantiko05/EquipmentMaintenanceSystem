@@ -16,13 +16,14 @@ namespace EquipCheckoutMaintenance_System
         public CompleteWorkOrderForm(MaintenanceManager maintenanceManager, MaintenanceRequest request)
         {
             InitializeComponent();
+            Icon = UiTheme.AppIcon;
             this.maintenanceManager = maintenanceManager;
             this.request = request;
 
             // Labels treat "&" as a mnemonic prefix, so escape it for display.
             TitleLabel.Text = (request.WorkOrderNumber + "  |  " + request.AssetTag + " - " + request.EquipmentName)
                 .Replace("&", "&&");
-            CompletionDatePicker.Value = DateTime.Today;
+            CompletionDatePicker.Value = AppClock.Today;
             foreach (IssueOutcome outcome in Enum.GetValues(typeof(IssueOutcome)))
             {
                 OutcomeComboBox.Items.Add(EnumText.ToDisplay(outcome));

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using EquipCheckoutMaintenance_System.Models;
+using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System.Data
 {
@@ -19,6 +20,9 @@ namespace EquipCheckoutMaintenance_System.Data
             this.connectionFactory = connectionFactory;
         }
 
+        // BISAYA: Nagsapaw (overlap) ang duha ka booking kung:
+        //   ang daan nagsugod sa dili pa matapos ang bag-o, UG ang daan natapos human magsugod ang bag-o.
+        //   Iapil sab og ihap ang overdue, ang damage nga wala pa masulbad, ug ang bukas nga work order.
         /// <summary>
         /// Units taken per EquipmentId in a period. Two periods overlap when
         /// existing start is before the new end AND existing end is after the new start.
@@ -59,7 +63,7 @@ namespace EquipCheckoutMaintenance_System.Data
             {
                 command.Parameters.Add("@Start", SqlDbType.DateTime2).Value = start;
                 command.Parameters.Add("@End", SqlDbType.DateTime2).Value = end;
-                command.Parameters.Add("@Now", SqlDbType.DateTime2).Value = DateTime.Now;
+                command.Parameters.Add("@Now", SqlDbType.DateTime2).Value = AppClock.Now;
                 command.Parameters.Add("@IgnoredId", SqlDbType.Int).Value =
                     (object)ignoredReservationId ?? DBNull.Value;
                 connection.Open();
@@ -94,7 +98,7 @@ namespace EquipCheckoutMaintenance_System.Data
                 connection))
             {
                 command.Parameters.Add("@BorrowerId", SqlDbType.Int).Value = borrowerId;
-                command.Parameters.Add("@Now", SqlDbType.DateTime2).Value = DateTime.Now;
+                command.Parameters.Add("@Now", SqlDbType.DateTime2).Value = AppClock.Now;
                 connection.Open();
                 return (int)command.ExecuteScalar();
             }
@@ -121,7 +125,7 @@ namespace EquipCheckoutMaintenance_System.Data
                 connection))
             {
                 command.Parameters.Add("@EquipmentId", SqlDbType.Int).Value = equipmentId;
-                command.Parameters.Add("@Now", SqlDbType.DateTime2).Value = DateTime.Now;
+                command.Parameters.Add("@Now", SqlDbType.DateTime2).Value = AppClock.Now;
                 connection.Open();
 
                 using (SqlDataReader reader = command.ExecuteReader())

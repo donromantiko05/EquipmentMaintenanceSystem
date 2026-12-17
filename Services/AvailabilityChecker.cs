@@ -6,6 +6,8 @@ using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System.Services
 {
+    // BISAYA: Usa ra ka lugar para sa rule sa availability. Gamiton ni sa ReservationManager ug CheckoutManager,
+    //   busa dili gyud magkalahi ang ilang tubag.
     /// <summary>
     /// The availability rule, in one place: units on hand minus the units already booked in an
     /// overlapping period. Reservations and checkouts both use it, so they can never disagree.
@@ -67,6 +69,7 @@ namespace EquipCheckoutMaintenance_System.Services
             return bookingRepository.GetUnitsHeldBy(borrowerId);
         }
 
+        // BISAYA: Libre = tanan nga naa, minus ang gi-reserve, gihulam o gi-repair.
         private static int CountFree(Equipment equipment, Dictionary<int, int> bookedUnits)
         {
             int booked;

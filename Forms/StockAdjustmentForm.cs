@@ -16,6 +16,7 @@ namespace EquipCheckoutMaintenance_System
         public StockAdjustmentForm(EquipmentManager equipmentManager, Equipment equipment)
         {
             InitializeComponent();
+            Icon = UiTheme.AppIcon;
             this.equipmentManager = equipmentManager;
             equipmentId = equipment.EquipmentId;
 
@@ -23,7 +24,12 @@ namespace EquipCheckoutMaintenance_System
             EquipmentNameTextBox.Text = equipment.Name;
             CurrentQuantityValueLabel.Text = equipment.QuantityOnHand +
                 (equipment.QuantityOnHand == 1 ? " unit" : " units");
-            AdjustmentDatePicker.MaxDate = DateTime.Today;
+            AdjustmentDatePicker.Value = AppClock.Today;
+            if (!AppClock.IsTestMode)
+            {
+                AdjustmentDatePicker.MaxDate = AppClock.Today;
+            }
+
             UiTheme.SelectFirstItem(AdjustmentTypeComboBox);
         }
 

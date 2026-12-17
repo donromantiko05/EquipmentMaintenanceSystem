@@ -7,6 +7,8 @@ using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System.Services
 {
+    // BISAYA: SOLID - S: rules sa checkout ra ang naa diri. Walay SQL ug walay MessageBox.
+    //   Relasyon: naggamit ni og 4 ka repository ug sa AvailabilityChecker (association, "uses a").
     /// <summary>
     /// Business rules for handing over equipment. Only Admin and Staff can process a checkout,
     /// and the person who is logged in is always recorded as the issuing staff.
@@ -81,6 +83,8 @@ namespace EquipCheckoutMaintenance_System.Services
             return checkoutRepository.GetStandings(null);
         }
 
+        // BISAYA: FLOW 3 - Susihon ang borrower. Null ang ibalik kung walay problema.
+        //   Kinahanglan: Active, walay overdue, dili molapas sa limit, ug walay wala pa masulbad nga damage.
         /// <summary>
         /// Why this borrower cannot borrow more items now, or null when they can.
         /// The borrower screen and the checkout itself both use this rule.
@@ -127,7 +131,7 @@ namespace EquipCheckoutMaintenance_System.Services
                 throw new BusinessRuleException(problem);
             }
 
-            DateTime now = DateTime.Now;
+            DateTime now = AppClock.Now;
             if (dueDate <= now)
             {
                 throw new BusinessRuleException("The return date must be later than now.");
@@ -147,6 +151,9 @@ namespace EquipCheckoutMaintenance_System.Services
             }
 
             int? reservationId = reservation == null ? (int?)null : reservation.ReservationId;
+            // BISAYA: FLOW 4 - Susihon kung libre ba ang item niadtong mga petsa.
+            //   Ang reservation nga giproseso karon dili iapil og ihap, para dili niya babagan ang iyang
+            //   kaugalingon.
             availabilityChecker.RequireFree(equipment, quantity, now, dueDate, reservationId);
 
             CheckoutItem item = new CheckoutItem(equipment.EquipmentId, equipment.AssetTag, equipment.Name,
@@ -156,12 +163,15 @@ namespace EquipCheckoutMaintenance_System.Services
 
             // The reserved units become checked-out units.
             BookedUnits booked = availabilityChecker.GetBookedNow(equipmentId);
+            // BISAYA: FLOW 5 - Ang Equipment mismo ang mosulat sa iyang history ug mo-usab sa iyang status.
+            //   Wala ta mag "equipment.Status = ..." diri, kay private ang set niini (encapsulation).
             equipment.CheckOut(checkout, actor);
             equipment.UpdateBookingStatus(
                 new BookedUnits(booked.CheckedOut + quantity,
                     booked.Reserved - (reservation == null ? 0 : reservation.Quantity), booked.OutOfService),
                 "Checked out to " + borrower.BorrowerCode, actor);
 
+            // BISAYA: FLOW 6 - Pasado na sa tanang rules, busa ipa-save na sa repository.
             int checkoutId = checkoutRepository.Add(checkout, equipment, reservation);
             return checkoutRepository.GetById(checkoutId);
         }
@@ -171,6 +181,7 @@ namespace EquipCheckoutMaintenance_System.Services
             return actor != null && actor.CanProcessCheckouts;
         }
 
+        // BISAYA: Susihon pag-usab ang permiso diri. Ang pagtago sa button dili igo nga proteksyon.
         private static void RequireProcess(User actor)
         {
             RequirePermission(CanProcess(actor));

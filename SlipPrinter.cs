@@ -21,6 +21,7 @@ namespace EquipCheckoutMaintenance_System
                     e.Graphics.DrawString(text, font, Brushes.Black, e.MarginBounds);
 
                 preview.Document = document;
+                preview.Icon = UiTheme.AppIcon;
                 preview.Width = 800;
                 preview.Height = 600;
                 preview.ShowDialog(owner);

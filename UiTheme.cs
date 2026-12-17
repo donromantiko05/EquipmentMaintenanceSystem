@@ -29,6 +29,9 @@ namespace EquipCheckoutMaintenance_System
         private static readonly Font BadgeFont = new Font("Segoe UI Semibold", 8.25F);
         private static readonly Font HeaderFont = new Font("Segoe UI Semibold", 9F);
 
+        /// <summary>The EquipTrack icon shown on every window. Loaded once from the embedded resources.</summary>
+        public static Icon AppIcon { get; } = Properties.Resources.EquipTrack;
+
         /// <summary>Applies the shared flat look to a DataGridView (runtime only).</summary>
         public static void StyleGrid(DataGridView grid)
         {

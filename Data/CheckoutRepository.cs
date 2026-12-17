@@ -4,9 +4,11 @@ using System.Data;
 using System.Data.SqlClient;
 using EquipCheckoutMaintenance_System.Models;
 using EquipCheckoutMaintenance_System.Models.Enums;
+using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System.Data
 {
+    // BISAYA: SOLID - S: SQL ra para sa Checkouts ug CheckoutItems. Walay business rules diri.
     /// <summary>Reads and writes Checkouts and CheckoutItems.</summary>
     public class CheckoutRepository
     {
@@ -30,6 +32,8 @@ namespace EquipCheckoutMaintenance_System.Data
             this.connectionFactory = connectionFactory;
         }
 
+        // BISAYA: FLOW 6 (padayon) - Upat ka butang ang i-save sa usa ka transaction:
+        //   ang reservation (kung naa), ang equipment ug iyang history, ang checkout, ug ang item.
         /// <summary>
         /// Saves a checkout in one transaction: the checkout, its item, the equipment with its history,
         /// and the reservation it came from. Returns the new CheckoutId.
@@ -61,6 +65,8 @@ namespace EquipCheckoutMaintenance_System.Data
                     command.Parameters.Add("@DueDate", SqlDbType.DateTime2).Value = checkout.DueDate;
                     command.Parameters.Add("@IssuedByUserId", SqlDbType.Int).Value = checkout.IssuedByUserId;
                     command.Parameters.Add("@Status", SqlDbType.NVarChar, 20).Value = checkout.Status.ToString();
+                    // BISAYA: Ibalik sa SQL Server ang bag-ong CheckoutId (OUTPUT INSERTED), para magamit sa
+                    //   CheckoutItems sa ubos.
                     checkoutId = (int)command.ExecuteScalar();
                 }
 
@@ -120,7 +126,7 @@ namespace EquipCheckoutMaintenance_System.Data
                 "WHERE @BorrowerId IS NULL OR b.BorrowerId = @BorrowerId", connection))
             {
                 command.Parameters.Add("@BorrowerId", SqlDbType.Int).Value = (object)borrowerId ?? DBNull.Value;
-                command.Parameters.Add("@Today", SqlDbType.DateTime2).Value = DateTime.Today;
+                command.Parameters.Add("@Today", SqlDbType.DateTime2).Value = AppClock.Today;
                 connection.Open();
 
                 using (SqlDataReader reader = command.ExecuteReader())

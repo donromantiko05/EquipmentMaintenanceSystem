@@ -6,6 +6,7 @@ using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System.Exporters
 {
+    // BISAYA: Ni-implement sa IReportExporter. SOLID - S: ang pag-save isip PDF ra iyang trabaho.
     /// <summary>
     /// Saves a report as a PDF with the "Microsoft Print to PDF" printer of Windows 10 and 11.
     /// It looks the same as the printed report.

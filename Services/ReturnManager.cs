@@ -8,6 +8,7 @@ using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System.Services
 {
+    // BISAYA: SOLID - S: rules sa pag-uli ra (late, penalty, kondisyon, damage report).
     /// <summary>
     /// Business rules for returns. Admin and Staff record returns and reminders.
     /// Only the Admin resolves damage reports and changes the penalty rule.
@@ -61,6 +62,9 @@ namespace EquipCheckoutMaintenance_System.Services
             returnRepository.AddPenaltyRule(new DailyPenaltyPolicy(ratePerDay, graceDays), actor.UserId);
         }
 
+        // BISAYA: FLOW SA RETURN: susihon ang petsa ug kondisyon -> kwentahon ang late ug penalty ->
+        //   i-update ang equipment -> maghimo og work order kung damaged -> i-save tanan sa usa ka
+        //   transaction.
         /// <summary>
         /// Admin and Staff: closes a checkout. Works out the late days and penalty, compares the
         /// condition, opens a damage report if there is a problem and updates the equipment.
@@ -87,6 +91,8 @@ namespace EquipCheckoutMaintenance_System.Services
             }
 
             int overdueDays = CountOverdueDays(checkout.DueDate, details.ReturnDate);
+            // BISAYA: SOLID - O ug D: interface ang tipo sa variable, dili DailyPenaltyPolicy.
+            //   Bisan unsang bag-ong rule sa penalty, dili na usbon ang pagkwenta sa ubos.
             IPenaltyPolicy penaltyPolicy = returnRepository.GetPenaltyRule();
             ReturnRecord record = new ReturnRecord(checkout, details.ReturnDate, overdueDays,
                 penaltyPolicy.Calculate(overdueDays), actor.UserId,
@@ -96,6 +102,7 @@ namespace EquipCheckoutMaintenance_System.Services
                 before.OutOfService + (damageReport == null ? 0 : damageReport.Quantity));
             equipment.CheckIn(record, after, actor);
 
+            // BISAYA: Kung damaged, awtomatiko nga maghimo og work order. Kung nawala o kulang ang parte, dili.
             // A damaged item needs a repair. Missing parts and losses are settled in the damage report.
             MaintenanceRequest maintenanceRequest = damageReport != null && damageReport.IssueType == IssueType.Damaged
                 ? MaintenanceRequest.CreateNew(equipment, damageReport.Quantity, notes, actor)
@@ -187,7 +194,7 @@ namespace EquipCheckoutMaintenance_System.Services
 
         private static void CheckDate(ReturnDetails details, Checkout checkout)
         {
-            if (details.ReturnDate > DateTime.Now)
+            if (details.ReturnDate > AppClock.Now)
             {
                 throw new BusinessRuleException("The return date cannot be in the future.");
             }

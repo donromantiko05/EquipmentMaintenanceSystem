@@ -7,6 +7,8 @@ using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System.Services
 {
+    // BISAYA: SOLID - S: rules sa reservation ra. Naggamit pud ni sa AvailabilityChecker, pareho sa
+    //   CheckoutManager.
     /// <summary>
     /// Business rules for reservations. Borrowers reserve for themselves and cancel their own;
     /// Admin and Staff reserve for anyone, and approve, decline or cancel.
@@ -35,7 +37,7 @@ namespace EquipCheckoutMaintenance_System.Services
             DateTime firstDay, DateTime lastDay)
         {
             RequirePermission(actor != null && actor.CanAccess(AppModule.Checkout));
-            if (firstDay.Date < DateTime.Today)
+            if (!AppClock.IsTestMode && firstDay.Date < AppClock.Today)
             {
                 throw new BusinessRuleException("The pickup date cannot be in the past.");
             }
@@ -188,7 +190,7 @@ namespace EquipCheckoutMaintenance_System.Services
                 BookedUnits now = availabilityChecker.GetBookedNow(equipment.EquipmentId);
 
                 // A reservation that already ended is not counted any more, so do not subtract it.
-                int released = reservation.ReturnDate > DateTime.Now ? reservation.Quantity : 0;
+                int released = reservation.ReturnDate > AppClock.Now ? reservation.Quantity : 0;
                 equipment.UpdateBookingStatus(new BookedUnits(now.CheckedOut,
                     now.Reserved - released, now.OutOfService),
                     "Reservation " + reservationId + " cancelled", actor);

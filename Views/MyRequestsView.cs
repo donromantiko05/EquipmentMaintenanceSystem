@@ -14,6 +14,10 @@ namespace EquipCheckoutMaintenance_System
     {
         private const string MessageTitle = "My Requests";
 
+        // The first two items of the equipment list. The catalog items come after them.
+        private const string QuestionOption = "Asking about an equipment";
+        private const string OtherOption = "Request for an equipment (not in the list)";
+
         private readonly BorrowerRequestManager requestManager;
         private readonly EquipmentManager equipmentManager;
         private bool isLoading;
@@ -74,13 +78,41 @@ namespace EquipCheckoutMaintenance_System
             LoadEquipmentList();
         }
 
-        /// <summary>Lists the items a borrower can ask for. They may also type something else.</summary>
+        /// <summary>True when the borrower wants to type the equipment, because it is not in the list.</summary>
+        private bool IsOtherEquipment
+        {
+            get { return EquipmentComboBox.Text == OtherOption; }
+        }
+
+        private RequestType SelectedType
+        {
+            get
+            {
+                return EquipmentComboBox.SelectedIndex < 0 ? RequestType.General
+                    : EquipmentComboBox.Text == QuestionOption ? RequestType.Question
+                    : RequestType.Equipment;
+            }
+        }
+
+        /// <summary>The picked or typed equipment. Empty when there is none.</summary>
+        private string SelectedEquipment
+        {
+            get
+            {
+                if (IsOtherEquipment) return OtherEquipmentTextBox.Text;
+                return SelectedType == RequestType.Equipment ? EquipmentComboBox.Text : string.Empty;
+            }
+        }
+
+        /// <summary>Lists the two general options and the items a borrower can ask for.</summary>
         private void LoadEquipmentList()
         {
             List<Equipment> items = equipmentManager.Search(Session.CurrentUser, string.Empty, null, null, null);
 
-            string typedText = EquipmentComboBox.Text;
+            string pickedText = EquipmentComboBox.Text;
             EquipmentComboBox.Items.Clear();
+            EquipmentComboBox.Items.Add(QuestionOption);
+            EquipmentComboBox.Items.Add(OtherOption);
             foreach (Equipment item in items)
             {
                 if (item.Status != EquipmentStatus.Lost && item.Status != EquipmentStatus.Retired)
@@ -89,7 +121,19 @@ namespace EquipCheckoutMaintenance_System
                 }
             }
 
-            EquipmentComboBox.Text = typedText;
+            EquipmentComboBox.SelectedIndex = EquipmentComboBox.Items.IndexOf(pickedText);
+            ShowOtherEquipment();
+        }
+
+        private void ShowOtherEquipment()
+        {
+            OtherEquipmentLabel.Visible = IsOtherEquipment;
+            OtherEquipmentTextBox.Visible = IsOtherEquipment;
+        }
+
+        private void EquipmentComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            ShowOtherEquipment();
         }
 
         private void ShowSelectedRequest()
@@ -110,13 +154,12 @@ namespace EquipCheckoutMaintenance_System
         private void SendButton_Click(object sender, EventArgs e)
         {
             FormValidator validator = new FormValidator(RequestErrorProvider);
-            validator.Require(SubjectTextBox, "Subject");
             validator.Require(MessageTextBox, "Message");
             if (!validator.ShowSummary(MessageTitle)) return;
 
             try
             {
-                requestManager.Send(Session.CurrentUser, EquipmentComboBox.Text,
+                requestManager.Send(Session.CurrentUser, SelectedType, SelectedEquipment,
                     SubjectTextBox.Text, MessageTextBox.Text);
             }
             catch (BusinessRuleException ex)
@@ -125,7 +168,8 @@ namespace EquipCheckoutMaintenance_System
                 return;
             }
 
-            EquipmentComboBox.Text = string.Empty;
+            EquipmentComboBox.SelectedIndex = -1;
+            OtherEquipmentTextBox.Clear();
             SubjectTextBox.Clear();
             MessageTextBox.Clear();
             RefreshData();

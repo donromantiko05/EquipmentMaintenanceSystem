@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 
 namespace EquipCheckoutMaintenance_System.Utilities
 {
+    // BISAYA: Dili gyud i-save ang tinuod nga password. Ang hash ug salt ra ang naa sa database.
     /// <summary>
     /// Hashes passwords with PBKDF2 (SHA-256) and a random salt.
     /// The plain password is never stored, only the hash and the salt.

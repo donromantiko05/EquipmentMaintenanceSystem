@@ -8,6 +8,7 @@ using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System.Services
 {
+    // BISAYA: Anak sa ReportBase. Ipakita niini ang gidaghanon sa items kada category ug location.
     /// <summary>The equipment by category and location, with how many items have each status now.</summary>
     public class InventoryReport : ReportBase
     {

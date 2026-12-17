@@ -1,5 +1,7 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Windows.Forms;
 using EquipCheckoutMaintenance_System.Interfaces;
 using EquipCheckoutMaintenance_System.Models;
@@ -17,7 +19,24 @@ namespace EquipCheckoutMaintenance_System
     {
         private const string NoData = "-";
 
+        private const string CategoryFilter = "Category";
+        private const string LocationFilter = "Location";
+        private const string StatusFilter = "Status";
+        private const string ConditionFilter = "Condition";
+
         private readonly EquipmentManager equipmentManager;
+
+        /// <summary>
+        /// The active filters and their values, for example Status -> Available. A dictionary can
+        /// hold each name only once, so the same filter can never be added twice.
+        /// </summary>
+        private readonly Dictionary<string, object> filters = new Dictionary<string, object>();
+
+        /// <summary>The "Status: Available x" buttons on the filter bar.</summary>
+        private readonly List<Button> filterChips = new List<Button>();
+
+        private List<EquipmentCategory> categories = new List<EquipmentCategory>();
+        private List<Location> locations = new List<Location>();
         private bool canManage;
         private bool isLoading;
 
@@ -30,10 +49,6 @@ namespace EquipCheckoutMaintenance_System
             UiTheme.EnableStatusBadges(EquipmentGrid, "ConditionColumn", "StatusColumn");
             UiTheme.GrayWhenDisabled(EditSelectedButton, StockAdjustmentButton, RetireButton, HistoryButton,
                 AccessoriesButton);
-
-            isLoading = true;
-            UiTheme.SelectFirstItem(StatusComboBox);
-            isLoading = false;
         }
 
         private Equipment SelectedEquipment
@@ -62,23 +77,126 @@ namespace EquipCheckoutMaintenance_System
         /// <summary>Loads the filter lists and the equipment again, keeping the chosen filters.</summary>
         public void RefreshData()
         {
-            List<EquipmentCategory> categories = equipmentManager.GetCategories(Session.CurrentUser);
-            List<Location> locations = equipmentManager.GetLocations(Session.CurrentUser);
+            categories = equipmentManager.GetCategories(Session.CurrentUser);
+            locations = equipmentManager.GetLocations(Session.CurrentUser);
 
-            isLoading = true;
-            try
+            // A category or location may have been renamed, so show its new name.
+            UseNewName(CategoryFilter, categories);
+            UseNewName(LocationFilter, locations);
+            ApplyFilters();
+        }
+
+        private void UseNewName(string filterName, IEnumerable<NamedItem> items)
+        {
+            int? id = GetFilterId(filterName);
+            foreach (NamedItem item in items)
             {
-                NamedItemComboBox.Fill(CategoryComboBox, "All Categories", categories,
-                    NamedItemComboBox.GetSelectedId(CategoryComboBox));
-                NamedItemComboBox.Fill(LocationComboBox, "All Locations", locations,
-                    NamedItemComboBox.GetSelectedId(LocationComboBox));
+                if (item.Id == id)
+                {
+                    filters[filterName] = item;
+                }
             }
-            finally
+        }
+
+        /// <summary>The value of a filter, or null when that filter was not added.</summary>
+        private object GetFilter(string filterName)
+        {
+            object value;
+            return filters.TryGetValue(filterName, out value) ? value : null;
+        }
+
+        private int? GetFilterId(string filterName)
+        {
+            NamedItem item = GetFilter(filterName) as NamedItem;
+            return item == null ? (int?)null : item.Id;
+        }
+
+        /// <summary>Shows one chip for each active filter and loads the items that match.</summary>
+        private void ApplyFilters()
+        {
+            FilterFlowPanel.SuspendLayout();
+            foreach (Button chip in filterChips)
             {
-                isLoading = false;
+                chip.Dispose();
             }
 
+            filterChips.Clear();
+            foreach (KeyValuePair<string, object> filter in filters)
+            {
+                Button chip = CreateFilterChip(filter.Key, GetText(filter.Value));
+                filterChips.Add(chip);
+                FilterFlowPanel.Controls.Add(chip);
+            }
+
+            // Clear Filters stays last, after the chips.
+            FilterFlowPanel.Controls.SetChildIndex(ClearFiltersButton, FilterFlowPanel.Controls.Count - 1);
+            FilterFlowPanel.ResumeLayout(true);
             LoadEquipment();
+        }
+
+        /// <summary>A small button such as "Status: Available x". Clicking it removes the filter.</summary>
+        private Button CreateFilterChip(string filterName, string valueText)
+        {
+            Button chip = new Button
+            {
+                Anchor = AnchorStyles.Left,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                BackColor = UiTheme.Background,
+                Cursor = Cursors.Hand,
+                FlatStyle = FlatStyle.Flat,
+                ForeColor = UiTheme.TextPrimary,
+                MinimumSize = new Size(0, ClearFiltersButton.Height),
+                Text = filterName + ": " + valueText + "  \u00D7",
+                UseMnemonic = false
+            };
+            chip.FlatAppearance.BorderColor = UiTheme.Border;
+            chip.Click += delegate
+            {
+                filters.Remove(filterName);
+                ApplyFilters();
+            };
+            return chip;
+        }
+
+        /// <summary>The screen text of a filter value, which is an enum or a category or location.</summary>
+        private static string GetText(object value)
+        {
+            Enum enumValue = value as Enum;
+            return enumValue == null ? value.ToString() : EnumText.ToDisplay(enumValue);
+        }
+
+        /// <summary>Opens a menu with the four filters. Each one opens a list of its values.</summary>
+        private void AddFilterButton_Click(object sender, EventArgs e)
+        {
+            while (AddFilterMenuStrip.Items.Count > 0)
+            {
+                AddFilterMenuStrip.Items[0].Dispose();
+            }
+
+            AddFilterMenu(CategoryFilter, categories);
+            AddFilterMenu(LocationFilter, locations);
+            AddFilterMenu(StatusFilter, Enum.GetValues(typeof(EquipmentStatus)));
+            AddFilterMenu(ConditionFilter, Enum.GetValues(typeof(EquipmentCondition)));
+            AddFilterMenuStrip.Show(AddFilterButton, new Point(0, AddFilterButton.Height));
+        }
+
+        /// <summary>Adds one filter to the menu. It is gray when that filter is already active.</summary>
+        private void AddFilterMenu(string filterName, IEnumerable values)
+        {
+            ToolStripMenuItem menuItem = new ToolStripMenuItem(filterName);
+            foreach (object value in values)
+            {
+                // Menus treat "&" as a mnemonic prefix, so escape it for display.
+                menuItem.DropDownItems.Add(GetText(value).Replace("&", "&&"), null, delegate
+                {
+                    filters[filterName] = value;
+                    ApplyFilters();
+                });
+            }
+
+            menuItem.Enabled = !filters.ContainsKey(filterName) && menuItem.DropDownItems.Count > 0;
+            AddFilterMenuStrip.Items.Add(menuItem);
         }
 
         /// <summary>Shows the items that match the filters and keeps the same item selected if still listed.</summary>
@@ -86,16 +204,9 @@ namespace EquipCheckoutMaintenance_System
         {
             Equipment previous = SelectedEquipment;
 
-            // The first item is "All"; the others are the EquipmentStatus names.
-            EquipmentStatus? status = null;
-            if (StatusComboBox.SelectedIndex > 0)
-            {
-                status = EnumText.Parse<EquipmentStatus>(StatusComboBox.Text);
-            }
-
             List<Equipment> items = equipmentManager.Search(Session.CurrentUser, SearchTextBox.Text,
-                NamedItemComboBox.GetSelectedId(CategoryComboBox),
-                NamedItemComboBox.GetSelectedId(LocationComboBox), status);
+                GetFilterId(CategoryFilter), GetFilterId(LocationFilter),
+                GetFilter(StatusFilter) as EquipmentStatus?, GetFilter(ConditionFilter) as EquipmentCondition?);
 
             isLoading = true;
             try
@@ -154,7 +265,7 @@ namespace EquipCheckoutMaintenance_System
             }
         }
 
-        private void Filter_Changed(object sender, EventArgs e)
+        private void SearchTextBox_TextChanged(object sender, EventArgs e)
         {
             if (!isLoading)
             {
@@ -166,13 +277,19 @@ namespace EquipCheckoutMaintenance_System
         {
             isLoading = true;
             SearchTextBox.Clear();
-            UiTheme.SelectFirstItem(CategoryComboBox, LocationComboBox, StatusComboBox);
+            filters.Clear();
             isLoading = false;
 
             RefreshData();
         }
 
         private void AddEquipmentButton_Click(object sender, EventArgs e)
+        {
+            AddEquipment();
+        }
+
+        /// <summary>Opens the form for a new item. The dashboard uses it too.</summary>
+        public void AddEquipment()
         {
             ShowDialogAndRefresh(new EquipmentEditorForm(equipmentManager));
         }

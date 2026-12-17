@@ -3,6 +3,7 @@ using EquipCheckoutMaintenance_System.Models.Enums;
 
 namespace EquipCheckoutMaintenance_System.Models
 {
+    // BISAYA: Anak sa EquipmentReport. Itandi ang kondisyon sa pag-uli ug sa paghulam.
     /// <summary>Compares the condition at the return with the condition at the checkout.</summary>
     public class ConditionReport : EquipmentReport
     {

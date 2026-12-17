@@ -11,6 +11,8 @@ namespace EquipCheckoutMaintenance_System.Models
     /// </summary>
     public class BorrowerRequest
     {
+        public const int MaxSubjectLength = 100;
+
         public BorrowerRequest(
             int requestId,
             int borrowerId,
@@ -64,13 +66,28 @@ namespace EquipCheckoutMaintenance_System.Models
         public DateTime? RespondedAt { get; private set; }
         public DateTime? CancelledAt { get; private set; }
 
-        /// <summary>Builds a new Pending request for the given borrower.</summary>
-        public static BorrowerRequest CreateNew(Borrower borrower, string equipmentName,
+        /// <summary>Builds a new Pending request. Without a subject, a short one is made from the rest.</summary>
+        public static BorrowerRequest CreateNew(Borrower borrower, RequestType type, string equipmentName,
             string subject, string message)
         {
             return new BorrowerRequest(0, borrower.BorrowerId, borrower.BorrowerCode, borrower.FullName,
-                equipmentName, subject, message, RequestStatus.Pending, DateTime.Now,
-                null, null, null, null, null);
+                equipmentName, string.IsNullOrEmpty(subject) ? BuildSubject(type, equipmentName) : subject,
+                message, RequestStatus.Pending, AppClock.Now, null, null, null, null, null);
+        }
+
+        /// <summary>For example "Request: Projector".</summary>
+        private static string BuildSubject(RequestType type, string equipmentName)
+        {
+            switch (type)
+            {
+                case RequestType.General:
+                    return "General request";
+                case RequestType.Question:
+                    return "Question about equipment";
+            }
+
+            string subject = "Request: " + (equipmentName ?? "equipment not in the list");
+            return subject.Length <= MaxSubjectLength ? subject : subject.Substring(0, MaxSubjectLength);
         }
 
         /// <summary>Approves the request. The message is optional.</summary>
@@ -80,15 +97,10 @@ namespace EquipCheckoutMaintenance_System.Models
             SetResponse(RequestStatus.Approved, responder, message);
         }
 
-        /// <summary>Declines the request. A reason is required.</summary>
+        /// <summary>Declines the request. The reason is optional.</summary>
         public void Decline(User responder, string reason)
         {
             RequirePending();
-            if (string.IsNullOrWhiteSpace(reason))
-            {
-                throw new BusinessRuleException("Enter a reason before declining the request.");
-            }
-
             SetResponse(RequestStatus.Declined, responder, reason);
         }
 
@@ -97,7 +109,7 @@ namespace EquipCheckoutMaintenance_System.Models
         {
             RequirePending();
             Status = RequestStatus.Cancelled;
-            CancelledAt = DateTime.Now;
+            CancelledAt = AppClock.Now;
         }
 
         private void RequirePending()
@@ -115,7 +127,7 @@ namespace EquipCheckoutMaintenance_System.Models
             ResponseMessage = string.IsNullOrWhiteSpace(message) ? null : message.Trim();
             RespondedByUserId = responder.UserId;
             RespondedByName = responder.FullName;
-            RespondedAt = DateTime.Now;
+            RespondedAt = AppClock.Now;
         }
     }
 }

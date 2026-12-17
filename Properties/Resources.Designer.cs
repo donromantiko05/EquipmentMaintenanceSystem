@@ -67,5 +67,89 @@ namespace EquipCheckoutMaintenance_System.Properties
                 resourceCulture = value;
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Icon similar to (Icon).
+        /// </summary>
+        internal static System.Drawing.Icon EquipTrack
+        {
+            get
+            {
+                object obj = ResourceManager.GetObject("EquipTrack", resourceCulture);
+                return ((System.Drawing.Icon)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap EquipTrack_Lockup_Dark
+        {
+            get
+            {
+                object obj = ResourceManager.GetObject("EquipTrack_Lockup_Dark", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap EquipTrack_Lockup_Light
+        {
+            get
+            {
+                object obj = ResourceManager.GetObject("EquipTrack_Lockup_Light", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap EquipTrack_Mark_128
+        {
+            get
+            {
+                object obj = ResourceManager.GetObject("EquipTrack_Mark_128", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap EquipTrack_Mark_256
+        {
+            get
+            {
+                object obj = ResourceManager.GetObject("EquipTrack_Mark_256", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap EquipTrack_Mark_512
+        {
+            get
+            {
+                object obj = ResourceManager.GetObject("EquipTrack_Mark_512", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap EquipTrack_Mark_64
+        {
+            get
+            {
+                object obj = ResourceManager.GetObject("EquipTrack_Mark_64", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
     }
 }

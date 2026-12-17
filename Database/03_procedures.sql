@@ -17,15 +17,18 @@ GO
 /* ---------------------------------------------------------------------
    1. Checkouts that are still out after their due date, the latest first.
       An item that is due today is not overdue yet.
+      @Today can be another date, to check what will be overdue then.
 
       EXEC dbo.GetOverdueCheckouts;
+      EXEC dbo.GetOverdueCheckouts @Today = '2026-12-31';
    --------------------------------------------------------------------- */
 CREATE OR ALTER PROCEDURE dbo.GetOverdueCheckouts
+    @Today DATE = NULL   -- NULL means the real date
 AS
 BEGIN
     SET NOCOUNT ON;
 
-    DECLARE @Today DATE = SYSDATETIME();
+    SET @Today = ISNULL(@Today, SYSDATETIME());
 
     SELECT c.CheckoutId,
            b.BorrowerCode,
@@ -56,10 +59,13 @@ GO
 CREATE OR ALTER PROCEDURE dbo.GetMostBorrowedEquipment
     @FromDate DATE,
     @ToDate   DATE,
-    @Top      INT = 10
+    @Top      INT = 10,
+    @Today    DATE = NULL   -- NULL means the real date
 AS
 BEGIN
     SET NOCOUNT ON;
+
+    SET @Today = ISNULL(@Today, SYSDATETIME());
 
     IF @FromDate > @ToDate
         THROW 50001, 'The From date cannot be after the To date.', 1;
@@ -77,7 +83,7 @@ BEGIN
     LEFT JOIN dbo.ReturnRecords r ON r.CheckoutId = c.CheckoutId
     WHERE CAST(c.CheckoutDate AS DATE) <= @ToDate
       -- No return yet means that the item is still out today.
-      AND CAST(ISNULL(r.ReturnDate, SYSDATETIME()) AS DATE) >= @FromDate
+      AND ISNULL(CAST(r.ReturnDate AS DATE), @Today) >= @FromDate
     GROUP BY e.EquipmentId, e.AssetTag, e.Name, g.Name
     ORDER BY TimesBorrowed DESC, e.AssetTag;
 END;

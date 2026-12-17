@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using EquipCheckoutMaintenance_System.Models.Enums;
 
 namespace EquipCheckoutMaintenance_System.Models
 {
+    // BISAYA: Anak sa User. Ang Admin makasulod sa tanan, gawas sa My Profile nga para ra sa borrower.
     /// <summary>Admin / Equipment Manager: may use every screen and action,
     /// except My Profile, which only borrowers have.</summary>
     public class Admin : User
@@ -19,6 +21,17 @@ namespace EquipCheckoutMaintenance_System.Models
         public override bool CanAccess(AppModule module)
         {
             return module != AppModule.Profile;
+        }
+
+        public override List<QuickAction> GetQuickActions()
+        {
+            return new List<QuickAction>
+            {
+                QuickAction.AddEquipment,
+                QuickAction.ApproveBorrowers,
+                QuickAction.GenerateReport,
+                QuickAction.TestMode
+            };
         }
 
         public override bool CanManageEquipment
@@ -57,6 +70,11 @@ namespace EquipCheckoutMaintenance_System.Models
         }
 
         public override bool CanRespondToRequests
+        {
+            get { return true; }
+        }
+
+        public override bool CanUseTestMode
         {
             get { return true; }
         }
