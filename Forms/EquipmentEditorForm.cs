@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 using EquipCheckoutMaintenance_System.Models;
@@ -33,13 +34,12 @@ namespace EquipCheckoutMaintenance_System
         public EquipmentEditorForm(EquipmentManager equipmentManager, Equipment equipment, bool readOnly)
         {
             InitializeComponent();
+            Icon = UiTheme.AppIcon;
             this.equipmentManager = equipmentManager;
             this.equipment = equipment;
 
-            NamedItemComboBox.Fill(CategoryComboBox, null, equipmentManager.GetCategories(Session.CurrentUser),
-                equipment == null ? (int?)null : equipment.Category.Id);
-            NamedItemComboBox.Fill(StorageLocationComboBox, null, equipmentManager.GetLocations(Session.CurrentUser),
-                equipment == null ? (int?)null : equipment.Location.Id);
+            Suggest(CategoryTextBox, equipmentManager.GetCategories(Session.CurrentUser));
+            Suggest(StorageLocationTextBox, equipmentManager.GetLocations(Session.CurrentUser));
 
             if (equipment == null)
             {
@@ -56,9 +56,18 @@ namespace EquipCheckoutMaintenance_System
             }
         }
 
+        /// <summary>Shows matching names while typing. A name that is not in the list can be typed too.</summary>
+        private static void Suggest(TextBox textBox, IEnumerable<NamedItem> items)
+        {
+            foreach (NamedItem item in items)
+            {
+                textBox.AutoCompleteCustomSource.Add(item.Name);
+            }
+        }
+
         private void ShowNewItem()
         {
-            AssetTagTextBox.Text = equipmentManager.SuggestAssetTag(Session.CurrentUser);
+            AssetTagTextBox.Text = equipmentManager.GetNextAssetTag(Session.CurrentUser);
             ConditionComboBox.Text = EquipmentCondition.Good.ToString();
             StatusComboBox.Text = EnumText.ToDisplay(EquipmentStatus.Available);
             ReasonLabel.Text = "Acquired How";
@@ -74,11 +83,12 @@ namespace EquipCheckoutMaintenance_System
                 "To change the quantity, use Stock Adjustment.";
             SaveButton.Text = "Save Changes";
 
-            AssetTagTextBox.ReadOnly = true;
             QuantityNumericUpDown.Enabled = false;
 
             AssetTagTextBox.Text = equipment.AssetTag;
             NameTextBox.Text = equipment.Name;
+            CategoryTextBox.Text = equipment.Category.Name;
+            StorageLocationTextBox.Text = equipment.Location.Name;
             BrandTextBox.Text = equipment.Brand;
             ModelTextBox.Text = equipment.Model;
             SerialNumberTextBox.Text = equipment.SerialNumber;
@@ -142,7 +152,7 @@ namespace EquipCheckoutMaintenance_System
         /// <summary>An unticked date picker means "no date".</summary>
         private static void ShowDate(DateTimePicker picker, DateTime? date)
         {
-            picker.Value = date ?? DateTime.Today;
+            picker.Value = date ?? AppClock.Today;
             picker.Checked = date.HasValue;
         }
 
@@ -222,7 +232,6 @@ namespace EquipCheckoutMaintenance_System
             {
                 Name = NameTextBox.Text,
                 Description = DescriptionTextBox.Text,
-                Category = (EquipmentCategory)CategoryComboBox.SelectedItem,
                 Brand = BrandTextBox.Text,
                 Model = ModelTextBox.Text,
                 SerialNumber = SerialNumberTextBox.Text,
@@ -231,42 +240,37 @@ namespace EquipCheckoutMaintenance_System
                 WarrantyExpiry = ReadDate(WarrantyExpiryPicker),
                 PhotoPath = newPhoto ?? (equipment == null ? null : equipment.PhotoPath)
             };
-            Location location = (Location)StorageLocationComboBox.SelectedItem;
             EquipmentCondition condition = EnumText.Parse<EquipmentCondition>(ConditionComboBox.Text);
 
             if (equipment == null)
             {
-                equipmentManager.Add(Session.CurrentUser, AssetTagTextBox.Text, details, location,
-                    (int)QuantityNumericUpDown.Value, condition, ReasonTextBox.Text);
+                string savedTag = equipmentManager.Add(Session.CurrentUser, details, CategoryTextBox.Text,
+                    StorageLocationTextBox.Text, (int)QuantityNumericUpDown.Value, condition, ReasonTextBox.Text);
+                if (savedTag != AssetTagTextBox.Text)
+                {
+                    MessageBox.Show(AssetTagTextBox.Text + " was used for another item in the meantime, so this " +
+                        "item was saved as " + savedTag + ".", Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
             }
             else
             {
-                equipmentManager.Update(Session.CurrentUser, equipment.EquipmentId, details, location,
-                    condition, ReasonTextBox.Text);
+                equipmentManager.Update(Session.CurrentUser, equipment.EquipmentId, details, CategoryTextBox.Text,
+                    StorageLocationTextBox.Text, condition, ReasonTextBox.Text);
             }
         }
 
         private bool ValidateFields()
         {
             FormValidator validator = new FormValidator(EditorErrorProvider);
-            validator.Require(AssetTagTextBox, "Asset tag");
             validator.Require(NameTextBox, "Name");
-
-            if (CategoryComboBox.SelectedItem == null)
-            {
-                validator.AddError(CategoryComboBox, "Category is required.");
-            }
-
-            if (StorageLocationComboBox.SelectedItem == null)
-            {
-                validator.AddError(StorageLocationComboBox, "Storage location is required.");
-            }
+            validator.Require(CategoryTextBox, "Category");
+            validator.Require(StorageLocationTextBox, "Storage location");
 
             if (equipment == null)
             {
                 validator.Require(ReasonTextBox, "How the item was acquired");
             }
-            else if (NamedItemComboBox.GetSelectedId(StorageLocationComboBox) != equipment.Location.Id
+            else if (!equipment.Location.HasName(StorageLocationTextBox.Text)
                 || ConditionComboBox.Text != equipment.Condition.ToString())
             {
                 validator.Require(ReasonTextBox, "A reason for the new location or condition");
@@ -279,6 +283,11 @@ namespace EquipCheckoutMaintenance_System
         {
             ShowPhoto(null);
             base.OnFormClosed(e);
+        }
+
+        private void NameTextBox_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

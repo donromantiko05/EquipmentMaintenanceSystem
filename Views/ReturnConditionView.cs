@@ -123,7 +123,7 @@ namespace EquipCheckoutMaintenance_System
             try
             {
                 FillAccessories(checkout);
-                ActualReturnDatePicker.Value = DateTime.Now;
+                ActualReturnDatePicker.Value = AppClock.Now;
                 ReturnedConditionComboBox.SelectedIndex = -1;
                 IssueTypeComboBox.SelectedIndex = 0;
                 IssueQuantityNumericUpDown.Maximum = hasCheckout ? checkout.Item.Quantity : 1;

@@ -17,6 +17,7 @@ namespace EquipCheckoutMaintenance_System
         public ResolveIssueForm(ReturnManager returnManager, DamageReport report, bool canResolve)
         {
             InitializeComponent();
+            Icon = UiTheme.AppIcon;
             this.returnManager = returnManager;
             this.report = report;
 

@@ -131,9 +131,10 @@ namespace EquipCheckoutMaintenance_System.Data
             int requestId;
             using (SqlCommand command = new SqlCommand(
                 "INSERT INTO dbo.MaintenanceRequests " +
-                "(EquipmentId, DamageReportId, Quantity, IssueDescription, ReportedByUserId) " +
+                "(EquipmentId, DamageReportId, Quantity, IssueDescription, ReportedByUserId, ReportedAt) " +
                 "OUTPUT INSERTED.RequestId " +
-                "VALUES (@EquipmentId, @DamageReportId, @Quantity, @Issue, @UserId)", connection, transaction))
+                "VALUES (@EquipmentId, @DamageReportId, @Quantity, @Issue, @UserId, @ReportedAt)",
+                connection, transaction))
             {
                 command.Parameters.Add("@EquipmentId", SqlDbType.Int).Value = request.EquipmentId;
                 command.Parameters.Add("@DamageReportId", SqlDbType.Int).Value =
@@ -141,6 +142,7 @@ namespace EquipCheckoutMaintenance_System.Data
                 command.Parameters.Add("@Quantity", SqlDbType.Int).Value = request.Quantity;
                 command.Parameters.Add("@Issue", SqlDbType.NVarChar, 500).Value = request.IssueDescription;
                 command.Parameters.Add("@UserId", SqlDbType.Int).Value = reportedByUserId;
+                command.Parameters.Add("@ReportedAt", SqlDbType.DateTime2).Value = request.ReportedAt;
                 requestId = (int)command.ExecuteScalar();
             }
 

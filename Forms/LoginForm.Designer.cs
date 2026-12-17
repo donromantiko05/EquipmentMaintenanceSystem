@@ -28,7 +28,7 @@ namespace EquipCheckoutMaintenance_System
         private void InitializeComponent()
         {
             this.HeaderPanel = new System.Windows.Forms.Panel();
-            this.AppTitleLabel = new System.Windows.Forms.Label();
+            this.LogoPictureBox = new System.Windows.Forms.PictureBox();
             this.AppSubtitleLabel = new System.Windows.Forms.Label();
             this.FormLayout = new System.Windows.Forms.TableLayoutPanel();
             this.UsernameLabel = new System.Windows.Forms.Label();
@@ -40,44 +40,45 @@ namespace EquipCheckoutMaintenance_System
             this.CreateAccountLinkLabel = new System.Windows.Forms.LinkLabel();
             this.FooterLabel = new System.Windows.Forms.Label();
             this.HeaderPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.LogoPictureBox)).BeginInit();
             this.FormLayout.SuspendLayout();
             this.SuspendLayout();
             // 
             // HeaderPanel
             // 
-            this.HeaderPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
-            this.HeaderPanel.Controls.Add(this.AppTitleLabel);
+            this.HeaderPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.HeaderPanel.Controls.Add(this.LogoPictureBox);
             this.HeaderPanel.Controls.Add(this.AppSubtitleLabel);
             this.HeaderPanel.Dock = System.Windows.Forms.DockStyle.Top;
             this.HeaderPanel.Location = new System.Drawing.Point(0, 0);
             this.HeaderPanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.HeaderPanel.Name = "HeaderPanel";
+            this.HeaderPanel.Padding = new System.Windows.Forms.Padding(80, 25, 80, 0);
             this.HeaderPanel.Size = new System.Drawing.Size(550, 200);
             this.HeaderPanel.TabIndex = 0;
             // 
-            // AppTitleLabel
+            // LogoPictureBox
             // 
-            this.AppTitleLabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.AppTitleLabel.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            this.AppTitleLabel.ForeColor = System.Drawing.Color.White;
-            this.AppTitleLabel.Location = new System.Drawing.Point(0, 0);
-            this.AppTitleLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.AppTitleLabel.Name = "AppTitleLabel";
-            this.AppTitleLabel.Padding = new System.Windows.Forms.Padding(0, 0, 0, 8);
-            this.AppTitleLabel.Size = new System.Drawing.Size(550, 145);
-            this.AppTitleLabel.TabIndex = 0;
-            this.AppTitleLabel.Text = "Equipment Checkout &&\r\nMaintenance System";
-            this.AppTitleLabel.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.LogoPictureBox.BackColor = System.Drawing.Color.Transparent;
+            this.LogoPictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.LogoPictureBox.Image = global::EquipCheckoutMaintenance_System.Properties.Resources.EquipTrack_Lockup_Dark;
+            this.LogoPictureBox.Location = new System.Drawing.Point(80, 25);
+            this.LogoPictureBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.LogoPictureBox.Name = "LogoPictureBox";
+            this.LogoPictureBox.Size = new System.Drawing.Size(390, 120);
+            this.LogoPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.LogoPictureBox.TabIndex = 0;
+            this.LogoPictureBox.TabStop = false;
             // 
             // AppSubtitleLabel
             // 
             this.AppSubtitleLabel.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.AppSubtitleLabel.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.AppSubtitleLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(219)))), ((int)(((byte)(234)))), ((int)(((byte)(254)))));
-            this.AppSubtitleLabel.Location = new System.Drawing.Point(0, 145);
+            this.AppSubtitleLabel.Location = new System.Drawing.Point(80, 145);
             this.AppSubtitleLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.AppSubtitleLabel.Name = "AppSubtitleLabel";
-            this.AppSubtitleLabel.Size = new System.Drawing.Size(550, 55);
+            this.AppSubtitleLabel.Size = new System.Drawing.Size(390, 55);
             this.AppSubtitleLabel.TabIndex = 1;
             this.AppSubtitleLabel.Text = "Sign in to continue";
             this.AppSubtitleLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -240,6 +241,7 @@ namespace EquipCheckoutMaintenance_System
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Sign In - Equipment Checkout and Maintenance System";
             this.HeaderPanel.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.LogoPictureBox)).EndInit();
             this.FormLayout.ResumeLayout(false);
             this.FormLayout.PerformLayout();
             this.ResumeLayout(false);
@@ -249,7 +251,7 @@ namespace EquipCheckoutMaintenance_System
         #endregion
 
         private System.Windows.Forms.Panel HeaderPanel;
-        private System.Windows.Forms.Label AppTitleLabel;
+        private System.Windows.Forms.PictureBox LogoPictureBox;
         private System.Windows.Forms.Label AppSubtitleLabel;
         private System.Windows.Forms.TableLayoutPanel FormLayout;
         private System.Windows.Forms.Label UsernameLabel;

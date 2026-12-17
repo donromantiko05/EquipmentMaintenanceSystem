@@ -8,6 +8,7 @@ using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System.Services
 {
+    // BISAYA: Anak sa ReportBase. Ipakita niini ang kung unsa ang pinakasubsob nga hulamon.
     /// <summary>How often each item was borrowed in the chosen dates, the most borrowed first.</summary>
     public class UtilizationReport : ReportBase
     {
@@ -51,7 +52,7 @@ namespace EquipCheckoutMaintenance_System.Services
         {
             // Days that have not happened yet would make the percentage too low.
             DateTime firstDay = filter.FromDate.Date;
-            DateTime lastDay = filter.ToDate.Date < DateTime.Today ? filter.ToDate.Date : DateTime.Today;
+            DateTime lastDay = filter.ToDate.Date < AppClock.Today ? filter.ToDate.Date : AppClock.Today;
             if (firstDay > lastDay)
             {
                 throw new BusinessRuleException("This report needs a From date that is today or earlier.");
@@ -60,7 +61,7 @@ namespace EquipCheckoutMaintenance_System.Services
             int daysInPeriod = (lastDay - firstDay).Days + 1;
             ILookup<int, Checkout> checkouts = checkoutRepository.GetAll(null)
                 .Where(checkout => checkout.CheckoutDate.Date <= lastDay
-                    && (checkout.ReturnedDate ?? DateTime.Now).Date >= firstDay)
+                    && (checkout.ReturnedDate ?? AppClock.Now).Date >= firstDay)
                 .ToLookup(checkout => checkout.Item.EquipmentId);
 
             List<object[]> rows = new List<object[]>();
@@ -91,7 +92,7 @@ namespace EquipCheckoutMaintenance_System.Services
         private static int CountDays(Checkout checkout, DateTime firstDay, DateTime lastDay)
         {
             DateTime start = checkout.CheckoutDate.Date;
-            DateTime end = (checkout.ReturnedDate ?? DateTime.Now).Date;
+            DateTime end = (checkout.ReturnedDate ?? AppClock.Now).Date;
             if (start < firstDay) start = firstDay;
             if (end > lastDay) end = lastDay;
             return (end - start).Days + 1;

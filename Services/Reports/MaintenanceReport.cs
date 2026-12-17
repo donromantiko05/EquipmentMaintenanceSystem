@@ -8,6 +8,7 @@ using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System.Services
 {
+    // BISAYA: Anak sa ReportBase. Ipakita niini ang mga repair ug pila ang nagasto.
     /// <summary>The maintenance schedule, the repair history and what the repairs cost.</summary>
     public class MaintenanceReport : ReportBase
     {

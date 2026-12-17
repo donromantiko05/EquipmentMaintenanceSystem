@@ -8,6 +8,7 @@ using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System.Services
 {
+    // BISAYA: Anak sa ReportBase. Ipakita niini ang mga hulam nga overdue, active, umaabot ug nauli na.
     /// <summary>Overdue, active, upcoming and returned checkouts that touch the chosen dates.</summary>
     public class CheckoutReport : ReportBase
     {
@@ -66,7 +67,7 @@ namespace EquipCheckoutMaintenance_System.Services
             {
                 // An item that is still out was with the borrower until today.
                 DateTime end = checkout.ReturnedDate ??
-                    (checkout.DueDate > DateTime.Now ? checkout.DueDate : DateTime.Now);
+                    (checkout.DueDate > AppClock.Now ? checkout.DueDate : AppClock.Now);
                 if (!items.ContainsKey(checkout.Item.EquipmentId)
                     || !IsInPeriod(filter, checkout.CheckoutDate, end)) continue;
 
@@ -76,7 +77,7 @@ namespace EquipCheckoutMaintenance_System.Services
                     status, checkout.SlipNumber, checkout.BorrowerName,
                     checkout.Item.AssetTag + " " + checkout.Item.EquipmentName, checkout.Item.Quantity,
                     checkout.CheckoutDate, checkout.DueDate, checkout.ReturnedDate,
-                    ReturnManager.CountOverdueDays(checkout.DueDate, checkout.ReturnedDate ?? DateTime.Now),
+                    ReturnManager.CountOverdueDays(checkout.DueDate, checkout.ReturnedDate ?? AppClock.Now),
                     checkout.Penalty
                 });
             }
@@ -84,7 +85,7 @@ namespace EquipCheckoutMaintenance_System.Services
             // An approved reservation that was not picked up yet is an upcoming checkout.
             foreach (Reservation reservation in reservationRepository.GetAll(null, false))
             {
-                if (reservation.Status != ReservationStatus.Approved || reservation.ReturnDate < DateTime.Now
+                if (reservation.Status != ReservationStatus.Approved || reservation.ReturnDate < AppClock.Now
                     || !items.ContainsKey(reservation.EquipmentId)
                     || !IsInPeriod(filter, reservation.PickupDate, reservation.ReturnDate)) continue;
 

@@ -6,6 +6,7 @@ using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System.Services
 {
+    // BISAYA: SOLID - S: mga request sa borrower ra. Ang borrower mopadala, ang Admin ang motubag.
     /// <summary>
     /// Business rules for borrower requests. Borrowers send, list and cancel their own requests;
     /// only users with CanRespondToRequests (the Admin) see the inbox and answer.
@@ -13,7 +14,6 @@ namespace EquipCheckoutMaintenance_System.Services
     public class BorrowerRequestManager
     {
         public const int MaxEquipmentLength = 150;
-        public const int MaxSubjectLength = 100;
         public const int MaxMessageLength = 1000;
         public const int MaxResponseLength = 500;
 
@@ -29,8 +29,10 @@ namespace EquipCheckoutMaintenance_System.Services
             this.borrowerRepository = borrowerRepository;
         }
 
-        /// <summary>Borrower: sends a request. The equipment is optional. Returns the RequestId.</summary>
-        public int Send(User actor, string equipmentName, string subject, string message)
+        /// <summary>
+        /// Borrower: sends a request. Only the message is required. Returns the RequestId.
+        /// </summary>
+        public int Send(User actor, RequestType type, string equipmentName, string subject, string message)
         {
             Borrower current = RequireActiveBorrower(actor);
 
@@ -39,11 +41,11 @@ namespace EquipCheckoutMaintenance_System.Services
             string checkedMessage = (message ?? string.Empty).Trim();
 
             CheckLength(equipment, "Equipment", MaxEquipmentLength);
-            UserManager.RequireText(checkedSubject, "Subject", MaxSubjectLength);
+            CheckLength(checkedSubject, "Subject", BorrowerRequest.MaxSubjectLength);
             UserManager.RequireText(checkedMessage, "Message", MaxMessageLength);
 
             BorrowerRequest request = BorrowerRequest.CreateNew(
-                current, equipment.Length == 0 ? null : equipment, checkedSubject, checkedMessage);
+                current, type, equipment.Length == 0 ? null : equipment, checkedSubject, checkedMessage);
             return requestRepository.Add(request);
         }
 
@@ -86,7 +88,7 @@ namespace EquipCheckoutMaintenance_System.Services
             requestRepository.SaveOutcome(request);
         }
 
-        /// <summary>Admin: declines a Pending request. A reason is required.</summary>
+        /// <summary>Admin: declines a Pending request. The reason is optional.</summary>
         public void Decline(User actor, int requestId, string reason)
         {
             RequireResponder(actor);

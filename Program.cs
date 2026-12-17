@@ -10,6 +10,14 @@ namespace EquipCheckoutMaintenance_System
 {
     internal static class Program
     {
+        // BISAYA: GIUNSA PAGDAGAN ANG TIBUOK SYSTEM (flow of data)
+        //   Forms / Views  ->  Services (managers)  ->  Data (repositories)  ->  SQL Server
+        //   Forms/Views = mao ni ang makita ug ma-click sa user. Walay SQL diri.
+        //   Services    = diri ang tanang business rules (kinsa ang pwede ug unsa ang bawal).
+        //   Data        = diri ra ang SQL. Kini ang mobasa ug mo-save sa database.
+        //   Models      = mga object (Equipment, User, Checkout) nga ipasa-pasa sa mga layer.
+        //   Para makita ang usa ka kompleto nga ehemplo (checkout), pangitaa ang "FLOW 1" hangtod "FLOW 7"
+        //   gamit ang Ctrl+Shift+F.
         /// <summary>
         /// The main entry point for the application.
         /// Flow: Login screen -> Main shell -> (Logout) -> Login screen.
@@ -19,6 +27,7 @@ namespace EquipCheckoutMaintenance_System
         [STAThread]
         static void Main()
         {
+            // BISAYA: Kung naay error nga walay nakasalo, mensahe ra ang mogawas. Dili mo-crash ang app.
             // Show a friendly message instead of crashing on errors nobody caught.
             Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
             Application.ThreadException += (sender, e) => ErrorReporter.Show(e.Exception);
@@ -28,8 +37,13 @@ namespace EquipCheckoutMaintenance_System
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
+            // BISAYA: Kausa ra himoon ang connectionFactory, unya gamiton sa tanang repository.
             DbConnectionFactory connectionFactory = new DbConnectionFactory();
             UserRepository userRepository = new UserRepository(connectionFactory);
+            // BISAYA: SOLID - D (Dependency Injection): ang manager dili mohimo sa iyang kaugalingong repository.
+            //   Ihatag ra kini pinaagi sa constructor. Pareho ni sa tanang manager sa ubos.
+            //   Tinuoray lang: class pa ang gihatag diri, dili interface, busa dili pa kompleto ang D niining
+            //   bahina.
             UserManager userManager = new UserManager(userRepository);
 
             BorrowerRepository borrowerRepository = new BorrowerRepository(connectionFactory);
@@ -76,6 +90,7 @@ namespace EquipCheckoutMaintenance_System
                 return;
             }
 
+            // BISAYA: Balik-balik ni: Login -> Main window -> Logout -> balik sa Login.
             while (true)
             {
                 User currentUser;

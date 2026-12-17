@@ -15,6 +15,7 @@ namespace EquipCheckoutMaintenance_System
         public DamageReportsForm(ReturnManager returnManager)
         {
             InitializeComponent();
+            Icon = UiTheme.AppIcon;
             this.returnManager = returnManager;
             canResolve = Session.CurrentUser.CanReviewIssues;
 

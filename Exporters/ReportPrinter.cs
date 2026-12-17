@@ -37,6 +37,7 @@ namespace EquipCheckoutMaintenance_System.Exporters
             using (PrintPreviewDialog preview = new PrintPreviewDialog())
             {
                 preview.Document = Document;
+                preview.Icon = UiTheme.AppIcon;
                 preview.Width = 1000;
                 preview.Height = 700;
                 preview.ShowDialog(owner);

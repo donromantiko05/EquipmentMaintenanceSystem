@@ -29,6 +29,8 @@ namespace EquipCheckoutMaintenance_System
         {
             this.components = new System.ComponentModel.Container();
             this.HeaderPanel = new System.Windows.Forms.Panel();
+            this.TitleLayout = new System.Windows.Forms.TableLayoutPanel();
+            this.LogoPictureBox = new System.Windows.Forms.PictureBox();
             this.TitleLabel = new System.Windows.Forms.Label();
             this.SubtitleLabel = new System.Windows.Forms.Label();
             this.FieldsPanel = new System.Windows.Forms.Panel();
@@ -55,6 +57,8 @@ namespace EquipCheckoutMaintenance_System
             this.BackToLoginButton = new System.Windows.Forms.Button();
             this.SignUpErrorProvider = new System.Windows.Forms.ErrorProvider(this.components);
             this.HeaderPanel.SuspendLayout();
+            this.TitleLayout.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.LogoPictureBox)).BeginInit();
             this.FieldsPanel.SuspendLayout();
             this.FormLayout.SuspendLayout();
             this.ButtonsPanel.SuspendLayout();
@@ -64,7 +68,7 @@ namespace EquipCheckoutMaintenance_System
             // HeaderPanel
             //
             this.HeaderPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
-            this.HeaderPanel.Controls.Add(this.TitleLabel);
+            this.HeaderPanel.Controls.Add(this.TitleLayout);
             this.HeaderPanel.Controls.Add(this.SubtitleLabel);
             this.HeaderPanel.Dock = System.Windows.Forms.DockStyle.Top;
             this.HeaderPanel.Location = new System.Drawing.Point(0, 0);
@@ -73,19 +77,50 @@ namespace EquipCheckoutMaintenance_System
             this.HeaderPanel.Size = new System.Drawing.Size(600, 130);
             this.HeaderPanel.TabIndex = 0;
             //
+            // TitleLayout
+            //
+            this.TitleLayout.ColumnCount = 4;
+            this.TitleLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.TitleLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.TitleLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.TitleLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.TitleLayout.Controls.Add(this.LogoPictureBox, 1, 0);
+            this.TitleLayout.Controls.Add(this.TitleLabel, 2, 0);
+            this.TitleLayout.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.TitleLayout.Location = new System.Drawing.Point(0, 0);
+            this.TitleLayout.Margin = new System.Windows.Forms.Padding(0);
+            this.TitleLayout.Name = "TitleLayout";
+            this.TitleLayout.Padding = new System.Windows.Forms.Padding(0, 14, 0, 4);
+            this.TitleLayout.RowCount = 1;
+            this.TitleLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.TitleLayout.Size = new System.Drawing.Size(600, 80);
+            this.TitleLayout.TabIndex = 0;
+            //
+            // LogoPictureBox
+            //
+            this.LogoPictureBox.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.LogoPictureBox.BackColor = System.Drawing.Color.Transparent;
+            this.LogoPictureBox.Image = global::EquipCheckoutMaintenance_System.Properties.Resources.EquipTrack_Mark_64;
+            this.LogoPictureBox.Location = new System.Drawing.Point(99, 19);
+            this.LogoPictureBox.Margin = new System.Windows.Forms.Padding(0, 0, 10, 0);
+            this.LogoPictureBox.Name = "LogoPictureBox";
+            this.LogoPictureBox.Size = new System.Drawing.Size(52, 52);
+            this.LogoPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.LogoPictureBox.TabIndex = 0;
+            this.LogoPictureBox.TabStop = false;
+            //
             // TitleLabel
             //
-            this.TitleLabel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.TitleLabel.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.TitleLabel.AutoSize = true;
             this.TitleLabel.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
             this.TitleLabel.ForeColor = System.Drawing.Color.White;
-            this.TitleLabel.Location = new System.Drawing.Point(0, 0);
-            this.TitleLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.TitleLabel.Location = new System.Drawing.Point(161, 26);
+            this.TitleLabel.Margin = new System.Windows.Forms.Padding(0);
             this.TitleLabel.Name = "TitleLabel";
-            this.TitleLabel.Padding = new System.Windows.Forms.Padding(0, 0, 0, 4);
-            this.TitleLabel.Size = new System.Drawing.Size(600, 80);
-            this.TitleLabel.TabIndex = 0;
+            this.TitleLabel.Size = new System.Drawing.Size(340, 37);
+            this.TitleLabel.TabIndex = 1;
             this.TitleLabel.Text = "Create a Borrower Account";
-            this.TitleLabel.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             //
             // SubtitleLabel
             //
@@ -432,6 +467,9 @@ namespace EquipCheckoutMaintenance_System
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Create an Account - Equipment Checkout and Maintenance System";
             this.HeaderPanel.ResumeLayout(false);
+            this.TitleLayout.ResumeLayout(false);
+            this.TitleLayout.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.LogoPictureBox)).EndInit();
             this.FieldsPanel.ResumeLayout(false);
             this.FieldsPanel.PerformLayout();
             this.FormLayout.ResumeLayout(false);
@@ -445,6 +483,8 @@ namespace EquipCheckoutMaintenance_System
         #endregion
 
         private System.Windows.Forms.Panel HeaderPanel;
+        private System.Windows.Forms.TableLayoutPanel TitleLayout;
+        private System.Windows.Forms.PictureBox LogoPictureBox;
         private System.Windows.Forms.Label TitleLabel;
         private System.Windows.Forms.Label SubtitleLabel;
         private System.Windows.Forms.Panel FieldsPanel;

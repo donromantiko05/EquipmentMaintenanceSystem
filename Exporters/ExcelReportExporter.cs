@@ -7,6 +7,7 @@ using EquipCheckoutMaintenance_System.Models;
 
 namespace EquipCheckoutMaintenance_System.Exporters
 {
+    // BISAYA: Ni-implement sa IReportExporter. SOLID - S: ang pag-save isip Excel (.xlsx) ra iyang trabaho.
     /// <summary>
     /// Saves a report as an Excel workbook. An .xlsx file is a zip file with small XML files in it,
     /// so no extra library is needed.

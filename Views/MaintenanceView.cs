@@ -10,6 +10,8 @@ using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System
 {
+    // BISAYA: Duha ka interface ang gi-implement: IRoleAware ug IRefreshable.
+    //   Ang Staff maka-report ra og problema; ang Admin ra ang maka-usab sa status.
     /// <summary>
     /// Admin and Staff screen for work orders. Staff report problems and follow the progress;
     /// the Admin moves a work order to its next status. All rules are checked in MaintenanceManager.
@@ -243,7 +245,7 @@ namespace EquipCheckoutMaintenance_System
         private static void SetDate(DateTimePicker picker, bool isEnabled, DateTime? savedDate)
         {
             picker.Enabled = isEnabled;
-            ShowDate(picker, isEnabled && !savedDate.HasValue ? DateTime.Today : savedDate);
+            ShowDate(picker, isEnabled && !savedDate.HasValue ? AppClock.Today : savedDate);
         }
 
         private static void ShowDate(DateTimePicker picker, DateTime? date)
@@ -339,6 +341,12 @@ namespace EquipCheckoutMaintenance_System
         }
 
         private void NewWorkOrderButton_Click(object sender, EventArgs e)
+        {
+            StartNewRequest();
+        }
+
+        /// <summary>Clears the form so a new request can be typed. The dashboard uses it too.</summary>
+        public void StartNewRequest()
         {
             StartNew();
             AssetComboBox.Focus();

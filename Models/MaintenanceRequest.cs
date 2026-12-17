@@ -5,6 +5,7 @@ using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System.Models
 {
+    // BISAYA: Ang work order. Relasyon: naay usa ka MaintenanceRecord kung nahuman na ang repair.
     /// <summary>
     /// A work order. It moves Reported, Scheduled, In Progress, Completed, one step at a time,
     /// and can be cancelled before it is completed.
@@ -39,7 +40,7 @@ namespace EquipCheckoutMaintenance_System.Models
         {
             return new MaintenanceRequest(0, equipment.EquipmentId, equipment.AssetTag, equipment.Name, null,
                 quantity, issueDescription, MaintenanceStatus.Reported, null, null, null,
-                reportedBy.FullName, DateTime.Now, null, null);
+                reportedBy.FullName, AppClock.Now, null, null);
         }
 
         public int RequestId { get; private set; }
@@ -78,6 +79,7 @@ namespace EquipCheckoutMaintenance_System.Models
             get { return Status != MaintenanceStatus.Completed && Status != MaintenanceStatus.Cancelled; }
         }
 
+        // BISAYA: Usa ra ka lakang kada usab. Dili pwede molukso, ehemplo Reported diretso sa Completed.
         /// <summary>The statuses this request can move to now.</summary>
         public List<MaintenanceStatus> GetNextStatuses()
         {
@@ -100,7 +102,7 @@ namespace EquipCheckoutMaintenance_System.Models
                 RequireNext(MaintenanceStatus.Scheduled);
             }
 
-            if (date.Date < DateTime.Today)
+            if (date.Date < AppClock.Today)
             {
                 throw new BusinessRuleException("The scheduled date cannot be in the past.");
             }
@@ -144,7 +146,7 @@ namespace EquipCheckoutMaintenance_System.Models
 
         private static void RequireDate(DateTime date, DateTime earliest, string name, string earliestName)
         {
-            if (date.Date > DateTime.Today)
+            if (date.Date > AppClock.Today)
             {
                 throw new BusinessRuleException(name + " cannot be in the future.");
             }

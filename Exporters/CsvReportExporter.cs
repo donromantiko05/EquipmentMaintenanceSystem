@@ -7,6 +7,8 @@ using EquipCheckoutMaintenance_System.Models;
 
 namespace EquipCheckoutMaintenance_System.Exporters
 {
+    // BISAYA: Ni-implement sa IReportExporter. SOLID - S: ang pag-save isip CSV (text nga gibulag og comma) ra
+    //   iyang trabaho.
     /// <summary>Saves a report as text with commas between the values.</summary>
     public class CsvReportExporter : IReportExporter
     {

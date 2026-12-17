@@ -43,9 +43,9 @@ namespace EquipCheckoutMaintenance_System
             this.NameLabel = new System.Windows.Forms.Label();
             this.NameTextBox = new System.Windows.Forms.TextBox();
             this.CategoryLabel = new System.Windows.Forms.Label();
-            this.CategoryComboBox = new System.Windows.Forms.ComboBox();
+            this.CategoryTextBox = new System.Windows.Forms.TextBox();
             this.StorageLocationLabel = new System.Windows.Forms.Label();
-            this.StorageLocationComboBox = new System.Windows.Forms.ComboBox();
+            this.StorageLocationTextBox = new System.Windows.Forms.TextBox();
             this.BrandLabel = new System.Windows.Forms.Label();
             this.BrandTextBox = new System.Windows.Forms.TextBox();
             this.ModelLabel = new System.Windows.Forms.Label();
@@ -66,7 +66,6 @@ namespace EquipCheckoutMaintenance_System
             this.StatusComboBox = new System.Windows.Forms.ComboBox();
             this.ReasonLabel = new System.Windows.Forms.Label();
             this.ReasonTextBox = new System.Windows.Forms.TextBox();
-            this.EditorErrorProvider = new System.Windows.Forms.ErrorProvider(this.components);
             this.DescriptionLabel = new System.Windows.Forms.Label();
             this.DescriptionTextBox = new System.Windows.Forms.TextBox();
             this.PhotoLayout = new System.Windows.Forms.TableLayoutPanel();
@@ -74,6 +73,7 @@ namespace EquipCheckoutMaintenance_System
             this.PhotoPictureBox = new System.Windows.Forms.PictureBox();
             this.BrowsePhotoButton = new System.Windows.Forms.Button();
             this.PhotoHintLabel = new System.Windows.Forms.Label();
+            this.EditorErrorProvider = new System.Windows.Forms.ErrorProvider(this.components);
             this.HeaderPanel.SuspendLayout();
             this.ButtonBarPanel.SuspendLayout();
             this.ButtonFlowPanel.SuspendLayout();
@@ -220,9 +220,9 @@ namespace EquipCheckoutMaintenance_System
             this.FieldsLayout.Controls.Add(this.NameLabel, 2, 0);
             this.FieldsLayout.Controls.Add(this.NameTextBox, 3, 0);
             this.FieldsLayout.Controls.Add(this.CategoryLabel, 0, 1);
-            this.FieldsLayout.Controls.Add(this.CategoryComboBox, 1, 1);
+            this.FieldsLayout.Controls.Add(this.CategoryTextBox, 1, 1);
             this.FieldsLayout.Controls.Add(this.StorageLocationLabel, 2, 1);
-            this.FieldsLayout.Controls.Add(this.StorageLocationComboBox, 3, 1);
+            this.FieldsLayout.Controls.Add(this.StorageLocationTextBox, 3, 1);
             this.FieldsLayout.Controls.Add(this.BrandLabel, 0, 2);
             this.FieldsLayout.Controls.Add(this.BrandTextBox, 1, 2);
             this.FieldsLayout.Controls.Add(this.ModelLabel, 2, 2);
@@ -280,8 +280,10 @@ namespace EquipCheckoutMaintenance_System
             this.AssetTagTextBox.Margin = new System.Windows.Forms.Padding(4, 4, 20, 4);
             this.AssetTagTextBox.MaxLength = 30;
             this.AssetTagTextBox.Name = "AssetTagTextBox";
+            this.AssetTagTextBox.ReadOnly = true;
             this.AssetTagTextBox.Size = new System.Drawing.Size(232, 29);
             this.AssetTagTextBox.TabIndex = 1;
+            this.AssetTagTextBox.TabStop = false;
             // 
             // NameLabel
             // 
@@ -304,6 +306,7 @@ namespace EquipCheckoutMaintenance_System
             this.NameTextBox.Name = "NameTextBox";
             this.NameTextBox.Size = new System.Drawing.Size(249, 29);
             this.NameTextBox.TabIndex = 3;
+            this.NameTextBox.TextChanged += new System.EventHandler(this.NameTextBox_TextChanged);
             // 
             // CategoryLabel
             // 
@@ -317,16 +320,17 @@ namespace EquipCheckoutMaintenance_System
             this.CategoryLabel.TabIndex = 4;
             this.CategoryLabel.Text = "Category";
             // 
-            // CategoryComboBox
+            // CategoryTextBox
             // 
-            this.CategoryComboBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.CategoryComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.CategoryComboBox.FormattingEnabled = true;
-            this.CategoryComboBox.Location = new System.Drawing.Point(152, 66);
-            this.CategoryComboBox.Margin = new System.Windows.Forms.Padding(4, 4, 20, 4);
-            this.CategoryComboBox.Name = "CategoryComboBox";
-            this.CategoryComboBox.Size = new System.Drawing.Size(232, 29);
-            this.CategoryComboBox.TabIndex = 5;
+            this.CategoryTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.CategoryTextBox.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
+            this.CategoryTextBox.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.CustomSource;
+            this.CategoryTextBox.Location = new System.Drawing.Point(152, 63);
+            this.CategoryTextBox.Margin = new System.Windows.Forms.Padding(4, 4, 20, 4);
+            this.CategoryTextBox.MaxLength = 100;
+            this.CategoryTextBox.Name = "CategoryTextBox";
+            this.CategoryTextBox.Size = new System.Drawing.Size(232, 29);
+            this.CategoryTextBox.TabIndex = 5;
             // 
             // StorageLocationLabel
             // 
@@ -340,16 +344,17 @@ namespace EquipCheckoutMaintenance_System
             this.StorageLocationLabel.TabIndex = 6;
             this.StorageLocationLabel.Text = "Storage Location";
             // 
-            // StorageLocationComboBox
+            // StorageLocationTextBox
             // 
-            this.StorageLocationComboBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.StorageLocationComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.StorageLocationComboBox.FormattingEnabled = true;
-            this.StorageLocationComboBox.Location = new System.Drawing.Point(570, 66);
-            this.StorageLocationComboBox.Margin = new System.Windows.Forms.Padding(4);
-            this.StorageLocationComboBox.Name = "StorageLocationComboBox";
-            this.StorageLocationComboBox.Size = new System.Drawing.Size(249, 29);
-            this.StorageLocationComboBox.TabIndex = 7;
+            this.StorageLocationTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.StorageLocationTextBox.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
+            this.StorageLocationTextBox.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.CustomSource;
+            this.StorageLocationTextBox.Location = new System.Drawing.Point(570, 63);
+            this.StorageLocationTextBox.Margin = new System.Windows.Forms.Padding(4);
+            this.StorageLocationTextBox.MaxLength = 100;
+            this.StorageLocationTextBox.Name = "StorageLocationTextBox";
+            this.StorageLocationTextBox.Size = new System.Drawing.Size(249, 29);
+            this.StorageLocationTextBox.TabIndex = 7;
             // 
             // BrandLabel
             // 
@@ -545,7 +550,7 @@ namespace EquipCheckoutMaintenance_System
             "Fair",
             "Poor",
             "Damaged"});
-            this.ConditionComboBox.Location = new System.Drawing.Point(570, 274);
+            this.ConditionComboBox.Location = new System.Drawing.Point(570, 271);
             this.ConditionComboBox.Margin = new System.Windows.Forms.Padding(4);
             this.ConditionComboBox.Name = "ConditionComboBox";
             this.ConditionComboBox.Size = new System.Drawing.Size(249, 29);
@@ -576,7 +581,7 @@ namespace EquipCheckoutMaintenance_System
             "Under Maintenance",
             "Lost",
             "Retired"});
-            this.StatusComboBox.Location = new System.Drawing.Point(152, 326);
+            this.StatusComboBox.Location = new System.Drawing.Point(152, 323);
             this.StatusComboBox.Margin = new System.Windows.Forms.Padding(4, 4, 20, 4);
             this.StatusComboBox.Name = "StatusComboBox";
             this.StatusComboBox.Size = new System.Drawing.Size(232, 29);
@@ -587,27 +592,22 @@ namespace EquipCheckoutMaintenance_System
             this.ReasonLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.ReasonLabel.AutoSize = true;
             this.ReasonLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            this.ReasonLabel.Location = new System.Drawing.Point(408, 274);
+            this.ReasonLabel.Location = new System.Drawing.Point(408, 326);
             this.ReasonLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.ReasonLabel.Name = "ReasonLabel";
-            this.ReasonLabel.Size = new System.Drawing.Size(85, 23);
+            this.ReasonLabel.Size = new System.Drawing.Size(65, 23);
             this.ReasonLabel.TabIndex = 26;
             this.ReasonLabel.Text = "Reason";
             // 
             // ReasonTextBox
             // 
             this.ReasonTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.ReasonTextBox.Location = new System.Drawing.Point(570, 115);
+            this.ReasonTextBox.Location = new System.Drawing.Point(570, 323);
             this.ReasonTextBox.Margin = new System.Windows.Forms.Padding(4);
             this.ReasonTextBox.MaxLength = 300;
             this.ReasonTextBox.Name = "ReasonTextBox";
             this.ReasonTextBox.Size = new System.Drawing.Size(249, 29);
             this.ReasonTextBox.TabIndex = 27;
-            // 
-            // EditorErrorProvider
-            // 
-            this.EditorErrorProvider.BlinkStyle = System.Windows.Forms.ErrorBlinkStyle.NeverBlink;
-            this.EditorErrorProvider.ContainerControl = this;
             // 
             // DescriptionLabel
             // 
@@ -626,8 +626,8 @@ namespace EquipCheckoutMaintenance_System
             this.DescriptionTextBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this.DescriptionTextBox.Location = new System.Drawing.Point(152, 375);
             this.DescriptionTextBox.Margin = new System.Windows.Forms.Padding(4, 11, 4, 4);
-            this.DescriptionTextBox.Multiline = true;
             this.DescriptionTextBox.MaxLength = 1000;
+            this.DescriptionTextBox.Multiline = true;
             this.DescriptionTextBox.Name = "DescriptionTextBox";
             this.DescriptionTextBox.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.DescriptionTextBox.Size = new System.Drawing.Size(667, 166);
@@ -707,6 +707,11 @@ namespace EquipCheckoutMaintenance_System
             this.PhotoHintLabel.TabIndex = 3;
             this.PhotoHintLabel.Text = "JPG or PNG, up to 5 MB";
             // 
+            // EditorErrorProvider
+            // 
+            this.EditorErrorProvider.BlinkStyle = System.Windows.Forms.ErrorBlinkStyle.NeverBlink;
+            this.EditorErrorProvider.ContainerControl = this;
+            // 
             // EquipmentEditorForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
@@ -759,9 +764,9 @@ namespace EquipCheckoutMaintenance_System
         private System.Windows.Forms.Label NameLabel;
         private System.Windows.Forms.TextBox NameTextBox;
         private System.Windows.Forms.Label CategoryLabel;
-        private System.Windows.Forms.ComboBox CategoryComboBox;
+        private System.Windows.Forms.TextBox CategoryTextBox;
         private System.Windows.Forms.Label StorageLocationLabel;
-        private System.Windows.Forms.ComboBox StorageLocationComboBox;
+        private System.Windows.Forms.TextBox StorageLocationTextBox;
         private System.Windows.Forms.Label BrandLabel;
         private System.Windows.Forms.TextBox BrandTextBox;
         private System.Windows.Forms.Label ModelLabel;

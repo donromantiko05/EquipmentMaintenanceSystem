@@ -4,6 +4,7 @@ using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System.Models
 {
+    // BISAYA: Ang status mausab ra pinaagi sa Approve, Decline, Cancel ug Fulfill (encapsulation).
     /// <summary>
     /// A borrower wants a quantity of one item for a period. The status only changes through
     /// Approve, Decline, Cancel and Fulfill, and each of them also makes a log entry.
@@ -63,12 +64,13 @@ namespace EquipCheckoutMaintenance_System.Models
                 throw new BusinessRuleException("Enter a quantity of at least 1.");
             }
 
-            if (pickupDate.Date < DateTime.Today)
+            // Test mode may use any pickup date. All other rules stay the same.
+            if (!AppClock.IsTestMode && pickupDate.Date < AppClock.Today)
             {
                 throw new BusinessRuleException("The pickup date cannot be in the past.");
             }
 
-            if (returnDate <= pickupDate || returnDate <= DateTime.Now)
+            if (returnDate <= pickupDate || returnDate <= AppClock.Now)
             {
                 throw new BusinessRuleException("The return date must be after the pickup date and not in the past.");
             }
@@ -123,7 +125,7 @@ namespace EquipCheckoutMaintenance_System.Models
 
         private void RequireNotExpired()
         {
-            if (ReturnDate <= DateTime.Now)
+            if (ReturnDate <= AppClock.Now)
             {
                 throw new BusinessRuleException("The return date of this reservation has already passed.");
             }

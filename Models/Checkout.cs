@@ -1,8 +1,11 @@
 using System;
 using EquipCheckoutMaintenance_System.Models.Enums;
+using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System.Models
 {
+    // BISAYA: Relasyon: ang Checkout naay usa ka CheckoutItem (composition, "has a").
+    //   Ang overdue kwentahon ra gikan sa due date ug petsa karon. Dili ni i-save sa database.
     /// <summary>Equipment handed to a borrower by a staff member, until the due date.</summary>
     public class Checkout
     {
@@ -58,12 +61,12 @@ namespace EquipCheckoutMaintenance_System.Models
         /// <summary>Worked out every time, never stored.</summary>
         public bool IsOverdue
         {
-            get { return Status == CheckoutStatus.Active && DueDate.Date < DateTime.Today; }
+            get { return Status == CheckoutStatus.Active && DueDate.Date < AppClock.Today; }
         }
 
         public int OverdueDays
         {
-            get { return IsOverdue ? (DateTime.Today - DueDate.Date).Days : 0; }
+            get { return IsOverdue ? (AppClock.Today - DueDate.Date).Days : 0; }
         }
 
         /// <summary>Active, Overdue or Returned.</summary>

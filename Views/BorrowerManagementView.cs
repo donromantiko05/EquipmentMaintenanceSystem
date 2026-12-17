@@ -190,7 +190,21 @@ namespace EquipCheckoutMaintenance_System
             }
         }
 
+        /// <summary>Lists the accounts that wait for approval. The dashboard uses it.</summary>
+        public void ShowPending()
+        {
+            SearchTextBox.Clear();
+            StatusFilterComboBox.Text = BorrowerStatus.Pending.ToString();
+            RefreshData();
+        }
+
         private void AddBorrowerButton_Click(object sender, EventArgs e)
+        {
+            AddBorrower();
+        }
+
+        /// <summary>Opens the form for a new borrower. The dashboard uses it too.</summary>
+        public void AddBorrower()
         {
             // Same form and rules as sign-up: the new account starts as Pending.
             using (SignUpForm signUpForm = new SignUpForm(userManager, true))

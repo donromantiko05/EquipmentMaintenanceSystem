@@ -1,8 +1,11 @@
+using System.Collections.Generic;
 using EquipCheckoutMaintenance_System.Models.Enums;
 using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System.Models
 {
+    // BISAYA: Anak sa User, pero naay dugang nga datos: borrower code, department, status ug limit sa hulamon.
+    //   Sa database, duha ka table ni: Users ug Borrowers (one-to-one).
     /// <summary>
     /// A person who borrows equipment. Stored in Users + Borrowers (one-to-one).
     /// May only see the dashboard, the catalog, reservations, their own requests and their own profile.
@@ -120,6 +123,11 @@ namespace EquipCheckoutMaintenance_System.Models
         public override UserRole Role
         {
             get { return UserRole.Borrower; }
+        }
+
+        public override List<QuickAction> GetQuickActions()
+        {
+            return new List<QuickAction> { QuickAction.RequestReservation };
         }
 
         public override bool CanAccess(AppModule module)

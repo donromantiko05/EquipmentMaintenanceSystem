@@ -40,8 +40,7 @@ namespace EquipCheckoutMaintenance_System
             this.RequestsNavButton = new System.Windows.Forms.Button();
             this.LogoutButton = new System.Windows.Forms.Button();
             this.BrandPanel = new System.Windows.Forms.Panel();
-            this.BrandSubtitleLabel = new System.Windows.Forms.Label();
-            this.BrandTitleLabel = new System.Windows.Forms.Label();
+            this.BrandLogoPictureBox = new System.Windows.Forms.PictureBox();
             this.HeaderPanel = new System.Windows.Forms.Panel();
             this.HeaderLayout = new System.Windows.Forms.TableLayoutPanel();
             this.ScreenTitleLabel = new System.Windows.Forms.Label();
@@ -51,12 +50,17 @@ namespace EquipCheckoutMaintenance_System
             this.RoleBadgeToolTip = new System.Windows.Forms.ToolTip(this.components);
             this.HeaderDividerPanel = new System.Windows.Forms.Panel();
             this.ContentHostPanel = new System.Windows.Forms.Panel();
+            this.TestModeBannerPanel = new System.Windows.Forms.FlowLayoutPanel();
+            this.TestModeLabel = new System.Windows.Forms.Label();
+            this.TurnOffTestModeLinkLabel = new System.Windows.Forms.LinkLabel();
             this.SidebarPanel.SuspendLayout();
             this.NavFlowPanel.SuspendLayout();
             this.BrandPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.BrandLogoPictureBox)).BeginInit();
             this.HeaderPanel.SuspendLayout();
             this.HeaderLayout.SuspendLayout();
             this.UserInfoFlowPanel.SuspendLayout();
+            this.TestModeBannerPanel.SuspendLayout();
             this.SuspendLayout();
             // 
             // SidebarPanel
@@ -274,40 +278,27 @@ namespace EquipCheckoutMaintenance_System
             // 
             // BrandPanel
             // 
-            this.BrandPanel.Controls.Add(this.BrandSubtitleLabel);
-            this.BrandPanel.Controls.Add(this.BrandTitleLabel);
+            this.BrandPanel.Controls.Add(this.BrandLogoPictureBox);
             this.BrandPanel.Dock = System.Windows.Forms.DockStyle.Top;
             this.BrandPanel.Location = new System.Drawing.Point(0, 0);
             this.BrandPanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.BrandPanel.Name = "BrandPanel";
-            this.BrandPanel.Padding = new System.Windows.Forms.Padding(25, 0, 0, 0);
+            this.BrandPanel.Padding = new System.Windows.Forms.Padding(25, 14, 25, 14);
             this.BrandPanel.Size = new System.Drawing.Size(300, 95);
             this.BrandPanel.TabIndex = 0;
             // 
-            // BrandSubtitleLabel
+            // BrandLogoPictureBox
             // 
-            this.BrandSubtitleLabel.Dock = System.Windows.Forms.DockStyle.Top;
-            this.BrandSubtitleLabel.Font = new System.Drawing.Font("Segoe UI", 8.25F);
-            this.BrandSubtitleLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
-            this.BrandSubtitleLabel.Location = new System.Drawing.Point(25, 55);
-            this.BrandSubtitleLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.BrandSubtitleLabel.Name = "BrandSubtitleLabel";
-            this.BrandSubtitleLabel.Size = new System.Drawing.Size(275, 28);
-            this.BrandSubtitleLabel.TabIndex = 1;
-            this.BrandSubtitleLabel.Text = "Checkout && Maintenance System";
-            // 
-            // BrandTitleLabel
-            // 
-            this.BrandTitleLabel.Dock = System.Windows.Forms.DockStyle.Top;
-            this.BrandTitleLabel.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
-            this.BrandTitleLabel.ForeColor = System.Drawing.Color.White;
-            this.BrandTitleLabel.Location = new System.Drawing.Point(25, 0);
-            this.BrandTitleLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.BrandTitleLabel.Name = "BrandTitleLabel";
-            this.BrandTitleLabel.Size = new System.Drawing.Size(275, 55);
-            this.BrandTitleLabel.TabIndex = 0;
-            this.BrandTitleLabel.Text = "EquipTrack";
-            this.BrandTitleLabel.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            this.BrandLogoPictureBox.BackColor = System.Drawing.Color.Transparent;
+            this.BrandLogoPictureBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.BrandLogoPictureBox.Image = global::EquipCheckoutMaintenance_System.Properties.Resources.EquipTrack_Lockup_Dark;
+            this.BrandLogoPictureBox.Location = new System.Drawing.Point(25, 14);
+            this.BrandLogoPictureBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.BrandLogoPictureBox.Name = "BrandLogoPictureBox";
+            this.BrandLogoPictureBox.Size = new System.Drawing.Size(250, 67);
+            this.BrandLogoPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.BrandLogoPictureBox.TabIndex = 0;
+            this.BrandLogoPictureBox.TabStop = false;
             // 
             // HeaderPanel
             // 
@@ -415,6 +406,40 @@ namespace EquipCheckoutMaintenance_System
             this.ContentHostPanel.Size = new System.Drawing.Size(1400, 945);
             this.ContentHostPanel.TabIndex = 0;
             // 
+            // TestModeBannerPanel
+            // 
+            this.TestModeBannerPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(204)))), ((int)(((byte)(21)))));
+            this.TestModeBannerPanel.Controls.Add(this.TestModeLabel);
+            this.TestModeBannerPanel.Controls.Add(this.TurnOffTestModeLinkLabel);
+            this.TestModeBannerPanel.Dock = System.Windows.Forms.DockStyle.Top;
+            this.TestModeBannerPanel.Location = new System.Drawing.Point(0, 0);
+            this.TestModeBannerPanel.Name = "TestModeBannerPanel";
+            this.TestModeBannerPanel.Padding = new System.Windows.Forms.Padding(20, 8, 20, 8);
+            this.TestModeBannerPanel.Size = new System.Drawing.Size(1700, 42);
+            this.TestModeBannerPanel.TabIndex = 3;
+            this.TestModeBannerPanel.Visible = false;
+            this.TestModeBannerPanel.WrapContents = false;
+            // 
+            // TestModeLabel
+            // 
+            this.TestModeLabel.AutoSize = true;
+            this.TestModeLabel.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
+            this.TestModeLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.TestModeLabel.Name = "TestModeLabel";
+            this.TestModeLabel.TabIndex = 0;
+            this.TestModeLabel.Text = "TEST MODE";
+            // 
+            // TurnOffTestModeLinkLabel
+            // 
+            this.TurnOffTestModeLinkLabel.AutoSize = true;
+            this.TurnOffTestModeLinkLabel.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            this.TurnOffTestModeLinkLabel.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(64)))), ((int)(((byte)(175)))));
+            this.TurnOffTestModeLinkLabel.Name = "TurnOffTestModeLinkLabel";
+            this.TurnOffTestModeLinkLabel.TabIndex = 1;
+            this.TurnOffTestModeLinkLabel.TabStop = true;
+            this.TurnOffTestModeLinkLabel.Text = "Turn off";
+            this.TurnOffTestModeLinkLabel.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.TurnOffTestModeLinkLabel_LinkClicked);
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
@@ -424,6 +449,7 @@ namespace EquipCheckoutMaintenance_System
             this.Controls.Add(this.ContentHostPanel);
             this.Controls.Add(this.HeaderPanel);
             this.Controls.Add(this.SidebarPanel);
+            this.Controls.Add(this.TestModeBannerPanel);
             this.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.MinimumSize = new System.Drawing.Size(1470, 888);
@@ -433,11 +459,14 @@ namespace EquipCheckoutMaintenance_System
             this.SidebarPanel.ResumeLayout(false);
             this.NavFlowPanel.ResumeLayout(false);
             this.BrandPanel.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.BrandLogoPictureBox)).EndInit();
             this.HeaderPanel.ResumeLayout(false);
             this.HeaderLayout.ResumeLayout(false);
             this.HeaderLayout.PerformLayout();
             this.UserInfoFlowPanel.ResumeLayout(false);
             this.UserInfoFlowPanel.PerformLayout();
+            this.TestModeBannerPanel.ResumeLayout(false);
+            this.TestModeBannerPanel.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -456,8 +485,7 @@ namespace EquipCheckoutMaintenance_System
         private System.Windows.Forms.Button RequestsNavButton;
         private System.Windows.Forms.Button LogoutButton;
         private System.Windows.Forms.Panel BrandPanel;
-        private System.Windows.Forms.Label BrandSubtitleLabel;
-        private System.Windows.Forms.Label BrandTitleLabel;
+        private System.Windows.Forms.PictureBox BrandLogoPictureBox;
         private System.Windows.Forms.Panel HeaderPanel;
         private System.Windows.Forms.TableLayoutPanel HeaderLayout;
         private System.Windows.Forms.Label ScreenTitleLabel;
@@ -467,5 +495,8 @@ namespace EquipCheckoutMaintenance_System
         private System.Windows.Forms.ToolTip RoleBadgeToolTip;
         private System.Windows.Forms.Panel HeaderDividerPanel;
         private System.Windows.Forms.Panel ContentHostPanel;
+        private System.Windows.Forms.FlowLayoutPanel TestModeBannerPanel;
+        private System.Windows.Forms.Label TestModeLabel;
+        private System.Windows.Forms.LinkLabel TurnOffTestModeLinkLabel;
     }
 }

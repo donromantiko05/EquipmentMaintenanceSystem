@@ -34,8 +34,8 @@ namespace EquipCheckoutMaintenance_System
             this.equipmentManager = equipmentManager;
 
             UiTheme.StyleGrid(PreviewGrid);
-            FromDatePicker.Value = DateTime.Today.AddDays(-DefaultDays);
-            ToDatePicker.Value = DateTime.Today.AddDays(DefaultDays);
+            FromDatePicker.Value = AppClock.Today.AddDays(-DefaultDays);
+            ToDatePicker.Value = AppClock.Today.AddDays(DefaultDays);
 
             reports = reportManager.GetReports(Session.CurrentUser);
             foreach (ReportBase report in reports)
@@ -161,6 +161,8 @@ namespace EquipCheckoutMaintenance_System
             ExportReport(new CsvReportExporter());
         }
 
+        // BISAYA: SOLID - D: IReportExporter ang gidawat, busa usa ra ka method para sa PDF, Excel ug CSV.
+        //   Ang tulo ka button sa ibabaw magkalahi ra sa kung unsa nga exporter ang ihatag (polymorphism).
         private void ExportReport(IReportExporter exporter)
         {
             if (shownReport == null) return;
@@ -170,7 +172,7 @@ namespace EquipCheckoutMaintenance_System
                 dialog.Title = "Save the report";
                 dialog.Filter = exporter.FileFilter;
                 dialog.FileName = shownReport.Title.Replace(" & ", " and ") + " " +
-                    DateTime.Today.ToString("yyyy-MM-dd");
+                    AppClock.Today.ToString("yyyy-MM-dd");
                 if (dialog.ShowDialog(this) == DialogResult.OK)
                 {
                     SaveReport(exporter, dialog.FileName);

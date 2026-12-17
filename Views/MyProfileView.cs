@@ -7,6 +7,7 @@ using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System
 {
+    // BISAYA: SOLID - I: IRefreshable ra ang gi-implement, kay walay button nga tagoon depende sa role.
     /// <summary>
     /// A borrower's own profile. They can change their contact number and email;
     /// the other details are changed by staff.

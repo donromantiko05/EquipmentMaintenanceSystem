@@ -10,6 +10,8 @@ using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System
 {
+    // BISAYA: Screen ra ni: mokuha sa gi-type ug motawag sa manager. Duha ka interface ang gi-implement:
+    //   IRoleAware (tago sa button depende sa role) ug IRefreshable (pag-load sa datos).
     /// <summary>
     /// Reserve and check out equipment. The form on the right works in two ways:
     /// select an available item to make a NEW reservation or walk-in checkout, or select a
@@ -59,7 +61,8 @@ namespace EquipCheckoutMaintenance_System
             UiTheme.GrayWhenDisabled(CreateReservationButton, ApproveButton, DeclineButton,
                 ProcessCheckoutButton, CancelReservationButton, PrintSlipButton);
 
-            ReturnFilterDatePicker.Value = DateTime.Today.AddDays(1);
+            PickupFilterDatePicker.Value = AppClock.Today;
+            ReturnFilterDatePicker.Value = AppClock.Today.AddDays(1);
             BorrowerComboBox.DisplayMember = "DisplayName";
             QuantityNumericUpDown.ValueChanged += QuantityNumericUpDown_ValueChanged;
         }
@@ -137,10 +140,10 @@ namespace EquipCheckoutMaintenance_System
 
         public void RefreshData()
         {
-            // The app may have been left open since yesterday.
-            if (PickupFilterDatePicker.Value.Date < DateTime.Today)
+            // The app may have been left open since yesterday. Test mode keeps any date.
+            if (!AppClock.IsTestMode && PickupFilterDatePicker.Value.Date < AppClock.Today)
             {
-                PickupFilterDatePicker.Value = DateTime.Today;
+                PickupFilterDatePicker.Value = AppClock.Today;
             }
 
             if (ReturnFilterDatePicker.Value.Date < PickupFilterDatePicker.Value.Date)
@@ -526,6 +529,8 @@ namespace EquipCheckoutMaintenance_System
             }
         }
 
+        // BISAYA: FLOW 1 - Gi-click sa Staff o Admin ang "Process Checkout".
+        //   Ang form mosusi ra kung naay napili ug mangayo og kumpirmasyon (Yes/No).
         private void ProcessCheckoutButton_Click(object sender, EventArgs e)
         {
             Reservation reservation = SelectedReservation;
@@ -554,11 +559,14 @@ namespace EquipCheckoutMaintenance_System
         private void CheckOut(Reservation reservation, AvailableEquipment item, Borrower borrower)
         {
             EquipmentCondition condition = EnumText.Parse<EquipmentCondition>(CheckoutConditionComboBox.Text);
+            // BISAYA: FLOW 2 - Ipasa sa CheckoutManager. Duha ka klase: naay reservation, o walk-in.
+            //   Ang tinuod nga mga rules didto susihon, dili diri sa form.
             Checkout checkout = reservation != null
                 ? checkoutManager.CheckOutReservation(Session.CurrentUser, reservation.ReservationId, condition)
                 : checkoutManager.CheckOutWalkIn(Session.CurrentUser, borrower.BorrowerId,
                     item.Equipment.EquipmentId, (int)QuantityNumericUpDown.Value, ReturnDatePicker.Value, condition);
 
+            // BISAYA: FLOW 7 - Nahuman na ug na-save. I-load pag-usab ang mga lista ug ipakita ang slip.
             ReloadLists(null);
             ShowSlip(checkout);
         }
@@ -622,6 +630,7 @@ namespace EquipCheckoutMaintenance_System
             ShowSelection();
         }
 
+        // BISAYA: Kung naay rule nga nalapas, ang manager mo-throw ug diri saluon (catch) para ipakita ang mensahe.
         /// <summary>Runs an action and shows a warning when it breaks a rule. The typed values stay.</summary>
         private static void Run(Action action)
         {

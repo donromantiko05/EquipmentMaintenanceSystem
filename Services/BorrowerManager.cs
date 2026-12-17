@@ -6,6 +6,7 @@ using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System.Services
 {
+    // BISAYA: SOLID - S: rules sa borrower ra (approve, suspend, reinstate). Kinahanglan og rason ug naay log.
     /// <summary>
     /// Business rules for borrower records. Every method receives the logged-in user (actor)
     /// and checks their permission here, so hiding a button is never the only protection.

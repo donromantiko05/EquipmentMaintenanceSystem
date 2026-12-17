@@ -4,6 +4,7 @@ using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System.Services
 {
+    // BISAYA: Usa ka klase sa penalty nga ni-implement sa IPenaltyPolicy (Strategy pattern).
     /// <summary>A fixed amount for every late day after the free (grace) days.</summary>
     public class DailyPenaltyPolicy : IPenaltyPolicy
     {
@@ -35,6 +36,8 @@ namespace EquipCheckoutMaintenance_System.Services
 
         public decimal Calculate(int overdueDays)
         {
+            // BISAYA: (late nga adlaw - libre nga adlaw) x bayad kada adlaw. Math.Max para dili mahimong negative.
+            //   Ehemplo: 5 ka adlaw late, 1 ka adlaw libre, 50 kada adlaw = 4 x 50 = 200.
             return Math.Max(0, overdueDays - GraceDays) * RatePerDay;
         }
     }

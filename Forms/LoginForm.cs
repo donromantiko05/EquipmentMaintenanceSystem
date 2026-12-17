@@ -13,6 +13,7 @@ namespace EquipCheckoutMaintenance_System
         public LoginForm(UserManager userManager)
         {
             InitializeComponent();
+            Icon = UiTheme.AppIcon;
             this.userManager = userManager;
         }
 
@@ -35,6 +36,8 @@ namespace EquipCheckoutMaintenance_System
 
             try
             {
+                // BISAYA: Ang form kay mokuha ra sa gi-type. Ang manager ang mosusi kung sakto ba.
+                //   Ang role (Admin, Staff, Borrower) gikan sa database, dili pilion sa login.
                 // The manager checks the password and reads the role from the database.
                 User user = userManager.Authenticate(UsernameTextBox.Text, PasswordTextBox.Text);
 

@@ -33,7 +33,8 @@ namespace EquipCheckoutMaintenance_System.Data
         /// Finds items whose tag, name, brand, model or serial number contains the text.
         /// Empty text or a null filter means "no filter".
         /// </summary>
-        public List<Equipment> Search(string searchText, int? categoryId, int? locationId, EquipmentStatus? status)
+        public List<Equipment> Search(string searchText, int? categoryId, int? locationId, EquipmentStatus? status,
+            EquipmentCondition? condition = null)
         {
             List<Equipment> items = new List<Equipment>();
 
@@ -44,6 +45,7 @@ namespace EquipCheckoutMaintenance_System.Data
                 "WHERE (@CategoryId IS NULL OR e.CategoryId = @CategoryId) " +
                 "  AND (@LocationId IS NULL OR e.LocationId = @LocationId) " +
                 "  AND (@Status IS NULL OR e.Status = @Status) " +
+                "  AND (@Condition IS NULL OR e.Condition = @Condition) " +
                 "  AND (@Search = N'' " +
                 "       OR CHARINDEX(@Search, e.AssetTag) > 0 " +
                 "       OR CHARINDEX(@Search, e.Name) > 0 " +
@@ -57,6 +59,8 @@ namespace EquipCheckoutMaintenance_System.Data
                 command.Parameters.Add("@LocationId", SqlDbType.Int).Value = ToDb(locationId);
                 command.Parameters.Add("@Status", SqlDbType.NVarChar, 20).Value =
                     status.HasValue ? (object)status.Value.ToString() : DBNull.Value;
+                command.Parameters.Add("@Condition", SqlDbType.NVarChar, 20).Value =
+                    condition.HasValue ? (object)condition.Value.ToString() : DBNull.Value;
                 connection.Open();
 
                 using (SqlDataReader reader = command.ExecuteReader())
@@ -108,6 +112,7 @@ namespace EquipCheckoutMaintenance_System.Data
 
             SaveInTransaction((connection, transaction) =>
             {
+                AddNewLists(connection, transaction, equipment);
                 using (SqlCommand command = new SqlCommand(
                     "INSERT INTO dbo.Equipment (AssetTag, Name, Description, CategoryId, LocationId, Brand, Model, " +
                     "SerialNumber, PurchaseDate, Cost, WarrantyExpiry, PhotoPath, QuantityOnHand, Condition, Status) " +
@@ -133,9 +138,45 @@ namespace EquipCheckoutMaintenance_System.Data
         /// </summary>
         public void Update(Equipment equipment)
         {
-            SaveInTransaction((connection, transaction) => SaveChanges(connection, transaction, equipment));
+            SaveInTransaction((connection, transaction) =>
+            {
+                AddNewLists(connection, transaction, equipment);
+                SaveChanges(connection, transaction, equipment);
+            });
         }
 
+        /// <summary>
+        /// Adds the item's category and location when they are new. This is in the same transaction,
+        /// so nothing is added when the item itself cannot be saved.
+        /// </summary>
+        private static void AddNewLists(SqlConnection connection, SqlTransaction transaction, Equipment equipment)
+        {
+            if (equipment.Category.Id == 0)
+            {
+                equipment.Category.SetNewId(InsertName(connection, transaction,
+                    "INSERT INTO dbo.EquipmentCategories (Name) OUTPUT INSERTED.CategoryId VALUES (@Name)",
+                    equipment.Category.Name));
+            }
+
+            if (equipment.Location.Id == 0)
+            {
+                equipment.Location.SetNewId(InsertName(connection, transaction,
+                    "INSERT INTO dbo.Locations (Name) OUTPUT INSERTED.LocationId VALUES (@Name)",
+                    equipment.Location.Name));
+            }
+        }
+
+        private static int InsertName(SqlConnection connection, SqlTransaction transaction, string sql, string name)
+        {
+            using (SqlCommand command = new SqlCommand(sql, connection, transaction))
+            {
+                command.Parameters.Add("@Name", SqlDbType.NVarChar, 100).Value = name;
+                return (int)command.ExecuteScalar();
+            }
+        }
+
+        // BISAYA: Ang RowVersion mausab kada save. Kung naay laing tawo nga naka-una og usab sa item,
+        //   dili na magkapareho ang RowVersion, 0 ka row ang ma-update, ug dili ma-save ang ato.
         /// <summary>
         /// The same save, inside a transaction that was already started. Reservations and checkouts
         /// use it, so a booking and its equipment are saved together.
@@ -261,9 +302,14 @@ namespace EquipCheckoutMaintenance_System.Data
             }
             catch (SqlException ex) when (UserRepository.IsDuplicateKey(ex))
             {
+                if (ex.Message.Contains("UQ_Equipment_AssetTag"))
+                {
+                    throw new DuplicateAssetTagException();
+                }
+
                 throw new BusinessRuleException(ex.Message.Contains("UX_Equipment_SerialNumber")
                     ? "Another item already has that serial number."
-                    : "Another item already has that asset tag.");
+                    : "Someone else just added that category or location. Please save again.");
             }
         }
 

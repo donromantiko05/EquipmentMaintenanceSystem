@@ -63,12 +63,14 @@ namespace EquipCheckoutMaintenance_System
             this.AlertsHeaderLabel = new System.Windows.Forms.Label();
             this.QuickActionsCardPanel = new System.Windows.Forms.Panel();
             this.QuickActionsLayout = new System.Windows.Forms.TableLayoutPanel();
-            this.NewCheckoutButton = new System.Windows.Forms.Button();
-            this.ProcessReturnButton = new System.Windows.Forms.Button();
+            this.RequestReservationButton = new System.Windows.Forms.Button();
             this.AddEquipmentButton = new System.Windows.Forms.Button();
-            this.CreateWorkOrderButton = new System.Windows.Forms.Button();
+            this.ApproveBorrowersButton = new System.Windows.Forms.Button();
+            this.AddBorrowerButton = new System.Windows.Forms.Button();
+            this.CreateMaintenanceRequestButton = new System.Windows.Forms.Button();
             this.ReviewBorrowersButton = new System.Windows.Forms.Button();
             this.GenerateReportButton = new System.Windows.Forms.Button();
+            this.TestModeButton = new System.Windows.Forms.Button();
             this.QuickActionsHeaderLabel = new System.Windows.Forms.Label();
             this.RootLayout.SuspendLayout();
             this.KpiLayout.SuspendLayout();
@@ -465,132 +467,182 @@ namespace EquipCheckoutMaintenance_System
             //
             this.QuickActionsLayout.ColumnCount = 1;
             this.QuickActionsLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.QuickActionsLayout.Controls.Add(this.NewCheckoutButton, 0, 0);
-            this.QuickActionsLayout.Controls.Add(this.ProcessReturnButton, 0, 1);
-            this.QuickActionsLayout.Controls.Add(this.AddEquipmentButton, 0, 2);
-            this.QuickActionsLayout.Controls.Add(this.CreateWorkOrderButton, 0, 3);
-            this.QuickActionsLayout.Controls.Add(this.ReviewBorrowersButton, 0, 4);
-            this.QuickActionsLayout.Controls.Add(this.GenerateReportButton, 0, 5);
+            this.QuickActionsLayout.Controls.Add(this.RequestReservationButton, 0, 0);
+            this.QuickActionsLayout.Controls.Add(this.AddEquipmentButton, 0, 1);
+            this.QuickActionsLayout.Controls.Add(this.ApproveBorrowersButton, 0, 2);
+            this.QuickActionsLayout.Controls.Add(this.GenerateReportButton, 0, 3);
+            this.QuickActionsLayout.Controls.Add(this.TestModeButton, 0, 4);
+            this.QuickActionsLayout.Controls.Add(this.ReviewBorrowersButton, 0, 5);
+            this.QuickActionsLayout.Controls.Add(this.AddBorrowerButton, 0, 6);
+            this.QuickActionsLayout.Controls.Add(this.CreateMaintenanceRequestButton, 0, 7);
             this.QuickActionsLayout.Dock = System.Windows.Forms.DockStyle.Fill;
             this.QuickActionsLayout.Name = "QuickActionsLayout";
-            this.QuickActionsLayout.RowCount = 7;
-            this.QuickActionsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 50F));
-            this.QuickActionsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 50F));
-            this.QuickActionsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 50F));
-            this.QuickActionsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 50F));
-            this.QuickActionsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 50F));
-            this.QuickActionsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 50F));
+            this.QuickActionsLayout.RowCount = 9;
+            this.QuickActionsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.QuickActionsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.QuickActionsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.QuickActionsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.QuickActionsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.QuickActionsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.QuickActionsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.QuickActionsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
             this.QuickActionsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.QuickActionsLayout.TabIndex = 1;
             //
-            // NewCheckoutButton
+            // RequestReservationButton
             //
-            this.NewCheckoutButton.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
-            this.NewCheckoutButton.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.NewCheckoutButton.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.NewCheckoutButton.FlatAppearance.BorderSize = 0;
-            this.NewCheckoutButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.NewCheckoutButton.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F);
-            this.NewCheckoutButton.ForeColor = System.Drawing.Color.White;
-            this.NewCheckoutButton.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
-            this.NewCheckoutButton.Name = "NewCheckoutButton";
-            this.NewCheckoutButton.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
-            this.NewCheckoutButton.TabIndex = 0;
-            this.NewCheckoutButton.Tag = "Checkout";
-            this.NewCheckoutButton.Text = "+  New Reservation / Checkout";
-            this.NewCheckoutButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.NewCheckoutButton.UseVisualStyleBackColor = false;
-            this.NewCheckoutButton.Click += new System.EventHandler(this.QuickActionButton_Click);
-            //
-            // ProcessReturnButton
-            //
-            this.ProcessReturnButton.BackColor = System.Drawing.Color.White;
-            this.ProcessReturnButton.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.ProcessReturnButton.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.ProcessReturnButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
-            this.ProcessReturnButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.ProcessReturnButton.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
-            this.ProcessReturnButton.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
-            this.ProcessReturnButton.Name = "ProcessReturnButton";
-            this.ProcessReturnButton.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
-            this.ProcessReturnButton.TabIndex = 1;
-            this.ProcessReturnButton.Tag = "Return";
-            this.ProcessReturnButton.Text = "Process Return";
-            this.ProcessReturnButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.ProcessReturnButton.UseVisualStyleBackColor = false;
-            this.ProcessReturnButton.Click += new System.EventHandler(this.QuickActionButton_Click);
+            this.RequestReservationButton.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.RequestReservationButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.RequestReservationButton.Dock = System.Windows.Forms.DockStyle.Top;
+            this.RequestReservationButton.FlatAppearance.BorderSize = 0;
+            this.RequestReservationButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.RequestReservationButton.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F);
+            this.RequestReservationButton.ForeColor = System.Drawing.Color.White;
+            this.RequestReservationButton.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
+            this.RequestReservationButton.Name = "RequestReservationButton";
+            this.RequestReservationButton.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.RequestReservationButton.Size = new System.Drawing.Size(300, 42);
+            this.RequestReservationButton.TabIndex = 0;
+            this.RequestReservationButton.Tag = "RequestReservation";
+            this.RequestReservationButton.Text = "Request Reservation";
+            this.RequestReservationButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.RequestReservationButton.UseVisualStyleBackColor = false;
+            this.RequestReservationButton.Click += new System.EventHandler(this.QuickActionButton_Click);
             //
             // AddEquipmentButton
             //
-            this.AddEquipmentButton.BackColor = System.Drawing.Color.White;
+            this.AddEquipmentButton.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
             this.AddEquipmentButton.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.AddEquipmentButton.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.AddEquipmentButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.AddEquipmentButton.Dock = System.Windows.Forms.DockStyle.Top;
+            this.AddEquipmentButton.FlatAppearance.BorderSize = 0;
             this.AddEquipmentButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.AddEquipmentButton.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.AddEquipmentButton.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F);
+            this.AddEquipmentButton.ForeColor = System.Drawing.Color.White;
             this.AddEquipmentButton.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
             this.AddEquipmentButton.Name = "AddEquipmentButton";
             this.AddEquipmentButton.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
-            this.AddEquipmentButton.TabIndex = 2;
-            this.AddEquipmentButton.Tag = "Catalog";
-            this.AddEquipmentButton.Text = "Manage Equipment Catalog";
+            this.AddEquipmentButton.Size = new System.Drawing.Size(300, 42);
+            this.AddEquipmentButton.TabIndex = 1;
+            this.AddEquipmentButton.Tag = "AddEquipment";
+            this.AddEquipmentButton.Text = "+  Add Equipment";
             this.AddEquipmentButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.AddEquipmentButton.UseVisualStyleBackColor = false;
             this.AddEquipmentButton.Click += new System.EventHandler(this.QuickActionButton_Click);
             //
-            // CreateWorkOrderButton
+            // ApproveBorrowersButton
             //
-            this.CreateWorkOrderButton.BackColor = System.Drawing.Color.White;
-            this.CreateWorkOrderButton.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.CreateWorkOrderButton.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.CreateWorkOrderButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
-            this.CreateWorkOrderButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.CreateWorkOrderButton.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
-            this.CreateWorkOrderButton.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
-            this.CreateWorkOrderButton.Name = "CreateWorkOrderButton";
-            this.CreateWorkOrderButton.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
-            this.CreateWorkOrderButton.TabIndex = 3;
-            this.CreateWorkOrderButton.Tag = "Maintenance";
-            this.CreateWorkOrderButton.Text = "Create Maintenance Work Order";
-            this.CreateWorkOrderButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.CreateWorkOrderButton.UseVisualStyleBackColor = false;
-            this.CreateWorkOrderButton.Click += new System.EventHandler(this.QuickActionButton_Click);
-            //
-            // ReviewBorrowersButton
-            //
-            this.ReviewBorrowersButton.BackColor = System.Drawing.Color.White;
-            this.ReviewBorrowersButton.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.ReviewBorrowersButton.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.ReviewBorrowersButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
-            this.ReviewBorrowersButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.ReviewBorrowersButton.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
-            this.ReviewBorrowersButton.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
-            this.ReviewBorrowersButton.Name = "ReviewBorrowersButton";
-            this.ReviewBorrowersButton.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
-            this.ReviewBorrowersButton.TabIndex = 4;
-            this.ReviewBorrowersButton.Tag = "Borrowers";
-            this.ReviewBorrowersButton.Text = "Review Borrower Standing";
-            this.ReviewBorrowersButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.ReviewBorrowersButton.UseVisualStyleBackColor = false;
-            this.ReviewBorrowersButton.Click += new System.EventHandler(this.QuickActionButton_Click);
+            this.ApproveBorrowersButton.BackColor = System.Drawing.Color.White;
+            this.ApproveBorrowersButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.ApproveBorrowersButton.Dock = System.Windows.Forms.DockStyle.Top;
+            this.ApproveBorrowersButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.ApproveBorrowersButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.ApproveBorrowersButton.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.ApproveBorrowersButton.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
+            this.ApproveBorrowersButton.Name = "ApproveBorrowersButton";
+            this.ApproveBorrowersButton.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.ApproveBorrowersButton.Size = new System.Drawing.Size(300, 42);
+            this.ApproveBorrowersButton.TabIndex = 2;
+            this.ApproveBorrowersButton.Tag = "ApproveBorrowers";
+            this.ApproveBorrowersButton.Text = "Approve Borrowers";
+            this.ApproveBorrowersButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.ApproveBorrowersButton.UseVisualStyleBackColor = false;
+            this.ApproveBorrowersButton.Click += new System.EventHandler(this.QuickActionButton_Click);
             //
             // GenerateReportButton
             //
             this.GenerateReportButton.BackColor = System.Drawing.Color.White;
             this.GenerateReportButton.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.GenerateReportButton.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.GenerateReportButton.Dock = System.Windows.Forms.DockStyle.Top;
             this.GenerateReportButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
             this.GenerateReportButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.GenerateReportButton.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.GenerateReportButton.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
             this.GenerateReportButton.Name = "GenerateReportButton";
             this.GenerateReportButton.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
-            this.GenerateReportButton.TabIndex = 5;
-            this.GenerateReportButton.Tag = "Reports";
+            this.GenerateReportButton.Size = new System.Drawing.Size(300, 42);
+            this.GenerateReportButton.TabIndex = 3;
+            this.GenerateReportButton.Tag = "GenerateReport";
             this.GenerateReportButton.Text = "Generate Report";
             this.GenerateReportButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.GenerateReportButton.UseVisualStyleBackColor = false;
             this.GenerateReportButton.Click += new System.EventHandler(this.QuickActionButton_Click);
+            //
+            // TestModeButton
+            //
+            this.TestModeButton.BackColor = System.Drawing.Color.White;
+            this.TestModeButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.TestModeButton.Dock = System.Windows.Forms.DockStyle.Top;
+            this.TestModeButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.TestModeButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.TestModeButton.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.TestModeButton.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
+            this.TestModeButton.Name = "TestModeButton";
+            this.TestModeButton.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.TestModeButton.Size = new System.Drawing.Size(300, 42);
+            this.TestModeButton.TabIndex = 4;
+            this.TestModeButton.Tag = "TestMode";
+            this.TestModeButton.Text = "Test Mode";
+            this.TestModeButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.TestModeButton.UseVisualStyleBackColor = false;
+            this.TestModeButton.Click += new System.EventHandler(this.QuickActionButton_Click);
+            //
+            // ReviewBorrowersButton
+            //
+            this.ReviewBorrowersButton.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.ReviewBorrowersButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.ReviewBorrowersButton.Dock = System.Windows.Forms.DockStyle.Top;
+            this.ReviewBorrowersButton.FlatAppearance.BorderSize = 0;
+            this.ReviewBorrowersButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.ReviewBorrowersButton.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F);
+            this.ReviewBorrowersButton.ForeColor = System.Drawing.Color.White;
+            this.ReviewBorrowersButton.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
+            this.ReviewBorrowersButton.Name = "ReviewBorrowersButton";
+            this.ReviewBorrowersButton.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.ReviewBorrowersButton.Size = new System.Drawing.Size(300, 42);
+            this.ReviewBorrowersButton.TabIndex = 5;
+            this.ReviewBorrowersButton.Tag = "ReviewBorrowers";
+            this.ReviewBorrowersButton.Text = "Review Borrower Standing";
+            this.ReviewBorrowersButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.ReviewBorrowersButton.UseVisualStyleBackColor = false;
+            this.ReviewBorrowersButton.Click += new System.EventHandler(this.QuickActionButton_Click);
+            //
+            // AddBorrowerButton
+            //
+            this.AddBorrowerButton.BackColor = System.Drawing.Color.White;
+            this.AddBorrowerButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.AddBorrowerButton.Dock = System.Windows.Forms.DockStyle.Top;
+            this.AddBorrowerButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.AddBorrowerButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.AddBorrowerButton.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.AddBorrowerButton.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
+            this.AddBorrowerButton.Name = "AddBorrowerButton";
+            this.AddBorrowerButton.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.AddBorrowerButton.Size = new System.Drawing.Size(300, 42);
+            this.AddBorrowerButton.TabIndex = 6;
+            this.AddBorrowerButton.Tag = "AddBorrower";
+            this.AddBorrowerButton.Text = "Add Borrower";
+            this.AddBorrowerButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.AddBorrowerButton.UseVisualStyleBackColor = false;
+            this.AddBorrowerButton.Click += new System.EventHandler(this.QuickActionButton_Click);
+            //
+            // CreateMaintenanceRequestButton
+            //
+            this.CreateMaintenanceRequestButton.BackColor = System.Drawing.Color.White;
+            this.CreateMaintenanceRequestButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.CreateMaintenanceRequestButton.Dock = System.Windows.Forms.DockStyle.Top;
+            this.CreateMaintenanceRequestButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.CreateMaintenanceRequestButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.CreateMaintenanceRequestButton.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.CreateMaintenanceRequestButton.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
+            this.CreateMaintenanceRequestButton.Name = "CreateMaintenanceRequestButton";
+            this.CreateMaintenanceRequestButton.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.CreateMaintenanceRequestButton.Size = new System.Drawing.Size(300, 42);
+            this.CreateMaintenanceRequestButton.TabIndex = 7;
+            this.CreateMaintenanceRequestButton.Tag = "CreateMaintenanceRequest";
+            this.CreateMaintenanceRequestButton.Text = "Create Maintenance Request";
+            this.CreateMaintenanceRequestButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.CreateMaintenanceRequestButton.UseVisualStyleBackColor = false;
+            this.CreateMaintenanceRequestButton.Click += new System.EventHandler(this.QuickActionButton_Click);
             //
             // QuickActionsHeaderLabel
             //
@@ -664,12 +716,14 @@ namespace EquipCheckoutMaintenance_System
         private System.Windows.Forms.Label AlertsHeaderLabel;
         private System.Windows.Forms.Panel QuickActionsCardPanel;
         private System.Windows.Forms.TableLayoutPanel QuickActionsLayout;
-        private System.Windows.Forms.Button NewCheckoutButton;
-        private System.Windows.Forms.Button ProcessReturnButton;
+        private System.Windows.Forms.Button RequestReservationButton;
         private System.Windows.Forms.Button AddEquipmentButton;
-        private System.Windows.Forms.Button CreateWorkOrderButton;
+        private System.Windows.Forms.Button ApproveBorrowersButton;
+        private System.Windows.Forms.Button AddBorrowerButton;
+        private System.Windows.Forms.Button CreateMaintenanceRequestButton;
         private System.Windows.Forms.Button ReviewBorrowersButton;
         private System.Windows.Forms.Button GenerateReportButton;
+        private System.Windows.Forms.Button TestModeButton;
         private System.Windows.Forms.Label QuickActionsHeaderLabel;
     }
 }

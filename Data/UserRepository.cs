@@ -7,6 +7,7 @@ using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System.Data
 {
+    // BISAYA: Repository: diri ra makita ang SQL para sa Users ug Borrowers nga table.
     /// <summary>
     /// Reads and writes the Users and Borrowers tables.
     /// All SQL for accounts is here, and every value is passed as a parameter.
@@ -37,6 +38,7 @@ namespace EquipCheckoutMaintenance_System.Data
             using (SqlConnection connection = connectionFactory.Create())
             using (SqlCommand command = new SqlCommand(SelectUserSql + "WHERE u.Username = @Username", connection))
             {
+                // BISAYA: Parameter ang gamit, dili isumpay ang text sa SQL. Proteksyon ni sa SQL injection.
                 command.Parameters.Add("@Username", SqlDbType.NVarChar, 50).Value = username;
                 connection.Open();
 
@@ -185,6 +187,8 @@ namespace EquipCheckoutMaintenance_System.Data
             switch (role)
             {
                 case UserRole.Admin:
+                    // BISAYA: Depende sa Role sa database, lain-lain nga class ang himoon: Admin, Staff o Borrower.
+                    //   Human ani, "User" na lang ang ila tanan sa ubang bahin sa system.
                     user = new Admin(userId, username, fullName, isActive);
                     break;
 

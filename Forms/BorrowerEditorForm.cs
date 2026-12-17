@@ -18,6 +18,7 @@ namespace EquipCheckoutMaintenance_System
         public BorrowerEditorForm(BorrowerManager borrowerManager, Borrower borrower)
         {
             InitializeComponent();
+            Icon = UiTheme.AppIcon;
             this.borrowerManager = borrowerManager;
             borrowerId = borrower.BorrowerId;
 

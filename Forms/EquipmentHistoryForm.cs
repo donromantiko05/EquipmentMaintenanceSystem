@@ -11,6 +11,7 @@ namespace EquipCheckoutMaintenance_System
         public EquipmentHistoryForm(Equipment equipment, List<EquipmentHistoryEntry> entries)
         {
             InitializeComponent();
+            Icon = UiTheme.AppIcon;
             UiTheme.StyleGrid(HistoryGrid);
 
             // Labels treat "&" as a mnemonic prefix, so escape it for display.

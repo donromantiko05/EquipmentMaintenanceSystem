@@ -27,16 +27,13 @@ namespace EquipCheckoutMaintenance_System
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.RootLayout = new System.Windows.Forms.TableLayoutPanel();
             this.FilterFlowPanel = new System.Windows.Forms.FlowLayoutPanel();
             this.SearchLabel = new System.Windows.Forms.Label();
             this.SearchTextBox = new System.Windows.Forms.TextBox();
-            this.CategoryLabel = new System.Windows.Forms.Label();
-            this.CategoryComboBox = new System.Windows.Forms.ComboBox();
-            this.LocationLabel = new System.Windows.Forms.Label();
-            this.LocationComboBox = new System.Windows.Forms.ComboBox();
-            this.StatusLabel = new System.Windows.Forms.Label();
-            this.StatusComboBox = new System.Windows.Forms.ComboBox();
+            this.AddFilterButton = new System.Windows.Forms.Button();
+            this.AddFilterMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.ClearFiltersButton = new System.Windows.Forms.Button();
             this.ToolbarFlowPanel = new System.Windows.Forms.FlowLayoutPanel();
             this.AddEquipmentButton = new System.Windows.Forms.Button();
@@ -86,12 +83,7 @@ namespace EquipCheckoutMaintenance_System
             this.FilterFlowPanel.BackColor = System.Drawing.Color.White;
             this.FilterFlowPanel.Controls.Add(this.SearchLabel);
             this.FilterFlowPanel.Controls.Add(this.SearchTextBox);
-            this.FilterFlowPanel.Controls.Add(this.CategoryLabel);
-            this.FilterFlowPanel.Controls.Add(this.CategoryComboBox);
-            this.FilterFlowPanel.Controls.Add(this.LocationLabel);
-            this.FilterFlowPanel.Controls.Add(this.LocationComboBox);
-            this.FilterFlowPanel.Controls.Add(this.StatusLabel);
-            this.FilterFlowPanel.Controls.Add(this.StatusComboBox);
+            this.FilterFlowPanel.Controls.Add(this.AddFilterButton);
             this.FilterFlowPanel.Controls.Add(this.ClearFiltersButton);
             this.FilterFlowPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.FilterFlowPanel.Margin = new System.Windows.Forms.Padding(0, 0, 0, 12);
@@ -113,77 +105,30 @@ namespace EquipCheckoutMaintenance_System
             this.SearchTextBox.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.SearchTextBox.Margin = new System.Windows.Forms.Padding(3, 3, 12, 3);
             this.SearchTextBox.Name = "SearchTextBox";
-            this.SearchTextBox.TextChanged += new System.EventHandler(this.Filter_Changed);
+            this.SearchTextBox.TextChanged += new System.EventHandler(this.SearchTextBox_TextChanged);
             this.SearchTextBox.Size = new System.Drawing.Size(190, 25);
             this.SearchTextBox.TabIndex = 1;
             //
-            // CategoryLabel
+            // AddFilterButton
             //
-            this.CategoryLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.CategoryLabel.AutoSize = true;
-            this.CategoryLabel.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
-            this.CategoryLabel.Name = "CategoryLabel";
-            this.CategoryLabel.TabIndex = 2;
-            this.CategoryLabel.Text = "Category";
+            this.AddFilterButton.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.AddFilterButton.BackColor = System.Drawing.Color.White;
+            this.AddFilterButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.AddFilterButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.AddFilterButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.AddFilterButton.ForeColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.AddFilterButton.Name = "AddFilterButton";
+            this.AddFilterButton.Size = new System.Drawing.Size(110, 32);
+            this.AddFilterButton.TabIndex = 2;
+            this.AddFilterButton.Text = "+ Add filter";
+            this.AddFilterButton.UseVisualStyleBackColor = false;
+            this.AddFilterButton.Click += new System.EventHandler(this.AddFilterButton_Click);
             //
-            // CategoryComboBox
+            // AddFilterMenuStrip
             //
-            this.CategoryComboBox.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.CategoryComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.CategoryComboBox.FormattingEnabled = true;
-            this.CategoryComboBox.Margin = new System.Windows.Forms.Padding(3, 3, 12, 3);
-            this.CategoryComboBox.Name = "CategoryComboBox";
-            this.CategoryComboBox.SelectedIndexChanged += new System.EventHandler(this.Filter_Changed);
-            this.CategoryComboBox.Size = new System.Drawing.Size(155, 25);
-            this.CategoryComboBox.TabIndex = 3;
-            //
-            // LocationLabel
-            //
-            this.LocationLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.LocationLabel.AutoSize = true;
-            this.LocationLabel.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
-            this.LocationLabel.Name = "LocationLabel";
-            this.LocationLabel.TabIndex = 4;
-            this.LocationLabel.Text = "Location";
-            //
-            // LocationComboBox
-            //
-            this.LocationComboBox.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.LocationComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.LocationComboBox.FormattingEnabled = true;
-            this.LocationComboBox.Margin = new System.Windows.Forms.Padding(3, 3, 12, 3);
-            this.LocationComboBox.Name = "LocationComboBox";
-            this.LocationComboBox.SelectedIndexChanged += new System.EventHandler(this.Filter_Changed);
-            this.LocationComboBox.Size = new System.Drawing.Size(155, 25);
-            this.LocationComboBox.TabIndex = 5;
-            //
-            // StatusLabel
-            //
-            this.StatusLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.StatusLabel.AutoSize = true;
-            this.StatusLabel.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
-            this.StatusLabel.Name = "StatusLabel";
-            this.StatusLabel.TabIndex = 6;
-            this.StatusLabel.Text = "Status";
-            //
-            // StatusComboBox
-            //
-            this.StatusComboBox.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.StatusComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.StatusComboBox.FormattingEnabled = true;
-            this.StatusComboBox.Items.AddRange(new object[] {
-            "All",
-            "Available",
-            "Reserved",
-            "Checked Out",
-            "Under Maintenance",
-            "Lost",
-            "Retired"});
-            this.StatusComboBox.Margin = new System.Windows.Forms.Padding(3, 3, 12, 3);
-            this.StatusComboBox.Name = "StatusComboBox";
-            this.StatusComboBox.SelectedIndexChanged += new System.EventHandler(this.Filter_Changed);
-            this.StatusComboBox.Size = new System.Drawing.Size(135, 25);
-            this.StatusComboBox.TabIndex = 7;
+            this.AddFilterMenuStrip.Name = "AddFilterMenuStrip";
+            this.AddFilterMenuStrip.ShowImageMargin = false;
+            this.AddFilterMenuStrip.Size = new System.Drawing.Size(36, 4);
             //
             // ClearFiltersButton
             //
@@ -195,7 +140,7 @@ namespace EquipCheckoutMaintenance_System
             this.ClearFiltersButton.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.ClearFiltersButton.Name = "ClearFiltersButton";
             this.ClearFiltersButton.Size = new System.Drawing.Size(110, 32);
-            this.ClearFiltersButton.TabIndex = 8;
+            this.ClearFiltersButton.TabIndex = 20;
             this.ClearFiltersButton.Text = "Clear Filters";
             this.ClearFiltersButton.UseVisualStyleBackColor = false;
             this.ClearFiltersButton.Click += new System.EventHandler(this.ClearFiltersButton_Click);
@@ -440,12 +385,8 @@ namespace EquipCheckoutMaintenance_System
         private System.Windows.Forms.FlowLayoutPanel FilterFlowPanel;
         private System.Windows.Forms.Label SearchLabel;
         private System.Windows.Forms.TextBox SearchTextBox;
-        private System.Windows.Forms.Label CategoryLabel;
-        private System.Windows.Forms.ComboBox CategoryComboBox;
-        private System.Windows.Forms.Label LocationLabel;
-        private System.Windows.Forms.ComboBox LocationComboBox;
-        private System.Windows.Forms.Label StatusLabel;
-        private System.Windows.Forms.ComboBox StatusComboBox;
+        private System.Windows.Forms.Button AddFilterButton;
+        private System.Windows.Forms.ContextMenuStrip AddFilterMenuStrip;
         private System.Windows.Forms.Button ClearFiltersButton;
         private System.Windows.Forms.FlowLayoutPanel ToolbarFlowPanel;
         private System.Windows.Forms.Button AddEquipmentButton;

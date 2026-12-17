@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using EquipCheckoutMaintenance_System.Models.Enums;
 
 namespace EquipCheckoutMaintenance_System.Models
 {
+    // BISAYA: Anak sa User. Ang Staff moproseso sa checkout ug return, pero dili siya maka-approve og borrower.
     /// <summary>
     /// Staff: registers borrowers, processes checkouts and returns, reports problems.
     /// Approving accounts and answering borrower requests is done by the Admin.
@@ -23,6 +25,16 @@ namespace EquipCheckoutMaintenance_System.Models
             return module != AppModule.UsersSettings
                 && module != AppModule.Requests
                 && module != AppModule.Profile;
+        }
+
+        public override List<QuickAction> GetQuickActions()
+        {
+            return new List<QuickAction>
+            {
+                QuickAction.ReviewBorrowers,
+                QuickAction.AddBorrower,
+                QuickAction.CreateMaintenanceRequest
+            };
         }
 
         public override bool CanViewEquipmentHistory

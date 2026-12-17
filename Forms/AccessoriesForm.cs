@@ -15,6 +15,7 @@ namespace EquipCheckoutMaintenance_System
         public AccessoriesForm(EquipmentManager equipmentManager, Equipment equipment)
         {
             InitializeComponent();
+            Icon = UiTheme.AppIcon;
             this.equipmentManager = equipmentManager;
             this.equipment = equipment;
 

@@ -11,6 +11,7 @@ namespace EquipCheckoutMaintenance_System
         public CheckoutListForm(List<Checkout> checkouts)
         {
             InitializeComponent();
+            Icon = UiTheme.AppIcon;
             UiTheme.StyleGrid(CheckoutsGrid);
             UiTheme.EnableStatusBadges(CheckoutsGrid, "StatusColumn");
 

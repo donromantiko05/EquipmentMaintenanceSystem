@@ -34,6 +34,8 @@ namespace EquipCheckoutMaintenance_System
             this.NewRequestHeaderLabel = new System.Windows.Forms.Label();
             this.EquipmentLabel = new System.Windows.Forms.Label();
             this.EquipmentComboBox = new System.Windows.Forms.ComboBox();
+            this.OtherEquipmentLabel = new System.Windows.Forms.Label();
+            this.OtherEquipmentTextBox = new System.Windows.Forms.TextBox();
             this.SubjectLabel = new System.Windows.Forms.Label();
             this.SubjectTextBox = new System.Windows.Forms.TextBox();
             this.MessageLabel = new System.Windows.Forms.Label();
@@ -93,12 +95,16 @@ namespace EquipCheckoutMaintenance_System
             this.NewRequestLayout.Controls.Add(this.NewRequestHeaderLabel, 0, 0);
             this.NewRequestLayout.Controls.Add(this.EquipmentLabel, 0, 1);
             this.NewRequestLayout.Controls.Add(this.EquipmentComboBox, 0, 2);
-            this.NewRequestLayout.Controls.Add(this.SubjectLabel, 0, 3);
-            this.NewRequestLayout.Controls.Add(this.SubjectTextBox, 0, 4);
-            this.NewRequestLayout.Controls.Add(this.MessageLabel, 0, 5);
-            this.NewRequestLayout.Controls.Add(this.MessageTextBox, 0, 6);
-            this.NewRequestLayout.Controls.Add(this.SendButton, 0, 7);
-            this.NewRequestLayout.RowCount = 8;
+            this.NewRequestLayout.Controls.Add(this.OtherEquipmentLabel, 0, 3);
+            this.NewRequestLayout.Controls.Add(this.OtherEquipmentTextBox, 0, 4);
+            this.NewRequestLayout.Controls.Add(this.SubjectLabel, 0, 5);
+            this.NewRequestLayout.Controls.Add(this.SubjectTextBox, 0, 6);
+            this.NewRequestLayout.Controls.Add(this.MessageLabel, 0, 7);
+            this.NewRequestLayout.Controls.Add(this.MessageTextBox, 0, 8);
+            this.NewRequestLayout.Controls.Add(this.SendButton, 0, 9);
+            this.NewRequestLayout.RowCount = 10;
+            this.NewRequestLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.NewRequestLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.NewRequestLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.NewRequestLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.NewRequestLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
@@ -129,18 +135,36 @@ namespace EquipCheckoutMaintenance_System
             this.EquipmentLabel.Margin = new System.Windows.Forms.Padding(3, 8, 3, 2);
             this.EquipmentLabel.Name = "EquipmentLabel";
             this.EquipmentLabel.TabIndex = 1;
-            this.EquipmentLabel.Text = "Equipment: pick from the list or type (optional)";
+            this.EquipmentLabel.Text = "Equipment (optional)";
             //
             // EquipmentComboBox
             //
             this.EquipmentComboBox.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
             this.EquipmentComboBox.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
             this.EquipmentComboBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.EquipmentComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.EquipmentComboBox.FormattingEnabled = true;
             this.EquipmentComboBox.Margin = new System.Windows.Forms.Padding(3, 3, 24, 3);
-            this.EquipmentComboBox.MaxLength = 150;
             this.EquipmentComboBox.Name = "EquipmentComboBox";
             this.EquipmentComboBox.TabIndex = 2;
+            this.EquipmentComboBox.SelectedIndexChanged += new System.EventHandler(this.EquipmentComboBox_SelectedIndexChanged);
+            //
+            // OtherEquipmentLabel
+            //
+            this.OtherEquipmentLabel.AutoSize = true;
+            this.OtherEquipmentLabel.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            this.OtherEquipmentLabel.Margin = new System.Windows.Forms.Padding(3, 8, 3, 2);
+            this.OtherEquipmentLabel.Name = "OtherEquipmentLabel";
+            this.OtherEquipmentLabel.TabIndex = 3;
+            this.OtherEquipmentLabel.Text = "Which equipment or type do you want?";
+            //
+            // OtherEquipmentTextBox
+            //
+            this.OtherEquipmentTextBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.OtherEquipmentTextBox.Margin = new System.Windows.Forms.Padding(3, 3, 24, 3);
+            this.OtherEquipmentTextBox.MaxLength = 150;
+            this.OtherEquipmentTextBox.Name = "OtherEquipmentTextBox";
+            this.OtherEquipmentTextBox.TabIndex = 4;
             //
             // SubjectLabel
             //
@@ -148,8 +172,8 @@ namespace EquipCheckoutMaintenance_System
             this.SubjectLabel.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
             this.SubjectLabel.Margin = new System.Windows.Forms.Padding(3, 8, 3, 2);
             this.SubjectLabel.Name = "SubjectLabel";
-            this.SubjectLabel.TabIndex = 3;
-            this.SubjectLabel.Text = "Subject";
+            this.SubjectLabel.TabIndex = 5;
+            this.SubjectLabel.Text = "Subject (optional)";
             //
             // SubjectTextBox
             //
@@ -157,7 +181,7 @@ namespace EquipCheckoutMaintenance_System
             this.SubjectTextBox.Margin = new System.Windows.Forms.Padding(3, 3, 24, 3);
             this.SubjectTextBox.MaxLength = 100;
             this.SubjectTextBox.Name = "SubjectTextBox";
-            this.SubjectTextBox.TabIndex = 4;
+            this.SubjectTextBox.TabIndex = 6;
             //
             // MessageLabel
             //
@@ -165,7 +189,7 @@ namespace EquipCheckoutMaintenance_System
             this.MessageLabel.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
             this.MessageLabel.Margin = new System.Windows.Forms.Padding(3, 8, 3, 2);
             this.MessageLabel.Name = "MessageLabel";
-            this.MessageLabel.TabIndex = 5;
+            this.MessageLabel.TabIndex = 7;
             this.MessageLabel.Text = "Message";
             //
             // MessageTextBox
@@ -176,7 +200,7 @@ namespace EquipCheckoutMaintenance_System
             this.MessageTextBox.Multiline = true;
             this.MessageTextBox.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.MessageTextBox.Name = "MessageTextBox";
-            this.MessageTextBox.TabIndex = 6;
+            this.MessageTextBox.TabIndex = 8;
             //
             // SendButton
             //
@@ -189,7 +213,7 @@ namespace EquipCheckoutMaintenance_System
             this.SendButton.Size = new System.Drawing.Size(130, 34);
             this.SendButton.UseVisualStyleBackColor = false;
             this.SendButton.Name = "SendButton";
-            this.SendButton.TabIndex = 7;
+            this.SendButton.TabIndex = 9;
             this.SendButton.Text = "Send Request";
             this.SendButton.Click += new System.EventHandler(this.SendButton_Click);
             //
@@ -377,6 +401,8 @@ namespace EquipCheckoutMaintenance_System
         private System.Windows.Forms.Label NewRequestHeaderLabel;
         private System.Windows.Forms.Label EquipmentLabel;
         private System.Windows.Forms.ComboBox EquipmentComboBox;
+        private System.Windows.Forms.Label OtherEquipmentLabel;
+        private System.Windows.Forms.TextBox OtherEquipmentTextBox;
         private System.Windows.Forms.Label SubjectLabel;
         private System.Windows.Forms.TextBox SubjectTextBox;
         private System.Windows.Forms.Label MessageLabel;

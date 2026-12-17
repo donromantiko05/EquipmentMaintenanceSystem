@@ -6,6 +6,8 @@ using EquipCheckoutMaintenance_System.Utilities;
 
 namespace EquipCheckoutMaintenance_System.Data
 {
+    // BISAYA: Parehong SQL para sa CategoryRepository ug LocationRepository.
+    //   Ang <T> (generic) mao ang klase sa item. Ang anak ra ang mosulti kung unsa nga table ang gamiton.
     /// <summary>
     /// Shared SQL for lists with only an ID and a name. The subclasses say which table to use and
     /// how to build the object (Template Method pattern). The table and column names are

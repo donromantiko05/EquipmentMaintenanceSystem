@@ -36,6 +36,8 @@ namespace EquipCheckoutMaintenance_System.Services
             this.borrowerRepository = borrowerRepository;
             this.requestRepository = requestRepository;
 
+            // BISAYA: SOLID - L: List<ReportBase> ni, pero ang sulod kay mga anak. Pareho ra sila og gamit.
+            //   SOLID - O: para sa bag-ong report, usa ra ka linya ang idugang diri.
             // To add a report, write a class that inherits from ReportBase and add it here.
             reports = new List<ReportBase>
             {
@@ -102,7 +104,7 @@ namespace EquipCheckoutMaintenance_System.Services
 
         private static bool IsDueToday(Checkout checkout)
         {
-            return checkout.DueDate.Date == DateTime.Today;
+            return checkout.DueDate.Date == AppClock.Today;
         }
 
         private static void AddCheckoutAlerts(DashboardSummary summary, List<Checkout> active)
@@ -139,7 +141,7 @@ namespace EquipCheckoutMaintenance_System.Services
                     summary.PendingRequests++;
                     summary.Alerts.Add(new DashboardAlert(AlertType.PendingRequest, details, reservation.PickupDate));
                 }
-                else if (reservation.PickupDate.Date <= DateTime.Today && reservation.ReturnDate > DateTime.Now)
+                else if (reservation.PickupDate.Date <= AppClock.Today && reservation.ReturnDate > AppClock.Now)
                 {
                     summary.Alerts.Add(new DashboardAlert(AlertType.Pickup, details, reservation.PickupDate));
                 }
@@ -205,7 +207,7 @@ namespace EquipCheckoutMaintenance_System.Services
                         request.ReportedAt));
                 }
                 else if (request.Status == MaintenanceStatus.Scheduled
-                    && request.ScheduledDate <= DateTime.Today.AddDays(MaintenanceAlertDays))
+                    && request.ScheduledDate <= AppClock.Today.AddDays(MaintenanceAlertDays))
                 {
                     summary.Alerts.Add(new DashboardAlert(AlertType.Maintenance, details + " with " +
                         request.AssignedTo, request.ScheduledDate));
