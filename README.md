@@ -50,9 +50,27 @@ responsible for each item, record its condition, and keep unavailable equipment 
    Already have the database from an earlier version? Instead of `01_schema.sql`, run
    `Database/04_migration_borrowers_requests.sql`, `Database/05_migration_equipment.sql`,
    `Database/06_migration_reservations_checkouts.sql`, `Database/07_migration_returns.sql`,
-   `Database/08_migration_maintenance.sql`, `Database/02_seed.sql` and `Database/03_procedures.sql`,
-   in that order. They only add what is missing.
+   `Database/08_migration_maintenance.sql`, `Database/10_migration_requests_optional.sql`,
+   `Database/02_seed.sql` and `Database/03_procedures.sql`, in that order. They only add what is
+   missing, and `10_migration_requests_optional.sql` removes one rule that is no longer used.
 4. Build and run (F5).
+
+### Or restore the backup
+
+`Database/EquipmentDb.bak` already contains the demo data. It needs SQL Server 2019 or later. In SQL
+Server Management Studio, right-click **Databases** > **Restore Database**, choose **Device** and select
+the file. Type `EquipmentDb` as the destination database, and on the **Files** page tick **Relocate all
+files to folder**.
+
+### Demo data (optional)
+
+`Database/09_demo_data.sql` adds a staff account, 7 borrowers and sample activity. Run it after
+`02_seed.sql`. The logins are `staff` / `Staff@12345` and `borrower1` to `borrower7` /
+`Borrower@123`. `borrower6` is pending and `borrower7` is suspended, so they cannot log in.
+
+The dates are based on the day you run it. To load it again with new dates, close the app and run
+`Database/10_reset_demo.sql`, `Database/02_seed.sql` and `Database/09_demo_data.sql`, in that order.
+**The reset deletes everything except the Admin accounts and the penalty rule.**
 
 ## Default Admin account
 
@@ -62,7 +80,7 @@ When the app starts and the `Users` table is empty, it creates one Admin account
 |----------|--------------------|
 | `admin`  | `Admin@12345`      |
 
-Change this password once the Users & Settings screen is available.
+There is no screen to change this password yet.
 
 ## Accounts and roles
 
@@ -74,14 +92,18 @@ Change this password once the Users & Settings screen is available.
 - Borrowers open their profile by clicking the green **Borrower** badge at the top right. They can
   change only their contact number and email, and must enter their current password to save.
 - Borrowers send requests under **My Requests**. Only the Admin can approve or decline them,
-  under **Borrower Requests**.
-- Admin and Staff accounts are created by an Admin in the Users & Settings screen.
+  under **Borrower Requests**. Only the message is required: without a subject the app makes one, such
+  as "Request: Projector", and the Admin's reply is optional.
+- There is no screen for Admin and Staff accounts yet. The app creates the first Admin, and the demo
+  data adds a staff account.
 
 ## Equipment rules
 
 - Everyone can search the catalog. Only an Admin can add, edit, adjust or retire equipment.
 - An item with a serial number is one unit. Identical or consumable items have no serial number
   and are tracked by quantity.
+- A new item gets the next asset tag (EQ-0011, EQ-0012, ...) by itself, and a tag never changes.
+- Category and location are typed, with suggestions. A name that does not exist yet is added.
 - Adding an item, moving it, changing its condition or quantity, and retiring it all need a
   reason and are saved in its history. Equipment is never deleted.
 - Writing off the last unit retires the item. Retiring cannot be undone.
@@ -150,6 +172,18 @@ Change this password once the Users & Settings screen is available.
 - A report can be printed, or saved as PDF, Excel or CSV. PDF needs the "Microsoft Print to PDF"
   printer of Windows.
 
+## Test mode
+
+An Admin can open **Test Mode** on the dashboard and choose a date to pretend it is, for example to see
+an overdue item and its penalty without waiting.
+
+- A yellow banner shows the date on every screen, for every account, until it is turned off or the app
+  closes. It stays on after a logout, so the other roles can be tested too.
+- Overdue items, late days, penalties, availability, the dashboard and the reports use that date.
+- The only rule that is skipped is "the pickup date cannot be in the past".
+- **What you save in test mode is really saved, with the pretend date.** Use the demo data for this.
+- In the code, everything reads the date from `Utilities/AppClock.cs` instead of `DateTime.Now`.
+
 ## Stored procedures
 
 `Database/03_procedures.sql` adds three procedures that only read data. They are for checking the data
@@ -159,6 +193,11 @@ directly in SQL Server; the app itself reads through its repositories.
 - `GetMostBorrowedEquipment`: the items borrowed most often between two dates.
 - `GetMaintenanceCostPerItem`: the number of repairs and the total cost of each item.
 
+The first two have an optional `@Today`, to check another date. Without it they use the real date.
+
 ## Documentation
 
-See the `docs/` folder for the ERD, class diagram, use case diagram and project document.
+- `docs/Project-Documentation.docx` (and `.pdf`): scope, requirements, business rules, design,
+  diagrams, data dictionary, user guide and test results.
+- `docs/diagrams/`: the use case diagram, class diagrams and ERD as pictures. `erd-full.png` shows the
+  whole database.

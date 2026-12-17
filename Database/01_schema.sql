@@ -124,7 +124,7 @@ BEGIN
         Message            NVARCHAR(1000)    NOT NULL,
         Status             NVARCHAR(20)      NOT NULL CONSTRAINT DF_BorrowerRequests_Status DEFAULT (N'Pending'),
         CreatedAt          DATETIME2(0)      NOT NULL CONSTRAINT DF_BorrowerRequests_CreatedAt DEFAULT (SYSDATETIME()),
-        ResponseMessage    NVARCHAR(500)     NULL,   -- reply, or the reason for declining
+        ResponseMessage    NVARCHAR(500)     NULL,   -- reply, or the reason for declining (optional)
         RespondedByUserId  INT               NULL,
         RespondedAt        DATETIME2(0)      NULL,
         CancelledAt        DATETIME2(0)      NULL,
@@ -133,9 +133,6 @@ BEGIN
         CONSTRAINT FK_BorrowerRequests_Borrowers FOREIGN KEY (BorrowerId) REFERENCES dbo.Borrowers (BorrowerId),
         CONSTRAINT FK_BorrowerRequests_Users FOREIGN KEY (RespondedByUserId) REFERENCES dbo.Users (UserId),
         CONSTRAINT CK_BorrowerRequests_Status CHECK (Status IN (N'Pending', N'Approved', N'Declined', N'Cancelled')),
-        -- ISNULL matters: without it a NULL reason would pass the check.
-        CONSTRAINT CK_BorrowerRequests_DeclineReason CHECK
-            (Status <> N'Declined' OR LEN(LTRIM(RTRIM(ISNULL(ResponseMessage, N'')))) > 0),
         -- An answered request always says who answered and when; others never do.
         CONSTRAINT CK_BorrowerRequests_Responder CHECK
             ((Status IN (N'Approved', N'Declined') AND RespondedByUserId IS NOT NULL AND RespondedAt IS NOT NULL)

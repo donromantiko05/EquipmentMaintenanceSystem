@@ -20,7 +20,7 @@ Models/          User (abstract) -> Admin/Staff/Borrower, Equipment, Reservation
                  EquipmentReport (abstract) -> ConditionReport/DamageReport, MaintenanceRequest, MaintenanceRecord. Enums in Models/Enums/.
 Interfaces/      IPenaltyPolicy, IReportExporter, IRefreshable, IRoleAware
 Exporters/       CSV, Excel, PDF and print for reports
-Utilities/       Session, PasswordHasher, BusinessRuleException, ErrorReporter, EnumText, PhotoStore
+Utilities/       AppClock, Session, PasswordHasher, BusinessRuleException, ErrorReporter, EnumText, PhotoStore
 Database/        01_schema.sql, 02_seed.sql, 03_procedures.sql (+ .bak at submission)
 docs/            ERD, class diagram, use case diagram, project document
 ```
@@ -33,6 +33,7 @@ Managers and repositories are created once in `Program.cs` and passed into form 
 - Under Maintenance, Lost and Retired items can't be reserved or checked out.
 - Checkout requires an Active borrower, under MaxItems, with no overdue items and no unresolved damage.
 - Overdue is computed (`Active && DueDate < today`), never stored.
+- Use `AppClock.Now` / `AppClock.Today`, never `DateTime.Now` / `DateTime.Today`, and pass the date to SQL as a parameter. Otherwise test mode does not work.
 - Never DELETE history. Retire, deactivate and cancel are status changes. Every status, condition or custody change writes a history row.
 - The role comes from the database at login, never from a dropdown.
 - Errors: managers throw `BusinessRuleException`, forms show a MessageBox, and a global handler in `Program.cs` stops crashes.
@@ -51,7 +52,7 @@ Managers and repositories are created once in `Program.cs` and passed into form 
 
 - [x] UI shell for all 7 modules (sample data, empty handlers)
 - [x] Phase 0: cleanup (delete Form1), folders, App.config connection string, README
-- [ ] Phase 1: database schema, seed and procedures + ERD (only the ERD is left; 03_procedures.sql has 3 read-only procedures that the app does not call; Users, Borrowers, BorrowerStatusLog, BorrowerRequests, EquipmentCategories, Locations, Equipment, EquipmentHistory, Reservations, ReservationStatusLog, Checkouts, CheckoutItems, EquipmentAccessories, PenaltyRules, ReturnRecords, DamageReports, CheckoutReminders, MaintenanceRequests, MaintenanceRecords, MaintenanceStatusLog and 02_seed.sql done)
+- [x] Phase 1: database schema, seed and procedures + ERD (03_procedures.sql has 3 read-only procedures that the app does not call; Users, Borrowers, BorrowerStatusLog, BorrowerRequests, EquipmentCategories, Locations, Equipment, EquipmentHistory, Reservations, ReservationStatusLog, Checkouts, CheckoutItems, EquipmentAccessories, PenaltyRules, ReturnRecords, DamageReports, CheckoutReminders, MaintenanceRequests, MaintenanceRecords, MaintenanceStatusLog and 02_seed.sql done)
 - [x] Phase 2: models and enums (User/Admin/Staff/Borrower, UserRole, BorrowerStatus, AppModule, BorrowerRequest, RequestStatus, Equipment and its category, location, history and enums, Reservation, Checkout, CheckoutItem, ReturnRecord, EquipmentReport, ConditionReport, DamageReport, MaintenanceRequest and MaintenanceRecord done)
 - [x] Phase 3: repositories and managers (ReportManager reads through the existing repositories, so there is no report repository)
 - [x] Phase 4: real login and role-based navigation, plus borrower sign-up
@@ -61,4 +62,4 @@ Managers and repositories are created once in `Program.cs` and passed into form 
 - [x] Phase 8: returns and condition
 - [x] Phase 9: maintenance (a damaged return opens a work order; completing it resolves the damage report)
 - [x] Phase 10: dashboard and reports (reports in Services/Reports, a new one is a class that inherits from ReportBase)
-- [ ] Phase 11: docs, test cases, submission
+- [ ] Phase 11: docs, test cases, submission (docs/ and Database/EquipmentDb.bak done; the cover page details, the commit and the push are left)
