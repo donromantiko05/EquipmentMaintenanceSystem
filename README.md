@@ -33,7 +33,7 @@ responsible for each item, record its condition, and keep unavailable equipment 
 | `Interfaces/` | Shared interfaces such as `IReportExporter`                     |
 | `Utilities/`  | Helpers: session, password hashing, error messages              |
 | `Database/`   | SQL scripts: schema, seed data, stored procedures, backup       |
-| `docs/`       | ERD, UML diagrams and project documentation                     |
+| `documentation/` | Project document, use case diagram, class diagram and ERD    |
 
 ## Setup
 
@@ -197,7 +197,10 @@ The first two have an optional `@Today`, to check another date. Without it they 
 
 ## Documentation
 
-- `docs/Project-Documentation.docx` (and `.pdf`): scope, requirements, business rules, design,
+Everything is in the `documentation/` folder:
+
+- `Project-Documentation.docx` (and `.pdf`): scope, requirements, business rules, design,
   diagrams, data dictionary, user guide and test results.
-- `docs/diagrams/`: the use case diagram, class diagrams and ERD as pictures. `erd-full.png` shows the
-  whole database.
+- `Use-Case-Diagram.png`: what each role can do.
+- `Class-Diagram.png`: the classes of the whole system.
+- `ERD.png`: the whole database.
